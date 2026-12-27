@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A plain-English starter guide to travel insurance, eSIM, money transfer and stays for Southeast Asia (Vietnam & Thailand). Includes a rough trip cost and fee saver calculator.">
+<title>SEA Travel Essentials — Insurance, eSIM, Money &amp; Stays | Compare Before You Go</title>
+<style>
+  :root{
+    --ink:#12212b;
+    --muted:#52606b;
+    --bg:#f5f8f9;
+    --card:#ffffff;
+    --line:#dde5e8;
+    --brand:#0f6b5c;
+    --brand-dark:#0a4d42;
+    --accent:#f0a33a;
+    --soft:#eef5f3;
+    --warn-bg:#fff7e8;
+    --warn-line:#f0c36a;
+    --radius:14px;
+    --shadow:0 6px 18px rgba(18,33,43,.07);
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px;}
+  /* Disclosure banner */
+  .disclosure{
+    background:var(--brand-dark);
+    color:#ffffff;
+    padding:10px 16px;
+    font-size:.88rem;
+    line-height:1.45;
+    text-align:center;
+  }
+  .disclosure strong{color:#ffe1a8;}
+  /* Header */
+  header.hero{
+    background:linear-gradient(160deg,#0f6b5c 0%,#0d4f46 60%,#0b3e38 100%);
+    color:#fff;
+    padding:34px 0 42px;
+  }
+  .hero .eyebrow{
+    display:inline-block;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;
+    padding:4px 12px;
+    font-size:.78rem;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  .hero h1{
+    margin:14px 0 8px;
+    font-size:clamp(1.6rem,4.6vw,2.4rem);
+    line-height:1.18;
+    letter-spacing:-.01em;
+  }
+  .hero p{
+    margin:0;
+    max-width:62ch;
+    color:#d8ebe6;
+    font-size:1rem;
+  }
+  .hero nav{
+    margin-top:20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .hero nav a{
+    color:#fff;
+    text-decoration:none;
+    font-size:.85rem;
+    padding:7px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.22);
+  }
+  .hero nav a:hover{background:rgba(255,255,255,.2);}
+  main{padding:26px 0 40px;}
+  section{margin-bottom:34px;}
+  .section-head{margin:0 0 14px;}
+  .section-head h2{
+    margin:0 0 4px;
+    font-size:1.28rem;
+    letter-spacing:-.01em;
+  }
+  .section-head p{margin:0;color:var(--muted);font-size:.92rem;}
+  /* Cards grid */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+  }
+  .card .tag{
+    display:inline-block;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--brand);
+    background:var(--soft);
+    border-radius:999px;
+    padding:3px 10px;
+    margin-bottom:8px;
+    align-self:flex-start;
+  }
+  .card h3{margin:0 0 4px;font-size:1.1rem;}
+  .card .partner{font-size:.82rem;color:var(--muted);margin:0 0 10px;}
+  .card p{margin:0 0 10px;font-size:.93rem;}
+  .card ul{
+    margin:0 0 16px;
+    padding-left:18px;
+    font-size:.88rem;
+    color:var(--muted);
+  }
+  .card li{margin-bottom:4px;}
+  .card .actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;}
+  .btn{
+    display:inline-block;
+    text-decoration:none;
+    text-align:center;
+    font-weight:700;
+    font-size:.9rem;
+    padding:10px 16px;
+    border-radius:10px;
+    background:var(--brand);
+    color:#fff;
+    border:1px solid var(--brand);
+    min-height:42px;
+  }
+  .btn:hover,.btn:focus{background:var(--brand-dark);border-color:var(--brand-dark);}
+  .btn.secondary{
+    background:#fff;
+    color:var(--brand-dark);
+    border-color:#b9d3cd;
+  }
+  .btn.secondary:hover,.btn.secondary:focus{background:var(--soft);}
+  .paid-note{
+    display:block;
+    font-size:.74rem;
+    color:var(--muted);
+    margin-top:7px;
+  }
+  /* Calculator */
+  .calc{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:18px;
+  }
+  .calc-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px 16px;
+  }
+  .field label{
+    display:block;
+    font-size:.82rem;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .field .hint{
+    display:block;
+    font-weight:400;
+    font-size:.74rem;
+    color:var(--muted);
+    margin-top:2px;
+  }
+  .field input{
+    width:100%;
+    font:inherit;
+    font-size:1rem;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid #c5d2d6;
+    background:#fbfdfd;
+    color:var(--ink);
+    min-height:44px;
+  }
+  .field input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand);}
+  .results{
+    margin-top:18px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+  }
+  .result{
+    background:var(--soft);
+    border:1px solid #cfe0db;
+    border-radius:12px;
+    padding:12px 14px;
+  }
+  .result .label{font-size:.76rem;color:var(--muted);display:block;margin-bottom:3px;}
+  .result .value{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;}
+  .result .sub{font-size:.74rem;color:var(--muted);display:block;margin-top:3px;}
+  .result.highlight{background:#103f38;border-color:#103f38;color:#fff;}
+  .result.highlight .label,.result.highlight .sub{color:#cfe8e1;}
+  .calc-breakdown{
+    margin:14px 0 0;
+    font-size:.84rem;
+    color:var(--muted);
+    padding-left:18px;
+  }
+  .calc-breakdown li{margin-bottom:3px;}
+  .warning{
+    margin-top:16px;
+    background:var(--warn-bg);
+    border:1px solid var(--warn-line);
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:.82rem;
+    color:#5b430f;
+  }
+  .warning strong{color:#3f2e06;}
+  /* Four-step strip */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+  }
+  .step{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:.85rem;
+  }
+  .step b{display:block;font-size:.8rem;color:var(--brand);margin-bottom:3px;}
+  /* Footer */
+  footer{
+    background:#0c2a26;
+    color:#c7d8d4;
+    padding:26px 0 34px;
+    font-size:.82rem;
+  }
+  footer h2{color:#fff;font-size:1rem;margin:0 0 8px;}
+  footer p{margin:0 0 10px;}
+  footer .fine{color:#93aba6;font-size:.76rem;}
+  footer strong{color:#ffe1a8;}
+  @media (max-width:720px){
+    .grid{grid-template-columns:1fr;}
+    .calc-grid{grid-template-columns:1fr;}
+    .results{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+    header.hero{padding:26px 0 30px;}
+  }
+  @media (max-width:420px){
+    .steps{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Affiliate disclosure banner -->
+<div class="disclosure" role="note" aria-label="Affiliate disclosure">
+  <strong>Affiliate disclosure:</strong> Some links on this page are paid affiliate links. If you sign up or buy through them, we may earn a commission at no extra cost to you. This page is general information — <strong>not financial, legal, tax or insurance advice.</strong>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Vietnam · Thailand · Southeast Asia</span>
+    <h1>Southeast Asia Travel Essentials<br>Compare before you go.</h1>
+    <p>Four categories that quietly change the cost of a trip: travel insurance, an eSIM, how you move money, and where you book stays and tours. Short, plain-English notes — no hype, no guarantees.</p>
+    <nav aria-label="Page sections">
+      <a href="#compare">Compare</a>
+      <a href="#calculator">Fee saver calculator</a>
+      <a href="#checklist">Quick checklist</a>
+      <a href="#disclaimer">Disclaimer</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- 4 category cards -->
+    <section id="compare">
+      <div class="section-head">
+        <h2>4 categories to compare</h2>
+        <p>Each button below is a placeholder for a partner link (marked <em>paid link</em>). Replace the placeholder URL with your tracking link when you join the program.</p>
+      </div>
+
+      <div class="grid">
+
+        <!-- Travel Insurance -->
+        <article class="card">
+          <span class="tag">Travel Insurance</span>
+          <h3>Travel medical insurance</h3>
+          <p class="partner">Partner: SafetyWing (Nomad Insurance)</p>
+          <p>Subscription-style travel medical insurance: buy a period and extend every 28 days — built for long-term travelers and digital nomads.</p>
+          <ul>
+            <li>Fits long trips better than fixed-date single-trip policies</li>
+            <li>Compare medical &amp; evacuation limits and exclusions</li>
+            <li>Check the live premium for your age and dates</li>
+          </ul>
+          <div>
+            <a class="btn" href="YOUR_AFFILIATE_LINK_SAFETYWING" data-partner="safetywing" target="_blank" rel="sponsored noopener">See SafetyWing →</a>
+            <span class="paid-note">Paid/affiliate link · we may earn a commission · check current policy terms</span>
+          </div>
+        </article>
+
+        <!-- eSIM -->
+        <article class="card">
+          <span class="tag">eSIM</span>
+          <h3>Travel data in one tap</h3>
+          <p class="partner">Partner: Airalo</p>
+          <p>Digital eSIM plans for Vietnam, Thailand and the wider region. Install before you fly if your phone is unlocked and eSIM-compatible.</p>
+          <ul>
+            <li>Compare data amount, validity days and speed caps</li>
+            <li>Check hotspot support and whether you need a local number</li>
+            <li>Land, turn on the line, connect — no airport counter queue</li>
+          </ul>
+          <div>
+            <a class="btn" href="YOUR_AFFILIATE_LINK_AIRALO" data-partner="airalo" target="_blank" rel="sponsored noopener">See Airalo eSIMs →</a>
+            <span class="paid-note">Paid/affiliate link · we may earn a commission · check phone compatibility &amp; current plans</span>
+          </div>
+        </article>
+
+        <!-- Money Transfer -->
+        <article class="card">
+          <span class="tag">Money Transfer</span>
+          <h3>Spend &amp; send with fewer fees</h3>
+          <p class="partner">Partner: Wise</p>
+          <p>Multi-currency account and international transfers at the mid-market rate with an upfront fee. Useful for funding a trip without stacking bank fees.</p>
+          <ul>
+            <li>Compare your bank's foreign transaction fee (often around 3%)</li>
+            <li>At ATMs and card machines, pay in VND / THB — not your home currency</li>
+            <li>Availability depends on where you live and your eligibility</li>
+          </ul>
+          <div>
+            <a class="btn" href="YOUR_AFFILIATE_LINK_WISE" data-partner="wise" target="_blank" rel="sponsored noopener">See Wise →</a>
+            <span class="paid-note">Paid/affiliate link · we may earn a commission · not financial advice</span>
+          </div>
+        </article>
+
+        <!-- Hotels & Tours -->
+        <article class="card">
+          <span class="tag">Hotels &amp; Tours</span>
+          <h3>Stays, tours &amp; experiences</h3>
+          <p class="partner">Partners: Agoda · Klook</p>
+          <p>Agoda for hotels and stays across Asia; Klook for tours, attraction tickets, transfers and travel experiences.</p>
+          <ul>
+            <li>Agoda: compare total price incl. taxes &amp; fees before booking</li>
+            <li>Klook: book activities and attraction passes; check cancellation terms</li>
+            <li>Prices and availability change — always confirm on the provider's site</li>
+          </ul>
+          <div class="actions">
+            <a class="btn secondary" href="YOUR_AFFILIATE_LINK_AGODA" data-partner="agoda" target="_blank" rel="sponsored noopener">See Agoda →</a>
+            <a class="btn secondary" href="YOUR_AFFILIATE_LINK_KLOOK" data-partner="klook" target="_blank" rel="sponsored noopener">See Klook →</a>
+          </div>
+          <span class="paid-note">Paid/affiliate links · we may earn a commission at no extra cost to you</span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator">
+      <div class="section-head">
+        <h2>Trip Cost &amp; Fee Saver calculator</h2>
+        <p>Enter your trip length, budget and travelers to see a rough estimate of currency fees and travel insurance cost.</p>
+      </div>
+
+      <div class="calc">
+        <div class="calc-grid">
+          <div class="field">
+            <label for="tripDays">Trip length (days)</label>
+            <input id="tripDays" type="number" inputmode="numeric" min="1" max="365" step="1" value="14">
+          </div>
+          <div class="field">
+            <label for="budget">Trip budget (USD)</label>
+            <input id="budget" type="number" inputmode="decimal" min="0" max="100000" step="50" value="2000">
+          </div>
+          <div class="field">
+            <label for="travelers">Travelers</label>
+            <input id="travelers" type="number" inputmode="numeric" min="1" max="10" step="1" value="1">
+          </div>
+          <div class="field">
+            <label for="fxFeePct">Typical card / ATM FX fee (%)
+              <span class="hint">Assumption — check your bank or card</span>
+            </label>
+            <input id="fxFeePct" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="3">
+          </div>
+          <div class="field">
+            <label for="wiseFeePct">Wise-style conversion fee assumption (%)
+              <span class="hint">Assumption — varies by corridor and amount</span>
+            </label>
+            <input id="wiseFeePct" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0.6">
+          </div>
+          <div class="field">
+            <label for="insPerDay">Insurance estimate per person / day (USD)
+              <span class="hint">Rough baseline — real premium depends on age, plan &amp; dates</span>
+            </label>
+            <input id="insPerDay" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="1.75">
+          </div>
+        </div>
+
+        <div class="results" aria-live="polite">
+          <div class="result">
+            <span class="label">Typical FX fee on budget</span>
+            <span class="value" id="outFxCost">$60.00</span>
+            <span class="sub" id="outFxNote">3% assumed</span>
+          </div>
+          <div class="result">
+            <span class="label">Wise-style conversion cost</span>
+            <span class="value" id="outWiseCost">$12.00</span>
+            <span class="sub" id="outWiseNote">0.6% assumed</span>
+          </div>
+          <div class="result highlight">
+            <span class="label">Estimated savings</span>
+            <span class="value" id="outSavings">$48.00</span>
+            <span class="sub">Difference between the two assumptions</span>
+          </div>
+          <div class="result">
+            <span class="label">Travel insurance estimate</span>
+            <span class="value" id="outInsurance">$24.50</span>
+            <span class="sub" id="outInsNote">14 days × 1 traveler × $1.75/day</span>
+          </div>
+          <div class="result">
+            <span class="label">Rough total to set aside</span>
+            <span class="value" id="outTotal">$36.50</span>
+            <span class="sub">Est. conversion cost + insurance estimate</span>
+          </div>
+          <div class="result">
+            <span class="label">Insurance per traveler</span>
+            <span class="value" id="outPerTraveler">$24.50</span>
+            <span class="sub">Estimate only</span>
+          </div>
+        </div>
+
+        <ul class="calc-breakdown" id="breakdown">
+          <li>Currency fee saved: $2,000 × (3% − 0.6%) = $48</li>
+          <li>Insurance: 14 days × 1 traveler × $1.75 = $24.50</li>
+        </ul>
+
+        <div class="warning" role="note">
+          <strong>Estimate only — not a quote.</strong> These numbers use the assumptions you enter above. Real currency fees, exchange rates, insurance premiums and eligibility vary by bank, card, amount, route, age, plan, country and date. Always check the provider's live quote, policy wording and your card's current fee schedule before you buy.
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick checklist -->
+    <section id="checklist">
+      <div class="section-head">
+        <h2>Before you go: 4-step checklist</h2>
+        <p>Keep it simple — decide in this order so each choice fits the next.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1 · Insurance</b>Check medical &amp; evacuation limits and exclusions. Match the plan to your trip length.</div>
+        <div class="step"><b>2 · Connectivity</b>Confirm your phone is carrier-unlocked and eSIM-compatible, or plan for a passport-registered local SIM.</div>
+        <div class="step"><b>3 · Money</b>Check your card's FX fee and ATM fees. Always choose local currency (VND / THB) at terminals.</div>
+        <div class="step"><b>4 · Stays &amp; tours</b>Compare the total price incl. taxes and fees, and check the cancellation policy before booking.</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer id="disclaimer">
+  <div class="wrap">
+    <h2>Disclaimer</h2>
+    <p><strong>Not financial, legal, tax, or insurance advice.</strong> This page is provided for general information only and does not take into account your personal circumstances. Insurance, money transfer, eSIM and booking products are offered by third parties under their own terms, conditions, eligibility rules and privacy policies. We do not guarantee any product, price, coverage, savings, rate or availability.</p>
+    <p><strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you sign up or make a purchase through them, we may earn a commission at no extra cost to you. All paid links are marked on the page. This never changes the price you pay.</p>
+    <p class="fine">Always verify current terms, fees, exchange rates and policy wording on the provider's official website before acting. Estimates in the calculator are illustrative and based on the assumptions entered by the visitor. Last updated: December 2026.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Placeholder affiliate links: replace the href value on each button in the HTML
+  // (YOUR_AFFILIATE_LINK_...) with your real tracking link. Until then, clicks are blocked.
+  var links = document.querySelectorAll("a[data-partner]");
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function (e) {
+      var href = this.getAttribute("href") || "";
+      if (href.indexOf("YOUR_AFFILIATE_LINK_") === 0 || href === "#" || href === "") {
+        e.preventDefault();
+        window.alert("This partner link is not set up yet. Replace the YOUR_AFFILIATE_LINK_ placeholder with your affiliate tracking link.");
+      }
+    });
+  }
+
+  // Calculator
+  function num(id, fallback, min, max) {
+    var el = document.getElementById(id);
+    if (!el) return fallback;
+    var v = parseFloat(el.value);
+    if (!isFinite(v)) return fallback;
+    if (typeof min === "number" && v < min) v = min;
+    if (typeof max === "number" && v > max) v = max;
+    return v;
+  }
+
+  function money(v) {
+    var n = Math.round(v * 100) / 100;
+    try {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: n >= 100 ? 0 : 2,
+        minimumFractionDigits: n >= 100 ? 0 : 2
+      }).format(n);
+    } catch (err) {
+      return "$" + n.toFixed(2);
+    }
+  }
+
+  function pct(v) {
+    return (Math.round(v * 100) / 100) + "%";
+  }
+
+  function calculate() {
+    var days = num("tripDays", 14, 1, 365);
+    var budget = num("budget", 2000, 0, 100000);
+    var travelers = num("travelers", 1, 1, 10);
+    var fx = num("fxFeePct", 3, 0, 10);
+    var wise = num("wiseFeePct", 0.6, 0, 5);
+    var insDay = num("insPerDay", 1.75, 0, 20);
+
+    var fxCost = budget * fx / 100;
+    var wiseCost = budget * wise / 100;
+    var savings = Math.max(0, fxCost - wiseCost);
+    var insurance = days * travelers * insDay;
+    var total = wiseCost + insurance;
+
+    var set = function (id, text) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+
+    set("outFxCost", money(fxCost));
+    set("outFxNote", pct(fx) + " of " + money(budget) + " budget");
+    set("outWiseCost", money(wiseCost));
+    set("outWiseNote", pct(wise) + " assumed conversion fee");
+    set("outSavings", money(savings));
+    set("outInsurance", money(insurance));
+    set("outInsNote", days + (days === 1 ? " day" : " days") + " × " + travelers + (travelers === 1 ? " traveler" : " travelers") + " × " + money(insDay) + "/day");
+    set("outTotal", money(total));
+    set("outPerTraveler", money(insurance / travelers));
+
+    var breakdown = document.getElementById("breakdown");
+    if (breakdown) {
+      breakdown.innerHTML =
+        "<li>Currency fee saved: " + money(budget) + " × (" + pct(fx) + " − " + pct(wise) + ") = " + money(savings) + "</li>" +
+        "<li>Currency cost with Wise-style fee: " + money(budget) + " × " + pct(wise) + " = " + money(wiseCost) + "</li>" +
+        "<li>Insurance: " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + " " + (travelers === 1 ? "traveler" : "travelers") + " × " + money(insDay) + " = " + money(insurance) + "</li>";
+    }
+  }
+
+  var inputs = document.querySelectorAll("#calculator input");
+  for (var j = 0; j < inputs.length; j++) {
+    inputs[j].addEventListener("input", calculate);
+    inputs[j].addEventListener("change", calculate);
+  }
+  calculate();
+})();
+</script>
+</body>
+</html>
