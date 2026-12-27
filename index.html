@@ -304,6 +304,49 @@
   th{background:var(--soft);font-size:.78rem;letter-spacing:.02em;color:var(--brand-dark);}
   tr:last-child td{border-bottom:none;}
   td strong{display:block;}
+  /* City guides */
+  .guide-group{margin-bottom:14px;}
+  .guide-group:last-child{margin-bottom:0;}
+  .guide-group h3{
+    margin:0 0 8px;
+    font-size:.84rem;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--brand-dark);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+  }
+  .guide-group .count{
+    font-size:.7rem;
+    letter-spacing:.02em;
+    text-transform:none;
+    font-weight:700;
+    color:var(--brand);
+    background:var(--soft);
+    border:1px solid #cfe0db;
+    border-radius:999px;
+    padding:2px 9px;
+  }
+  .guides{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+  }
+  .guides a{
+    display:block;
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:11px 14px;
+    box-shadow:var(--shadow);
+  }
+  .guides a:hover,.guides a:focus{background:var(--soft);border-color:#9fc7bd;}
+  .guides strong{display:block;font-size:.95rem;}
+  .guides span{display:block;font-size:.76rem;color:var(--muted);}
   /* Checklist strip */
   .steps{
     display:grid;
@@ -334,10 +377,12 @@
     .calc-grid{grid-template-columns:1fr;}
     .results{grid-template-columns:1fr;}
     .steps{grid-template-columns:1fr 1fr;}
+    .guides{grid-template-columns:1fr 1fr;}
     header.hero{padding:26px 0 30px;}
   }
   @media (max-width:420px){
     .steps{grid-template-columns:1fr;}
+    .guides{grid-template-columns:1fr;}
   }
 </style>
 <!-- Travelpayouts Drive -->
@@ -359,6 +404,7 @@
       <a href="#compare">Compare</a>
       <a href="#calculator">Fee saver calculator</a>
       <a href="#destinations">Destination estimates</a>
+      <a href="#city-guides">City guides</a>
       <a href="#checklist">Quick checklist</a>
       <a href="#disclaimer">Disclaimer</a>
     </nav>
@@ -692,6 +738,41 @@
           </tbody>
         </table>
         <caption>Typical estimates only — ranges overlap and vary widely by season, neighbourhood and hotel class. Always confirm the live price on the provider's site.</caption>
+      </div>
+    </section>
+
+    <!-- City guides -->
+    <section id="city-guides">
+      <div class="section-head">
+        <h2>City Guides</h2>
+        <p>15 in-depth, compare-first destination guides — 7 high-ticket short stays and 8 long-stay / digital nomad hubs. Each guide covers airport arrival, eSIM, insurance, tickets and what to check before you book.</p>
+      </div>
+
+      <div class="guide-group">
+        <h3>Track 1 · High-Ticket Short Stays <span class="count">7 guides</span></h3>
+        <div class="guides">
+          <a href="cities/tokyo.html"><strong>Tokyo</strong><span>Japan</span></a>
+          <a href="cities/singapore.html"><strong>Singapore</strong><span>Singapore</span></a>
+          <a href="cities/paris.html"><strong>Paris</strong><span>France</span></a>
+          <a href="cities/london.html"><strong>London</strong><span>United Kingdom</span></a>
+          <a href="cities/switzerland.html"><strong>Switzerland</strong><span>Switzerland</span></a>
+          <a href="cities/maldives.html"><strong>Maldives</strong><span>Maldives</span></a>
+          <a href="cities/new-york.html"><strong>New York</strong><span>United States</span></a>
+        </div>
+      </div>
+
+      <div class="guide-group">
+        <h3>Track 2 · Long-Stay &amp; Nomad Hubs <span class="count">8 guides</span></h3>
+        <div class="guides">
+          <a href="cities/chiang-mai.html"><strong>Chiang Mai</strong><span>Thailand</span></a>
+          <a href="cities/bali.html"><strong>Bali</strong><span>Indonesia</span></a>
+          <a href="cities/da-nang.html"><strong>Da Nang</strong><span>Vietnam</span></a>
+          <a href="cities/lisbon.html"><strong>Lisbon</strong><span>Portugal</span></a>
+          <a href="cities/mexico-city.html"><strong>Mexico City</strong><span>Mexico</span></a>
+          <a href="cities/taipei.html"><strong>Taipei</strong><span>Taiwan</span></a>
+          <a href="cities/medellin.html"><strong>Medellín</strong><span>Colombia</span></a>
+          <a href="cities/bangkok.html"><strong>Bangkok</strong><span>Thailand</span></a>
+        </div>
       </div>
     </section>
 
