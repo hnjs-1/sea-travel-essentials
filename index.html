@@ -777,7 +777,7 @@
     var p = PRESETS[key];
     if (!p) return;
     setText("presetInfo",
-      p.name + " · Typical hotel: $" + p.hotelMin + "–$" + p.hotelMax +
+      p.name + " · Typical hotel: $" + p.hotelMin.toLocaleString("en-US") + "–$" + p.hotelMax.toLocaleString("en-US") +
       " / night (typical estimate) · Suggested trip: " + p.days + " days" +
       " · Daily spend estimate: $" + p.daily + " / person");
   }
