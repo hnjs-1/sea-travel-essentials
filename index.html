@@ -75,7 +75,7 @@
 
   /* ---------- Hero search widget (single unified bar) ---------- */
   .search-widget{background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.34),0 2px 6px rgba(0,0,0,.12);color:var(--ink);margin-top:24px;overflow:hidden;}
-  .search-form{display:grid;grid-template-columns:1.05fr 1.6fr .72fr auto;align-items:stretch;}
+  .search-form{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,.74fr) minmax(0,1.05fr) minmax(0,1.6fr) minmax(0,.66fr) auto;align-items:stretch;}
   .sf-field{padding:13px 16px 14px;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;justify-content:center;}
   .sf-field > label,.sf-date label{display:block;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
   .sf-field select,.sf-date input{width:100%;border:0;background:transparent;font:inherit;font-size:.96rem;font-weight:700;color:var(--ink);padding:1px 0;min-height:28px;outline:none;cursor:pointer;}
@@ -84,6 +84,10 @@
   .sf-date{min-width:0;}
   .sf-date input{font-weight:600;font-size:.9rem;}
   .sf-arrow{color:var(--muted);font-size:.85rem;margin-top:14px;}
+  .sf-from select,.sf-trip select{font-size:.88rem;}
+  .sf-trip{min-width:0;}
+  .sf-date-note{display:block;font-size:.6rem;font-weight:700;color:var(--accent-hover);margin-top:1px;line-height:1.2;}
+  .sf-date-note[hidden]{display:none;}
   .sf-submit{padding:10px;display:flex;}
   .search-cta{flex:1;appearance:none;-webkit-appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:1rem;font-weight:800;letter-spacing:.01em;border-radius:14px;padding:0 24px;min-height:54px;cursor:pointer;white-space:nowrap;transition:background .15s ease,transform .15s ease;}
   .search-cta:hover,.search-cta:focus-visible{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px);}
@@ -127,6 +131,16 @@
   .bi-open{flex:none;text-decoration:none;font-size:.68rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;min-height:28px;display:inline-flex;align-items:center;white-space:nowrap;}
   .bi-open:hover,.bi-open:focus{background:var(--accent-hover);border-color:var(--accent-hover);}
   .b-item.is-off .bi-open{display:none;}
+  .bi-pick{display:block;margin:5px 0 0 23px;font-size:.68rem;line-height:1.35;color:var(--brand-dark);font-weight:800;}
+  .bi-pick em{font-style:normal;font-weight:600;color:var(--muted);}
+  .bi-pick .cur{display:inline-block;margin-left:4px;font-weight:700;color:var(--accent-hover);}
+  .bi-pick[hidden]{display:none;}
+  .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 2px;}
+  .share-btn{appearance:none;-webkit-appearance:none;font:inherit;font-size:.78rem;font-weight:800;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:9px 15px;min-height:40px;cursor:pointer;white-space:nowrap;}
+  .share-btn:hover,.share-btn:focus-visible{background:#FCE7EA;}
+  .share-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .share-status{font-size:.78rem;font-weight:800;color:var(--accent);}
+  .share-status:empty{display:none;}
   .bi-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;padding-left:23px;flex-wrap:wrap;}
   .bi-opt{display:inline-flex;gap:2px;padding:2px;background:var(--soft);border:1px solid var(--line);border-radius:999px;}
   .bi-opt-btn{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-size:.68rem;font-weight:700;color:var(--muted);padding:3px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:24px;}
@@ -268,9 +282,16 @@
   .credits li{margin-bottom:5px;break-inside:avoid;}
   .credits a{color:#fff;}
 
+  @media (max-width:1100px){
+    .search-form{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .sf-field{border-bottom:1px solid var(--line);}
+    .sf-guests,.sf-submit{border-bottom:0;}
+    .sf-submit{grid-column:1/-1;border-top:1px solid var(--line);}
+  }
   @media (max-width:960px){
     .search-form{grid-template-columns:1fr;}
     .sf-field{border-right:0;border-bottom:1px solid var(--line);}
+    .sf-guests{border-bottom:1px solid var(--line);}
     .bundle-grid{grid-template-columns:1fr;}
     .city-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
     .grid{grid-template-columns:1fr;}
@@ -325,6 +346,33 @@
     <!-- Unified All-in-One Search Bar -->
     <section class="search-widget" id="search" aria-label="All-in-One trip search">
       <form class="search-form" id="tripSearchForm" novalidate>
+        <div class="sf-field sf-from">
+          <label for="originSelect">From</label>
+          <select id="originSelect" name="from">
+            <option value="HAN" selected>Hanoi (HAN)</option>
+            <option value="SGN">Ho Chi Minh City (SGN)</option>
+            <option value="BKK">Bangkok (BKK)</option>
+            <option value="SIN">Singapore (SIN)</option>
+            <option value="KUL">Kuala Lumpur (KUL)</option>
+            <option value="DEL">Delhi (DEL)</option>
+            <option value="BOM">Mumbai (BOM)</option>
+            <option value="SYD">Sydney (SYD)</option>
+            <option value="MEL">Melbourne (MEL)</option>
+            <option value="TYO">Tokyo (TYO)</option>
+            <option value="LON">London (LON)</option>
+            <option value="PAR">Paris (PAR)</option>
+            <option value="NYC">New York (NYC)</option>
+            <option value="ICN">Seoul (ICN)</option>
+            <option value="">Any — choose on partner</option>
+          </select>
+        </div>
+        <div class="sf-field sf-trip">
+          <label for="tripSelect">Trip type</label>
+          <select id="tripSelect" name="trip">
+            <option value="roundtrip" selected>Round-trip</option>
+            <option value="oneway">One-way</option>
+          </select>
+        </div>
         <div class="sf-field sf-dest">
           <label for="destSelect">Where to?</label>
           <select id="destSelect" name="destination">
@@ -357,8 +405,9 @@
           </div>
           <span class="sf-arrow" aria-hidden="true">→</span>
           <div class="sf-date">
-            <label for="checkoutDate">Check-out</label>
+            <label for="checkoutDate" id="checkoutLabel">Check-out</label>
             <input type="date" id="checkoutDate" name="checkout">
+            <span class="sf-date-note" id="checkoutNote" hidden>Flights one-way · this is your stay check-out</span>
           </div>
         </div>
         <div class="sf-field sf-guests">
@@ -398,6 +447,11 @@
       </div>
       <p class="bundles-line" id="bundlesIndia" role="note" hidden>Departing from India? Confirm Airalo eSIM availability before flying, or switch the eSIM item to Local SIM / compare roaming.</p>
       <p class="bundles-line" id="bundlesAssumed" role="note" hidden></p>
+      <p class="bundles-line" id="bundlesKlook" role="note" hidden></p>
+      <div class="share-row">
+        <button type="button" class="share-btn" id="copyTripLink">Copy Shareable Trip Link</button>
+        <span class="share-status" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
       <div class="bundle-grid" id="bundleGrid"></div>
       <p class="bundles-note">Every set is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. All <strong>Open</strong> buttons are paid/affiliate links. Go City passes are offered only for Singapore, Paris, London &amp; New York.</p>
     </div>
@@ -1288,6 +1342,68 @@
   var GOCITY_CITIES = { "singapore": true, "paris": true, "london": true, "new-york": true };
   var INDIA_AIRALO_CITIES = { "bangkok": true, "da-nang": true };
 
+  // ------------------------------------------------------------------ //
+  // Verified city / country deep-link data (checked live 2026-12-28).
+  // Every URL built from this table uses the partner's own verified
+  // parameter format and keeps our tracking IDs:
+  //   Klook AID 150630 (aff_adid 1715597) · Travelpayouts marker 831025
+  //   SafetyWing referenceID 26668066
+  // Where a partner has no city-level page (Tiqets: Maldives, Medellín),
+  // the builder falls back to the verified generic tracking link.
+  // ------------------------------------------------------------------ //
+  var CITY_DEEP = {
+    "tokyo":       { air: "TYO", klook: { id: "28", stype: "city", title: "Tokyo" }, tiqets: "tokyo-attractions-c72181", airalo: "japan-esim", wp: "tokyo", gocity: null },
+    "singapore":   { air: "SIN", klook: { id: "6", stype: "city", title: "Singapore" }, tiqets: "singapore-attractions-c78125", airalo: "singapore-esim", wp: "singapore", gocity: "singapore" },
+    "paris":       { air: "PAR", klook: { id: "107", stype: "city", title: "Paris" }, tiqets: "things-to-do-in-paris-c66746", airalo: "france-esim", wp: "paris", gocity: "paris" },
+    "london":      { air: "LON", klook: { id: "106", stype: "city", title: "London" }, tiqets: "london-attractions-c67458", airalo: "united-kingdom-esim", wp: "london", gocity: "london" },
+    "switzerland": { air: "ZRH", klook: { id: "138", stype: "city", title: "Zurich" }, tiqets: "zurich-attractions-c20", airalo: "switzerland-esim", wp: "zurich", gocity: null },
+    "maldives":    { air: "MLE", klook: { stype: "district", svalue: "1091", title: "Maldives", override: "Maldives" }, tiqets: null, airalo: "maldives-esim", wp: "male", gocity: null },
+    "new-york":    { air: "NYC", klook: { id: "93", stype: "city", title: "New York" }, tiqets: "new-york-attractions-c260932", airalo: "united-states-esim", wp: "new-york", gocity: "new-york" },
+    "chiang-mai":  { air: "CNX", klook: { id: "703137", stype: "city", title: "Chiang Mai" }, tiqets: "chiang-mai-attractions-c78479", airalo: "thailand-esim", wp: "chiang-mai", gocity: null },
+    "bali":        { air: "DPS", klook: { stype: "province", svalue: "8", title: "Bali", override: "Bali, Indonesia" }, tiqets: "bali-attractions-c267738", airalo: "indonesia-esim", wp: "bali", gocity: null },
+    "da-nang":     { air: "DAD", klook: { id: "74", stype: "city", title: "Da Nang" }, tiqets: "da-nang-attractions-c82698", airalo: "vietnam-esim", wp: "da-nang", gocity: null },
+    "lisbon":      { air: "LIS", klook: { id: "308", stype: "city", title: "Lisbon" }, tiqets: "lisbon-attractions-c76528", airalo: "portugal-esim", wp: "lisbon", gocity: null },
+    "mexico-city": { air: "MEX", klook: { id: "5238", stype: "city", title: "Mexico City" }, tiqets: "mexico-city-attractions-c74040", airalo: "mexico-esim", wp: "mexico-city", gocity: null },
+    "taipei":      { air: "TPE", klook: { id: "19", stype: "city", title: "Taipei" }, tiqets: "taipei-attractions-c79181", airalo: "taiwan-esim", wp: "taipei", gocity: null },
+    "medellin":    { air: "MDE", klook: { id: "45040", stype: "city", title: "Medellin" }, tiqets: null, airalo: "colombia-esim", wp: "medellin", gocity: null },
+    "bangkok":     { air: "BKK", klook: { id: "4", stype: "city", title: "Bangkok" }, tiqets: "bangkok-attractions-c78586", airalo: "thailand-esim", wp: "bangkok", gocity: null }
+  };
+
+  // Da Nang "Zero-Search" curated picks (real Klook / partner pages, checked 2026-12-28).
+  // Names + ratings come from the live listing; prices always stay on the partner page.
+  var DA_NANG_PICKS = {
+    value: {
+      stays: { name: "Golden Sun Hotel Danang", note: "budget · 4.6/5 · breakfast buffet available", url: "https://www.klook.com/hotels/detail/1220865-golden-sun-hotel-danang/" },
+      tours: { name: "Marble Mountain & Hoi An Day Tour from Da Nang", note: "Klook · 4.4/5 · 20K+ booked", url: "https://www.klook.com/activity/13570-marble-mountain-hoi-an-day-tour-da-nang/" },
+      esim: { name: "Vietnam eSIM — Airalo", note: "country plan · check phone compatibility" },
+      pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
+    },
+    comfort: {
+      stays: { name: "Grand Sunrise Boutique Hotel", note: "boutique · 4.7/5 · rooftop pool", url: "https://www.klook.com/hotels/detail/406483-grand-sunrise-boutique-hotel/" },
+      tours: { name: "Ba Na Hills & Golden Bridge Day Tour (late departure option)", note: "Klook · 4.5/5 · 4.9K reviews", url: "https://www.klook.com/activity/13187-ba-na-hills-day-tour-wax-statue-museum-admission-ticket-da-nang/" },
+      esim: { name: "Vietnam eSIM — Airalo", note: "country plan · check phone compatibility" },
+      pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
+    },
+    luxury: {
+      stays: { name: "InterContinental Danang Sun Peninsula Resort by IHG", note: "private bay beach · 4.8/5 · 818 reviews", url: "https://www.klook.com/hotels/detail/116077-intercontinental-danang-sun-peninsula-resort-by-ihg/" },
+      tours: { name: "Da Nang: Ba Na Hills & Hoi An Private Full-Day Tour", note: "Klook · private tour", url: "https://www.klook.com/activity/14311-private-hoi-an-day-tour-from-da-nang/" },
+      esim: { name: "Vietnam eSIM — Airalo", note: "country plan · check phone compatibility" },
+      pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
+    }
+  };
+  var CURATED_LABEL = "Curated pick · verify live price & availability";
+
+  var KIWI_FALLBACK = "https://tp.media/click?shmarker=831025&promo_id=3673&source_type=link&type=click&campaign_id=111";
+  var KLOOK_AFF_BASE = "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=";
+  var KLOOK_HOTELS_BASE = KLOOK_AFF_BASE + encodeURIComponent("https://www.klook.com/hotels/");
+  var KLOOK_TOURS_BASE = "https://www.klook.com/?aid=150630";
+  var AIRALO_BASE = "https://airalo.tpx.lt/7rplJBSG";
+  var WP_BASE = "https://tpx.lt/uKSuD7Lr";
+  var TIQETS_BASE = "https://tiqets.tpx.lt/Yuhv0Ihx";
+  var GOCITY_BASE = "https://gocity.tpx.lt/H7WqrlEd";
+  var SAFETYWING_URL = "https://safetywing.com/nomad-insurance?referenceID=26668066&utm_source=26668066&utm_medium=Ambassador";
+  var KLOOK_MAX_NIGHTS = 28;
+
   // All 6 trip items (+ Go City only where a pass is sold). Every Open button is a real affiliate link.
   var BUNDLE_ITEMS = [
     { key: "flights", icon: "✈️", label: "Flights", partner: "Kiwi.com",
@@ -1349,6 +1465,11 @@
 
   var searchForm = document.getElementById("tripSearchForm");
   var destSelect = document.getElementById("destSelect");
+  var originSelect = document.getElementById("originSelect");
+  var tripSelect = document.getElementById("tripSelect");
+  var checkoutLabelEl = document.getElementById("checkoutLabel");
+  var checkoutNoteEl = document.getElementById("checkoutNote");
+  var bundlesKlook = document.getElementById("bundlesKlook");
   var checkinInput = document.getElementById("checkinDate");
   var checkoutInput = document.getElementById("checkoutDate");
   var guestSelect = document.getElementById("guestSelect");
@@ -1464,6 +1585,7 @@
           html += '<a class="bi-open" href="' + lk.url + '" data-partner="' + lk.partner + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="' + escHtml(lk.aria) + '">' + escHtml(lk.label) + '</a>';
         }
         html += '</div>';
+        html += '<span class="bi-pick" data-pick hidden></span>';
         html += '<div class="bi-bottom">';
         html += '<span class="bi-opt" role="group" aria-label="' + escHtml(it.label) + ' option">';
         for (var o = 0; o < it.options.length; o++) {
@@ -1514,6 +1636,146 @@
     });
   }
 
+  // ------------------------------------------------------------------ //
+  // Dynamic affiliate deep-link builders (verified live 2026-12-28)
+  // ------------------------------------------------------------------ //
+  function addDays(dateStr, n) {
+    var d = parseDateInput(dateStr);
+    if (!d) return "";
+    d.setDate(d.getDate() + n);
+    return isoDate(d);
+  }
+  function nightsBetween(ci, co) {
+    var a = parseDateInput(ci), b = parseDateInput(co);
+    if (!a || !b) return 0;
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+  function klookAff(siteUrl) {
+    return KLOOK_AFF_BASE + encodeURIComponent(siteUrl);
+  }
+  function klookStayQuery(ctx) {
+    var nights = nightsBetween(ctx.ci, ctx.co);
+    if (nights <= 0) return "";
+    var co = ctx.co;
+    if (nights > KLOOK_MAX_NIGHTS) co = addDays(ctx.ci, KLOOK_MAX_NIGHTS);
+    return "check_in=" + ctx.ci + "&check_out=" + co + "&adult_num=" + ctx.guests + "&child_num=0&room_num=1";
+  }
+  function klookSearchLink(ctx) {
+    var m = CITY_DEEP[ctx.slug];
+    if (!m || !m.klook) return KLOOK_HOTELS_BASE;
+    var k = m.klook;
+    var q = [];
+    if (k.id) q.push("city_id=" + encodeURIComponent(k.id));
+    q.push("stype=" + encodeURIComponent(k.stype));
+    q.push("svalue=" + encodeURIComponent(k.id || k.svalue));
+    if (k.override) q.push("override=" + encodeURIComponent(k.override));
+    q.push("title=" + encodeURIComponent(k.title));
+    var stayQ = klookStayQuery(ctx);
+    if (stayQ) q.push(stayQ);
+    return klookAff("https://www.klook.com/hotels/searchresult/?" + q.join("&"));
+  }
+  function klookHotelLink(hotelUrl, ctx) {
+    var stayQ = klookStayQuery(ctx);
+    if (!stayQ) return klookAff(hotelUrl);
+    return klookAff(hotelUrl + (hotelUrl.indexOf("?") === -1 ? "?" : "&") + stayQ);
+  }
+  function kiwiLink(ctx) {
+    var m = CITY_DEEP[ctx.slug];
+    if (!m || !m.air || !ctx.origin || !ctx.ci) return KIWI_FALLBACK;
+    var deep = "https://www.kiwi.com/deep?from=" + encodeURIComponent(ctx.origin) + "&to=" + encodeURIComponent(m.air) + "&departure=" + ctx.ci;
+    if (ctx.trip === "roundtrip") deep += "&return=" + ctx.co;
+    deep += "&adults=" + ctx.guests + "&lang=en";
+    return "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=" + encodeURIComponent(deep);
+  }
+  function airaloLink(slug) {
+    var m = CITY_DEEP[slug];
+    if (!m || !m.airalo) return AIRALO_BASE;
+    return AIRALO_BASE + "?u=" + encodeURIComponent("https://www.airalo.com/" + m.airalo);
+  }
+  function pickupLink(slug) {
+    var m = CITY_DEEP[slug];
+    if (!m || !m.wp) return WP_BASE;
+    return WP_BASE + "?u=" + encodeURIComponent("https://www.welcomepickups.com/" + m.wp + "/");
+  }
+  function tiqetsLink(slug) {
+    var m = CITY_DEEP[slug];
+    if (!m || !m.tiqets) return TIQETS_BASE;
+    return TIQETS_BASE + "?u=" + encodeURIComponent("https://www.tiqets.com/en/" + m.tiqets + "/");
+  }
+  function gocityLink(slug) {
+    var m = CITY_DEEP[slug];
+    if (!m || !m.gocity) return GOCITY_BASE;
+    return GOCITY_BASE + "?u=" + encodeURIComponent("https://gocity.com/en/" + m.gocity);
+  }
+  function pickFor(bundleId, slug, key) {
+    if (slug !== "da-nang") return null;
+    var b = DA_NANG_PICKS[bundleId];
+    return b && b[key] ? b[key] : null;
+  }
+  function itemLinks(key, bundleId, slug, ctx) {
+    if (key === "flights") return [{ label: "Open", url: kiwiLink(ctx), partner: "kiwi", aria: "Open Kiwi.com flights" }];
+    if (key === "stays") {
+      var pick = pickFor(bundleId, slug, "stays");
+      if (pick && pick.url) return [{ label: "Open", url: klookHotelLink(pick.url, ctx), partner: "klookhotels", aria: "Open " + pick.name + " on Klook" }];
+      return [{ label: "Open", url: klookSearchLink(ctx), partner: "klookhotels", aria: "Open Klook Hotels" }];
+    }
+    if (key === "esim") return [{ label: "Open", url: airaloLink(slug), partner: "airalo", aria: "Open Airalo eSIM" }];
+    if (key === "insurance") return [{ label: "Open", url: SAFETYWING_URL, partner: "safetywing", aria: "Open SafetyWing insurance" }];
+    if (key === "pickup") return [{ label: "Open", url: pickupLink(slug), partner: "welcomepickups", aria: "Open Welcome Pickups airport pickup" }];
+    if (key === "tours") {
+      var pickT = pickFor(bundleId, slug, "tours");
+      var kUrl = pickT && pickT.url ? klookAff(pickT.url) : KLOOK_TOURS_BASE;
+      return [
+        { label: "Open Klook", url: kUrl, partner: "klook", aria: "Open Klook tours" },
+        { label: "Open Tiqets", url: tiqetsLink(slug), partner: "tiqets", aria: "Open Tiqets attraction tickets" }
+      ];
+    }
+    if (key === "gocity") return [{ label: "Open", url: gocityLink(slug), partner: "gocity", aria: "Open Go City passes" }];
+    return [];
+  }
+
+  function hasSelectOption(sel, val) {
+    if (!sel) return false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === val) return true;
+    return false;
+  }
+  function readShareParams() {
+    var params = {};
+    var qs = String(location.search || "").replace(/^\?/, "");
+    if (!qs) return params;
+    var parts = qs.split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf("=");
+      if (eq === -1) continue;
+      try { params[decodeURIComponent(parts[i].slice(0, eq))] = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, " ")); } catch (err) {}
+    }
+    return params;
+  }
+  function tripShareUrl() {
+    var q = [];
+    q.push("from=" + encodeURIComponent(originSelect ? originSelect.value : ""));
+    q.push("trip=" + encodeURIComponent(tripSelect ? tripSelect.value : "roundtrip"));
+    q.push("city=" + encodeURIComponent(destSelect ? destSelect.value : "tokyo"));
+    q.push("in=" + encodeURIComponent(checkinInput ? checkinInput.value : ""));
+    q.push("out=" + encodeURIComponent(checkoutInput ? checkoutInput.value : ""));
+    q.push("guests=" + encodeURIComponent(guestSelect ? guestSelect.value : "2"));
+    return location.origin + location.pathname + "?" + q.join("&");
+  }
+  function syncUrl() {
+    if (!window.history || !history.replaceState) return;
+    try { history.replaceState(null, "", tripShareUrl()); } catch (err) {}
+  }
+  function loadFromUrl() {
+    var p = readShareParams();
+    if (!p || !p.city) return;
+    if (p.from !== undefined && hasSelectOption(originSelect, p.from)) originSelect.value = p.from;
+    if ((p.trip === "roundtrip" || p.trip === "oneway") && tripSelect) tripSelect.value = p.trip;
+    if (hasSelectOption(destSelect, p.city)) destSelect.value = p.city;
+    if (p["in"] && parseDateInput(p["in"]) && checkinInput) checkinInput.value = p["in"];
+    if (p.out && parseDateInput(p.out) && checkoutInput) checkoutInput.value = p.out;
+    if (p.guests && hasSelectOption(guestSelect, p.guests)) guestSelect.value = p.guests;
+  }
+
   function updateBundles() {
     if (!bundleGrid) return;
     var slug = destSelect ? destSelect.value : "tokyo";
@@ -1523,6 +1785,27 @@
     var base = getBase(slug);
     var guestLabel = guests >= 8 ? "8+ travelers" : guests + (guests === 1 ? " traveler" : " travelers");
     var days = nights + 1;
+    var tripType = tripSelect ? tripSelect.value : "roundtrip";
+    var ctx = {
+      origin: originSelect ? originSelect.value : "HAN",
+      trip: tripType,
+      slug: slug,
+      ci: checkinInput ? checkinInput.value : "",
+      co: checkoutInput ? checkoutInput.value : "",
+      guests: guests
+    };
+    if (checkoutLabelEl) checkoutLabelEl.textContent = tripType === "oneway" ? "Stay check-out" : "Check-out";
+    if (checkoutNoteEl) checkoutNoteEl.hidden = tripType !== "oneway";
+    var stayNights = nightsBetween(ctx.ci, ctx.co);
+    if (bundlesKlook) {
+      if (stayNights > KLOOK_MAX_NIGHTS) {
+        bundlesKlook.hidden = false;
+        bundlesKlook.textContent = "Klook Hotels accepts stays up to " + KLOOK_MAX_NIGHTS + " nights — its link pre-fills " + ctx.ci + " → " + addDays(ctx.ci, KLOOK_MAX_NIGHTS) + " (the first " + KLOOK_MAX_NIGHTS + " nights). Split a longer stay or change the dates on Klook.";
+      } else {
+        bundlesKlook.hidden = true;
+        bundlesKlook.textContent = "";
+      }
+    }
     var summaryCity = city ? city.name : "Other destination";
     var isGocityCity = !!(city && GOCITY_CITIES[slug]);
     var india = !!(city && INDIA_AIRALO_CITIES[slug]);
@@ -1571,6 +1854,27 @@
         var costEl = li.querySelector("[data-cost]");
         if (costEl) costEl.textContent = on ? usd(cost) : "Not included";
         if (on) { total += cost; included += 1; }
+        var itemLks = itemLinks(key, b.id, slug, ctx);
+        var anchors = li.querySelectorAll(".bi-open");
+        for (var a = 0; a < anchors.length; a++) {
+          var l2 = itemLks[a];
+          if (!l2) continue;
+          anchors[a].setAttribute("href", l2.url);
+          anchors[a].textContent = l2.label;
+          anchors[a].setAttribute("aria-label", l2.aria);
+          anchors[a].setAttribute("data-partner", l2.partner);
+        }
+        var pickEl = li.querySelector("[data-pick]");
+        var pick = pickFor(b.id, slug, key);
+        if (pickEl) {
+          if (pick) {
+            pickEl.hidden = false;
+            pickEl.innerHTML = escHtml(pick.name) + " <em>· " + escHtml(pick.note) + "</em><span class=\"cur\">" + escHtml(CURATED_LABEL) + "</span>";
+          } else {
+            pickEl.hidden = true;
+            pickEl.textContent = "";
+          }
+        }
       }
       var totalEl = card.querySelector("[data-total]");
       if (totalEl) totalEl.textContent = usd(total);
@@ -1589,6 +1893,7 @@
       var excl = card.querySelector("[data-excl]");
       if (excl) excl.textContent = "Excl. meals & local transport — typical estimate " + usd(base.daily) + "/person/day (" + days + " days).";
     }
+    syncUrl();
   }
 
   if (searchForm) {
@@ -1599,10 +1904,48 @@
     });
   }
   if (destSelect) destSelect.addEventListener("change", updateBundles);
+  if (originSelect) originSelect.addEventListener("change", updateBundles);
+  if (tripSelect) tripSelect.addEventListener("change", updateBundles);
   if (checkinInput) checkinInput.addEventListener("change", updateBundles);
   if (checkoutInput) checkoutInput.addEventListener("change", updateBundles);
   if (guestSelect) guestSelect.addEventListener("change", updateBundles);
 
+  var copyTripBtn = document.getElementById("copyTripLink");
+  var copyStatusEl = document.getElementById("copyStatus");
+  var copyTimer = null;
+  function showCopyStatus(ok) {
+    if (!copyStatusEl) return;
+    copyStatusEl.textContent = ok ? "Copied!" : "Copy failed — copy the address bar link instead";
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { copyStatusEl.textContent = ""; }, 2400);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  if (copyTripBtn) {
+    copyTripBtn.addEventListener("click", function () {
+      copyText(tripShareUrl()).then(showCopyStatus);
+    });
+  }
+
+  loadFromUrl();
   buildBundles();
   updateBundles();
 })();
