@@ -1815,10 +1815,18 @@
         for (var a = 0; a < anchors.length; a++) {
           var l2 = itemLks[a];
           if (!l2) continue;
-          anchors[a].setAttribute("href", l2.url);
-          anchors[a].textContent = l2.label;
-          anchors[a].setAttribute("aria-label", l2.aria);
-          anchors[a].setAttribute("data-partner", l2.partner);
+          var cur = anchors[a];
+          if (cur.getAttribute("data-deeplink") === l2.url) continue;
+          var na = document.createElement("a");
+          na.className = "bi-open";
+          na.setAttribute("target", "_blank");
+          na.setAttribute("rel", "sponsored noopener noreferrer");
+          na.setAttribute("data-partner", l2.partner);
+          na.setAttribute("aria-label", l2.aria);
+          na.setAttribute("data-deeplink", l2.url);
+          na.setAttribute("href", l2.url);
+          na.textContent = l2.label;
+          cur.parentNode.replaceChild(na, cur);
         }
         var pickEl = li.querySelector("[data-pick]");
         var pick = pickFor(b.id, slug, key);
