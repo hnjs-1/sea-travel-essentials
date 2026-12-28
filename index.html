@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TripAllOne — All-in-One Trip Kit: Insurance, eSIM, Transfers &amp; Tours</title>
-<meta name="description" content="TripAllOne: one honest kit for every trip. Compare travel insurance, eSIM data, airport pickups, attraction tickets and city passes with clear live vs. coming-soon status. Includes a trip cost and fee saver calculator.">
+<meta name="description" content="TripAllOne: one honest kit for every trip. Compare flights, stays, travel insurance, eSIM data, airport pickups, attraction tickets and city passes — all six live. Includes a trip cost and fee saver calculator.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hnjs-1.github.io/sea-travel-essentials/">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="TripAllOne — One Honest Kit for Every Trip">
 <meta name="twitter:description" content="Flights, stays, eSIM, insurance, transfers &amp; tours — side-by-side tradeoffs and local alternatives, not hype.">
 <meta name="twitter:image" content="https://hnjs-1.github.io/sea-travel-essentials/assets/images/hero.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239F1239'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-family='Georgia,serif' font-weight='700' fill='white'%3ETA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
 <style>
   :root{
     --ink:#111827; --muted:#5b6470; --paper:#faf9f6; --card:#ffffff; --line:#e8e1d5;
@@ -50,7 +50,7 @@
   .hero-inner{flex:1;display:flex;flex-direction:column;width:100%;padding-top:20px;padding-bottom:46px;}
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;}
   .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.28rem;letter-spacing:-.01em;}
-  .brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);border:1px solid rgba(255,255,255,.42);font-family:var(--serif);font-size:.8rem;letter-spacing:.02em;}
+  .brand-mark{display:block;width:32px;height:32px;flex:none;border-radius:8px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));}
   .topnav{display:flex;flex-wrap:wrap;gap:5px 6px;justify-content:flex-end;}
   .topnav a{color:#fff;text-decoration:none;font-size:.84rem;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);}
   .topnav a:hover,.topnav a:focus{background:rgba(255,255,255,.22);}
@@ -252,7 +252,7 @@
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div class="topbar">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">TA</span> TripAllOne</a>
+      <a class="brand" href="#top"><img class="brand-mark" src="assets/logo/logo-mark.png" alt="TripAllOne" width="32" height="32"> TripAllOne</a>
       <nav class="topnav" aria-label="Page sections">
         <a href="#compare">Compare</a>
         <a href="#calculator">Calculator</a>
@@ -279,7 +279,7 @@
     <div class="wrap">
       <div class="stack-head">
         <h2 id="stack-title">The Complete Trip Stack</h2>
-        <p>Six pillars · honest status</p>
+        <p>Six pillars · all Live</p>
       </div>
       <ul class="stack-grid">
         <li class="stack-tile">
@@ -305,15 +305,15 @@
         <li class="stack-tile">
           <span class="stack-ico" aria-hidden="true">🏨</span>
           <span class="stack-name">Stays &amp; Hotels</span>
-          <span class="pill soon">Soon</span>
+          <span class="pill live">Live</span>
         </li>
         <li class="stack-tile">
           <span class="stack-ico" aria-hidden="true">✈️</span>
           <span class="stack-name">Flights</span>
-          <span class="pill soon">Soon</span>
+          <span class="pill live">Live</span>
         </li>
       </ul>
-      <p class="stack-note">Live = linked now. Soon = in progress, not linked yet — Stays (Agoda · Booking · Trip.com) and Flights (Kiwi.com · Trip.com). *Go City passes: Singapore, Paris, London &amp; New York only.</p>
+      <p class="stack-note">All six pillars are live and linked below. *Go City passes: Singapore, Paris, London &amp; New York only. Larger hotel/flight brands (Booking.com, Agoda, Trip.com) will be added as partner access unlocks.</p>
     </div>
   </section>
 
@@ -480,7 +480,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="compare-title">Compare before you book</h2>
-        <p>Live partner links are marked paid/affiliate. Wise and Agoda are coming soon and not linked yet. Prices and availability change — always confirm on the provider's official site.</p>
+        <p>Live partner links are marked paid/affiliate. All six Trip Stack pillars are live — Wise is coming soon and not linked yet. Prices and availability change — always confirm on the provider's official site.</p>
       </div>
 
       <div class="grid">
@@ -650,6 +650,62 @@
           </div>
         </article>
 
+        <!-- Flights -->
+        <article class="card" data-partner="kiwi">
+          <span class="tag">Flights</span>
+          <h3>Flights — Kiwi.com</h3>
+          <p class="partner">Partner: Kiwi.com</p>
+          <ul class="tradeoffs">
+            <li class="tradeoff good"><span class="t-ico" aria-hidden="true">✓</span><span class="t-label">Good for</span><span class="t-text">travelers who want to compare fares across many airlines in one search and book in one place.</span></li>
+            <li class="tradeoff watch"><span class="t-ico" aria-hidden="true">!</span><span class="t-label">Watch out</span><span class="t-text">check baggage fees and self-transfer rules (separate tickets) and compare the total against the airline's own site before booking.</span></li>
+          </ul>
+          <details class="terms">
+            <summary>Key terms &amp; notes</summary>
+            <div class="terms-body">
+              <p class="suits-full">Suits travelers who want to compare fares across many airlines in one search and book in one place; check baggage fees and self-transfer rules (separate tickets) and compare the total against the airline's own site before booking. Check current price.</p>
+              <p>Multi-airline flight search across many carriers in one place.</p>
+              <p class="policy-note" role="note">Check current price and airline fare rules. 30-day cookie on desktop &amp; mobile web (in-app bookings excluded from partner credit).</p>
+              <ul>
+                <li>Compare the total with baggage and seat fees against the airline's own site</li>
+                <li>Check whether the itinerary uses separate tickets (self-transfer) and allows enough connection time</li>
+                <li>Read the fare rules for changes, cancellations and refunds before booking</li>
+              </ul>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn" href="https://tp.media/click?shmarker=831025&amp;promo_id=3673&amp;source_type=link&amp;type=click&amp;campaign_id=111" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer">See Kiwi.com flights →</a>
+            <span class="paid-note">Paid/affiliate link · we may earn a commission · check airline fare rules, baggage fees &amp; self-transfer terms</span>
+          </div>
+        </article>
+
+        <!-- Stays & Hotels -->
+        <article class="card" data-partner="klookhotels">
+          <span class="tag">Stays &amp; Hotels</span>
+          <h3>Stays &amp; Hotels — Klook Hotels</h3>
+          <p class="partner">Partner: Klook Hotels</p>
+          <ul class="tradeoffs">
+            <li class="tradeoff good"><span class="t-ico" aria-hidden="true">✓</span><span class="t-label">Good for</span><span class="t-text">travelers who want to book hotels and stays in Asia alongside tours and activities in one place.</span></li>
+            <li class="tradeoff watch"><span class="t-ico" aria-hidden="true">!</span><span class="t-label">Watch out</span><span class="t-text">compare the total price including taxes and fees with other booking sites and check the hotel's own cancellation policy before booking.</span></li>
+          </ul>
+          <details class="terms">
+            <summary>Key terms &amp; notes</summary>
+            <div class="terms-body">
+              <p class="suits-full">Suits travelers who want to book hotels and stays in Asia alongside tours and activities in one place; compare the total price including taxes and fees with other booking sites and check the hotel's own cancellation policy before booking. Check current price.</p>
+              <p>Hotels and stays in Asia and beyond, booked alongside Klook's tours and activities.</p>
+              <p class="policy-note" role="note">Check current price, taxes, and cancellation policy. 7-day cookie applies to hotel bookings (standard 30 days on other categories).</p>
+              <ul>
+                <li>Compare the total price including taxes and fees with other booking sites</li>
+                <li>Check the hotel's own cancellation policy and prepay vs. pay-at-hotel rules</li>
+                <li>Hotel prices swing by season — check current price for your dates</li>
+              </ul>
+            </div>
+          </details>
+          <div class="actions">
+            <a class="btn" href="https://affiliate.klook.com/redirect?aid=150630&amp;aff_adid=1715597&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2F" data-partner="klookhotels" target="_blank" rel="sponsored noopener noreferrer">See Klook Hotels →</a>
+            <span class="paid-note">Paid/affiliate link · we may earn a commission · check current price, taxes &amp; cancellation policy</span>
+          </div>
+        </article>
+
         <!-- Money Transfer -->
         <article class="card is-soon" data-partner="wise">
           <span class="tag">Money Transfer</span>
@@ -676,7 +732,7 @@
         <article class="card is-soon" data-partner="agoda">
           <span class="tag">Hotels &amp; Stays</span>
           <h3>Hotels &amp; stays</h3>
-          <p class="partner">Partner: Agoda · link coming soon</p>
+          <p class="partner">Partner: Agoda · expanding partner — use Klook Hotels live now</p>
           <p class="summary">Agoda for hotels and stays across Asia and beyond — compare the total price including taxes and fees.</p>
           <details class="terms">
             <summary>Key terms &amp; notes</summary>
@@ -690,7 +746,7 @@
           </details>
           <div class="actions">
             <span class="soon" aria-label="Agoda link coming soon"><span class="dot">Coming soon</span> Agoda link not open yet</span>
-            <span class="paid-note">No tracking link is active for Agoda yet — this space will be linked when it opens</span>
+            <span class="paid-note">Expanding partner — use Klook Hotels live now. No tracking link is active for Agoda yet — this space will be linked when it opens</span>
           </div>
         </article>
 
