@@ -128,8 +128,9 @@
   .bi-name{min-width:0;}
   .bi-name em{font-style:normal;font-weight:600;color:var(--muted);font-size:.72rem;}
   .bi-ico{font-size:.9rem;line-height:1;margin-right:2px;}
-  .bi-open{flex:none;text-decoration:none;font-size:.68rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;min-height:28px;display:inline-flex;align-items:center;white-space:nowrap;}
+  .bi-open{flex:none;appearance:none;-webkit-appearance:none;font:inherit;font-family:inherit;cursor:pointer;text-decoration:none;font-size:.68rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;min-height:28px;display:inline-flex;align-items:center;white-space:nowrap;}
   .bi-open:hover,.bi-open:focus{background:var(--accent-hover);border-color:var(--accent-hover);}
+  .bi-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   .b-item.is-off .bi-open{display:none;}
   .bi-pick{display:block;margin:5px 0 0 23px;font-size:.68rem;line-height:1.35;color:var(--brand-dark);font-weight:800;}
   .bi-pick em{font-style:normal;font-weight:600;color:var(--muted);}
@@ -1538,7 +1539,7 @@
         html += '<label class="bi-check"><input type="checkbox" data-role="include"' + (on ? ' checked' : '') + '><span class="bi-name"><span class="bi-ico" aria-hidden="true">' + it.icon + '</span>' + escHtml(it.label) + ' <em>· ' + escHtml(it.partner) + '</em></span></label>';
         for (var l = 0; l < it.links.length; l++) {
           var lk = it.links[l];
-          html += '<a class="bi-open" href="' + lk.url + '" data-partner="' + lk.partner + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="' + escHtml(lk.aria) + '">' + escHtml(lk.label) + '</a>';
+          html += '<button type="button" class="bi-open" data-partner="' + lk.partner + '" data-deeplink="' + escHtml(lk.url) + '" aria-label="' + escHtml(lk.aria) + '">' + escHtml(lk.label) + '</button>';
         }
         html += '</div>';
         html += '<span class="bi-pick" data-pick hidden></span>';
@@ -1582,6 +1583,15 @@
       updateBundles();
     });
     bundleGrid.addEventListener("click", function (ev) {
+      var opener = closestEl(ev.target, "bi-open");
+      if (opener) {
+        var dl = opener.getAttribute("data-deeplink");
+        if (dl) {
+          var win = window.open(dl, "_blank", "noopener,noreferrer");
+          if (win) { try { win.opener = null; } catch (err) {} }
+        }
+        return;
+      }
       var btn = closestEl(ev.target, "bi-opt-btn");
       if (!btn || btn.disabled) return;
       var li = closestEl(btn, "b-item");
@@ -1811,23 +1821,14 @@
         if (costEl) costEl.textContent = on ? usd(cost) : "Not included";
         if (on) { total += cost; included += 1; }
         var itemLks = itemLinks(key, b.id, slug, ctx);
-        var anchors = li.querySelectorAll(".bi-open");
-        for (var a = 0; a < anchors.length; a++) {
+        var openBtns = li.querySelectorAll(".bi-open");
+        for (var a = 0; a < openBtns.length; a++) {
           var l2 = itemLks[a];
           if (!l2) continue;
-          var cur = anchors[a];
-          if (cur.getAttribute("data-deeplink") === l2.url) continue;
-          var na = document.createElement("a");
-          na.className = "bi-open";
-          na.setAttribute("target", "_blank");
-          na.setAttribute("rel", "sponsored noopener noreferrer");
-          na.setAttribute("data-partner", l2.partner);
-          na.setAttribute("data-product-type", "tp_manual");
-          na.setAttribute("aria-label", l2.aria);
-          na.setAttribute("data-deeplink", l2.url);
-          na.setAttribute("href", l2.url);
-          na.textContent = l2.label;
-          cur.parentNode.replaceChild(na, cur);
+          openBtns[a].setAttribute("data-deeplink", l2.url);
+          openBtns[a].setAttribute("data-partner", l2.partner);
+          openBtns[a].setAttribute("aria-label", l2.aria);
+          openBtns[a].textContent = l2.label;
         }
         var pickEl = li.querySelector("[data-pick]");
         var pick = pickFor(b.id, slug, key);
