@@ -75,21 +75,67 @@
 
   /* ---------- Hero search widget (single unified bar) ---------- */
   .search-widget{background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.34),0 2px 6px rgba(0,0,0,.12);color:var(--ink);margin-top:24px;overflow:hidden;}
-  .search-form{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,.74fr) minmax(0,1.05fr) minmax(0,1.6fr) minmax(0,.66fr) auto;align-items:stretch;}
+  .search-form{display:flex;flex-direction:column;}
+  .sf-main{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.12fr) minmax(0,1.5fr) minmax(0,.95fr);align-items:stretch;}
   .sf-field{padding:13px 16px 14px;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;justify-content:center;}
-  .sf-field > label,.sf-date label{display:block;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+  .sf-main .sf-field:last-child{border-right:0;}
+  .sf-field > label,.sf-date label,.sf-guests-label{display:block;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
   .sf-field select,.sf-date input{width:100%;border:0;background:transparent;font:inherit;font-size:.96rem;font-weight:700;color:var(--ink);padding:1px 0;min-height:28px;outline:none;cursor:pointer;}
   .sf-field select:focus-visible,.sf-date input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
   .sf-dates{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;}
   .sf-date{min-width:0;}
   .sf-date input{font-weight:600;font-size:.9rem;}
   .sf-arrow{color:var(--muted);font-size:.85rem;margin-top:14px;}
-  .sf-from select,.sf-trip select{font-size:.88rem;}
-  .sf-trip{min-width:0;}
+  .sf-from select{font-size:.88rem;}
   .sf-date-note{display:block;font-size:.6rem;font-weight:700;color:var(--accent-hover);margin-top:1px;line-height:1.2;}
   .sf-date-note[hidden]{display:none;}
-  .sf-submit{padding:10px;display:flex;}
-  .search-cta{flex:1;appearance:none;-webkit-appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:1rem;font-weight:800;letter-spacing:.01em;border-radius:14px;padding:0 24px;min-height:54px;cursor:pointer;white-space:nowrap;transition:background .15s ease,transform .15s ease;}
+  .sf-dates.is-oneway .sf-date:last-child input{opacity:.5;}
+  .sf-dates.is-oneway .sf-date:last-child label{color:var(--accent-hover);}
+
+  /* Travelers button + expandable age-breakdown panel */
+  .sf-guests{position:relative;}
+  .sf-guests.is-open{background:var(--accent-soft);}
+  .sf-guest-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-size:.92rem;font-weight:700;color:var(--ink);padding:1px 0;min-height:28px;text-align:left;cursor:pointer;}
+  .sf-guest-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .sf-guest-summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+  .sf-chev{flex:none;font-size:.72rem;color:var(--muted);transition:transform .18s ease;}
+  .sf-guest-btn[aria-expanded="true"] .sf-chev{transform:rotate(180deg);color:var(--accent);}
+  .guest-panel{border-top:1px solid var(--line);background:#fff;padding:13px 16px 14px;}
+  .guest-panel[hidden]{display:none;}
+  .gp-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:8px;}
+  .gp-title{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--brand-dark);}
+  .gp-hint{font-size:.68rem;color:var(--muted);}
+  .gp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .gp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:8px 9px 8px 12px;background:var(--soft);}
+  .gp-info{min-width:0;}
+  .gp-name{display:block;font-size:.86rem;font-weight:800;line-height:1.2;color:var(--ink);}
+  .gp-age{display:block;font-size:.68rem;color:var(--muted);line-height:1.3;margin-top:1px;}
+  .gp-step{display:inline-flex;align-items:center;gap:2px;flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px;}
+  .gp-btn{appearance:none;-webkit-appearance:none;width:32px;height:32px;border-radius:50%;border:1px solid #EAD0D7;background:#fff;color:var(--accent-hover);font:inherit;font-size:1.05rem;font-weight:800;line-height:1;display:inline-grid;place-items:center;cursor:pointer;}
+  .gp-btn:hover:not(:disabled),.gp-btn:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .gp-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .gp-btn:disabled{opacity:.32;cursor:not-allowed;}
+  .gp-count{min-width:24px;text-align:center;font-size:.92rem;font-weight:800;color:var(--ink);}
+  .gp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:10px;}
+  .gp-note{margin:0;font-size:.68rem;line-height:1.4;color:var(--muted);max-width:64ch;}
+  .gp-done{appearance:none;-webkit-appearance:none;font:inherit;font-size:.78rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:8px 22px;min-height:38px;cursor:pointer;}
+  .gp-done:hover,.gp-done:focus-visible{background:var(--accent-hover);border-color:var(--accent-hover);}
+
+  /* Slim footer row: trip-type radios (left/top) + CTA */
+  .sf-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 10px 10px 16px;}
+  .sf-trip-opts{display:flex;align-items:center;gap:6px;min-width:0;}
+  .sf-trip-label{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-right:4px;white-space:nowrap;}
+  .trip-opt{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 11px 5px 8px;min-height:34px;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,background .15s ease,color .15s ease;}
+  .trip-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none;}
+  .trip-mark{flex:none;width:16px;height:16px;border-radius:4px;border:1.5px solid #C9B8BD;background:#fff;display:inline-grid;place-items:center;transition:background .15s ease,border-color .15s ease;}
+  .trip-mark::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(0,-1px);opacity:0;}
+  .trip-opt:hover{border-color:#EAD0D7;background:var(--accent-soft);}
+  .trip-opt input:checked + .trip-mark{background:var(--accent);border-color:var(--accent);}
+  .trip-opt input:checked + .trip-mark::after{opacity:1;}
+  .trip-opt.is-on{border-color:#E9A7B7;background:var(--accent-soft);color:var(--brand-dark);}
+  .trip-opt input:focus-visible + .trip-mark{outline:2px solid var(--accent);outline-offset:2px;}
+  .sf-submit{padding:0;display:flex;flex:0 0 auto;min-width:230px;}
+  .search-cta{flex:1;appearance:none;-webkit-appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:1rem;font-weight:800;letter-spacing:.01em;border-radius:14px;padding:0 24px;min-height:50px;cursor:pointer;white-space:nowrap;transition:background .15s ease,transform .15s ease;}
   .search-cta:hover,.search-cta:focus-visible{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px);}
   .search-cta:focus-visible{outline:2px solid #fff;outline-offset:2px;}
 
@@ -286,15 +332,17 @@
   .credits a{color:#fff;}
 
   @media (max-width:1100px){
-    .search-form{grid-template-columns:repeat(3,minmax(0,1fr));}
-    .sf-field{border-bottom:1px solid var(--line);}
-    .sf-guests,.sf-submit{border-bottom:0;}
-    .sf-submit{grid-column:1/-1;border-top:1px solid var(--line);}
+    .sf-main{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .sf-field{border-bottom:1px solid var(--line);border-right:0;}
+    .sf-from{border-right:1px solid var(--line);}
+    .sf-guests{border-bottom:1px solid var(--line);}
   }
   @media (max-width:960px){
-    .search-form{grid-template-columns:1fr;}
+    .sf-main{grid-template-columns:1fr;}
     .sf-field{border-right:0;border-bottom:1px solid var(--line);}
-    .sf-guests{border-bottom:1px solid var(--line);}
+    .sf-from{border-right:0;}
+    .sf-guests{border-bottom:0;}
+    .guest-panel{border-top:0;border-bottom:1px solid var(--line);}
     .bundle-grid{grid-template-columns:1fr;}
     .city-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
     .grid{grid-template-columns:1fr;}
@@ -304,6 +352,18 @@
     .hero-inner{padding-bottom:28px;}
     .hero-copy{padding-top:32px;}
     .topnav{display:none;}
+    .sf-footer{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px 14px;}
+    .sf-trip-opts{justify-content:center;gap:8px;}
+    .sf-trip-label{display:none;}
+    .trip-opt{flex:1;justify-content:center;min-height:38px;font-size:.84rem;}
+    .sf-submit{min-width:0;width:100%;}
+    .search-cta{width:100%;min-height:54px;}
+    .gp-grid{grid-template-columns:1fr;gap:8px;}
+    .gp-row{padding:7px 10px 7px 14px;}
+    .gp-btn{width:36px;height:36px;}
+    .guest-panel{padding:12px 14px 14px;}
+    .gp-foot{flex-direction:column;align-items:stretch;}
+    .gp-done{width:100%;min-height:44px;}
     .why-grid{grid-template-columns:1fr;}
     .calc-grid{grid-template-columns:1fr;}
     .results{grid-template-columns:1fr;}
@@ -349,6 +409,7 @@
     <!-- Unified All-in-One Search Bar -->
     <section class="search-widget" id="search" aria-label="All-in-One trip search">
       <form class="search-form" id="tripSearchForm" novalidate>
+        <div class="sf-main">
         <div class="sf-field sf-from">
           <label for="originSelect">From</label>
           <select id="originSelect" name="from">
@@ -367,13 +428,6 @@
             <option value="NYC">New York (NYC)</option>
             <option value="LAX">Los Angeles (LAX)</option>
             <option value="">Any — choose on partner</option>
-          </select>
-        </div>
-        <div class="sf-field sf-trip">
-          <label for="tripSelect">Trip type</label>
-          <select id="tripSelect" name="trip">
-            <option value="roundtrip" selected>Round-trip</option>
-            <option value="oneway">One-way</option>
           </select>
         </div>
         <div class="sf-field sf-dest">
@@ -410,24 +464,71 @@
           <div class="sf-date">
             <label for="checkoutDate" id="checkoutLabel">Check-out</label>
             <input type="date" id="checkoutDate" name="checkout">
-            <span class="sf-date-note" id="checkoutNote" hidden>Flights one-way · this is your stay check-out</span>
+            <span class="sf-date-note" id="checkoutNote" hidden>One-way — no return flight date · this is your stay check-out</span>
           </div>
         </div>
         <div class="sf-field sf-guests">
-          <label for="guestSelect">Travelers</label>
-          <select id="guestSelect" name="guests">
-            <option value="1">1 traveler</option>
-            <option value="2" selected>2 travelers</option>
-            <option value="3">3 travelers</option>
-            <option value="4">4 travelers</option>
-            <option value="5">5 travelers</option>
-            <option value="6">6 travelers</option>
-            <option value="7">7 travelers</option>
-            <option value="8">8+ travelers</option>
-          </select>
+          <span class="sf-guests-label" id="guestLabel">Travelers</span>
+          <button type="button" class="sf-guest-btn" id="guestToggle" aria-expanded="false" aria-controls="guestPanel" aria-labelledby="guestLabel guestSummary">
+            <span class="sf-guest-summary" id="guestSummary">2 Adults (12+)</span>
+            <span class="sf-chev" aria-hidden="true">▾</span>
+          </button>
         </div>
-        <div class="sf-submit">
-          <button type="submit" class="search-cta" id="searchCta">View Trip Bundles</button>
+        </div>
+        <div class="guest-panel" id="guestPanel" role="region" aria-label="Travelers — age breakdown" hidden>
+          <div class="gp-head">
+            <span class="gp-title">Travelers · age breakdown</span>
+            <span class="gp-hint">Infants under 2 travel on an adult's lap</span>
+          </div>
+          <div class="gp-grid">
+            <div class="gp-row">
+              <div class="gp-info">
+                <span class="gp-name">Adults</span>
+                <span class="gp-age">Ages 12+</span>
+              </div>
+              <div class="gp-step">
+                <button type="button" class="gp-btn" data-step="adults" data-delta="-1" aria-label="Fewer adults">−</button>
+                <output class="gp-count" id="adultsCount" aria-live="polite">2</output>
+                <button type="button" class="gp-btn" data-step="adults" data-delta="1" aria-label="More adults">+</button>
+              </div>
+            </div>
+            <div class="gp-row">
+              <div class="gp-info">
+                <span class="gp-name">Children</span>
+                <span class="gp-age">Ages 2–11</span>
+              </div>
+              <div class="gp-step">
+                <button type="button" class="gp-btn" data-step="children" data-delta="-1" aria-label="Fewer children">−</button>
+                <output class="gp-count" id="childrenCount" aria-live="polite">0</output>
+                <button type="button" class="gp-btn" data-step="children" data-delta="1" aria-label="More children">+</button>
+              </div>
+            </div>
+            <div class="gp-row">
+              <div class="gp-info">
+                <span class="gp-name">Infants</span>
+                <span class="gp-age">Under 2 · lap</span>
+              </div>
+              <div class="gp-step">
+                <button type="button" class="gp-btn" data-step="infants" data-delta="-1" aria-label="Fewer infants">−</button>
+                <output class="gp-count" id="infantsCount" aria-live="polite">0</output>
+                <button type="button" class="gp-btn" data-step="infants" data-delta="1" aria-label="More infants">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="gp-foot">
+            <p class="gp-note" id="guestNote">1 lap infant per adult · up to 9 travelers per flight search. Infants are not charged in the bundle estimate.</p>
+            <button type="button" class="gp-done" id="guestDone">Done</button>
+          </div>
+        </div>
+        <div class="sf-footer">
+          <div class="sf-trip-opts" role="radiogroup" aria-labelledby="tripTypeLabel">
+            <span class="sf-trip-label" id="tripTypeLabel">Trip type</span>
+            <label class="trip-opt is-on"><input type="radio" name="trip" id="tripRound" value="roundtrip" checked><span class="trip-mark" aria-hidden="true"></span><span>Round-trip</span></label>
+            <label class="trip-opt"><input type="radio" name="trip" id="tripOneway" value="oneway"><span class="trip-mark" aria-hidden="true"></span><span>One-way</span></label>
+          </div>
+          <div class="sf-submit">
+            <button type="submit" class="search-cta" id="searchCta">View Trip Bundles</button>
+          </div>
         </div>
       </form>
     </section>
@@ -443,7 +544,7 @@
         <div>
           <span class="bundles-eyebrow">Ready-Made Trip Bundles</span>
           <h2 id="bundles-title">Three all-in-one sets — Budget to Luxury</h2>
-          <p class="bundles-sub" id="bundlesSub">Tokyo · 5 nights · 2 travelers — pick a set, then customize any item inside.</p>
+          <p class="bundles-sub" id="bundlesSub">Tokyo · 5 nights · 2 Adults (12+) — pick a set, then customize any item inside.</p>
         </div>
         <p class="bundles-flag">Typical estimate · not a live quote</p>
       </div>
@@ -455,7 +556,7 @@
         <span class="share-status" id="copyStatus" role="status" aria-live="polite"></span>
       </div>
       <div class="bundle-grid" id="bundleGrid"></div>
-      <p class="bundles-note">Every set is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flights are priced live on Kiwi.com and are not included in the estimated total. Paid links are tagged. Go City passes are offered only for Singapore, Paris, London &amp; New York.</p>
+      <p class="bundles-note">Every set is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flights are priced live on Kiwi.com and are not included in the estimated total. Paid links are tagged. Go City passes are offered only for Singapore, Paris, London &amp; New York. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
     </div>
   </section>
 
@@ -1420,18 +1521,111 @@
   var searchForm = document.getElementById("tripSearchForm");
   var destSelect = document.getElementById("destSelect");
   var originSelect = document.getElementById("originSelect");
-  var tripSelect = document.getElementById("tripSelect");
+  var tripRadios = document.querySelectorAll('input[name="trip"]');
+  var datesBlock = document.querySelector(".sf-dates");
   var checkoutLabelEl = document.getElementById("checkoutLabel");
   var checkoutNoteEl = document.getElementById("checkoutNote");
   var bundlesKlook = document.getElementById("bundlesKlook");
   var checkinInput = document.getElementById("checkinDate");
   var checkoutInput = document.getElementById("checkoutDate");
-  var guestSelect = document.getElementById("guestSelect");
+  var guestToggle = document.getElementById("guestToggle");
+  var guestPanel = document.getElementById("guestPanel");
+  var guestSummaryEl = document.getElementById("guestSummary");
+  var guestDoneBtn = document.getElementById("guestDone");
+  var guestField = document.querySelector(".sf-guests");
   var bundlesSection = document.getElementById("bundles");
   var bundleGrid = document.getElementById("bundleGrid");
   var bundlesSub = document.getElementById("bundlesSub");
   var bundlesIndia = document.getElementById("bundlesIndia");
   var bundlesAssumed = document.getElementById("bundlesAssumed");
+
+  // ------------------------------------------------------------------ //
+  // Travelers: Adults (12+) · Children (2–11) · Infants (under 2, lap)
+  // Limits: Adults 1–9, Children 0–6, Infants 0–4. Every lap infant needs
+  // an adult and Kiwi.com takes at most 9 passengers per flight search.
+  // ------------------------------------------------------------------ //
+  var TRAVELER_LIMITS = {
+    adults:   { min: 1, max: 9 },
+    children: { min: 0, max: 6 },
+    infants:  { min: 0, max: 4 }
+  };
+  var MAX_FLIGHT_PAX = 9;
+  var travelerState = { adults: 2, children: 0, infants: 0 };
+
+  function clampInt(v, lo, hi, fallback) {
+    v = parseInt(v, 10);
+    if (!isFinite(v)) v = fallback;
+    if (v < lo) v = lo;
+    if (v > hi) v = hi;
+    return v;
+  }
+  function sanitizeTravelers(t) {
+    var a = clampInt(t && t.adults, 1, 9, 2);
+    var c = clampInt(t && t.children, 0, 6, 0);
+    var i = clampInt(t && t.infants, 0, 4, 0);
+    if (i > a) i = a; // one lap infant per adult
+    if (a + c + i > MAX_FLIGHT_PAX) c = Math.max(0, MAX_FLIGHT_PAX - a - i);
+    if (a + c + i > MAX_FLIGHT_PAX) i = Math.max(0, MAX_FLIGHT_PAX - a - c);
+    return { adults: a, children: c, infants: i };
+  }
+  function travelerTotal(t) { return t.adults + t.children + t.infants; }
+  // Infants under 2 (lap) are not charged in the bundle estimate.
+  function chargeablePax(t) { return t.adults + t.children; }
+  function travelersSummary(t) {
+    var s = t.adults + (t.adults === 1 ? " Adult" : " Adults");
+    if (t.children === 0 && t.infants === 0) return s + " (12+)";
+    if (t.children > 0) s += " · " + t.children + (t.children === 1 ? " Child" : " Children");
+    if (t.infants > 0) s += " · " + t.infants + (t.infants === 1 ? " Infant" : " Infants");
+    if (t.children > 0 && t.infants === 0) s += " (2–11)";
+    else if (t.children === 0 && t.infants > 0) s += " (under 2)";
+    return s;
+  }
+  function getTripType() {
+    for (var i = 0; i < tripRadios.length; i++) if (tripRadios[i].checked) return tripRadios[i].value;
+    return "roundtrip";
+  }
+  function setTripType(v) {
+    for (var i = 0; i < tripRadios.length; i++) {
+      var on = tripRadios[i].value === v;
+      tripRadios[i].checked = on;
+      var lab = tripRadios[i].closest ? tripRadios[i].closest(".trip-opt") : tripRadios[i].parentNode;
+      if (lab && lab.classList) lab.classList.toggle("is-on", on);
+    }
+  }
+  function canStepTraveler(group, delta) {
+    var t = travelerState;
+    var lim = TRAVELER_LIMITS[group];
+    var cur = t[group];
+    if (delta < 0) return cur > lim.min;
+    if (cur >= lim.max) return false;
+    if (travelerTotal(t) >= MAX_FLIGHT_PAX) return false;
+    if (group === "infants" && t.infants >= t.adults) return false;
+    return true;
+  }
+  function renderTravelers() {
+    travelerState = sanitizeTravelers(travelerState);
+    var t = travelerState;
+    setText("adultsCount", String(t.adults));
+    setText("childrenCount", String(t.children));
+    setText("infantsCount", String(t.infants));
+    if (guestSummaryEl) guestSummaryEl.textContent = travelersSummary(t);
+    if (guestPanel) {
+      var groups = ["adults", "children", "infants"];
+      for (var g = 0; g < groups.length; g++) {
+        var grp = groups[g];
+        var btns = guestPanel.querySelectorAll('.gp-btn[data-step="' + grp + '"]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].disabled = !canStepTraveler(grp, parseInt(btns[b].getAttribute("data-delta"), 10));
+        }
+      }
+    }
+  }
+  function setGuestPanel(open) {
+    if (!guestPanel || !guestToggle) return;
+    guestPanel.hidden = !open;
+    guestToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (guestField) guestField.classList.toggle("is-open", open);
+  }
 
   function escHtml(t) {
     return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1493,19 +1687,21 @@
   }
 
   // Each item's typical estimate — derived from the city base preset × nights × travelers × option.
-  function itemCost(bundle, itemKey, option, base, nights, guests) {
+  // Per-person items are charged for adults + children only; lap infants (under 2) are free in this estimate.
+  function itemCost(bundle, itemKey, option, base, nights, t) {
     var days = nights + 1;
+    var pax = chargeablePax(t);
     if (itemKey === "flights") return 0; // flights are priced live on Kiwi.com and excluded from the estimated total
     if (itemKey === "stays") {
       var stay = base[bundle.hotelKey] * nights;
-      if (option === "breakfast") stay += bundle.breakfast * guests * nights;
+      if (option === "breakfast") stay += bundle.breakfast * pax * nights;
       return stay;
     }
-    if (itemKey === "esim") return (option === "localsim" ? 6 : 13) * guests;
-    if (itemKey === "insurance") return (option === "plus" ? 3 : 1.75) * days * guests;
-    if (itemKey === "pickup") return option === "private" ? 38 : 4 * guests;
-    if (itemKey === "tours") return (option === "plus" ? 70 : 25) * guests;
-    if (itemKey === "gocity") return (option === "3day" ? 139 : 99) * guests;
+    if (itemKey === "esim") return (option === "localsim" ? 6 : 13) * pax;
+    if (itemKey === "insurance") return (option === "plus" ? 3 : 1.75) * days * pax;
+    if (itemKey === "pickup") return option === "private" ? 38 : 4 * pax;
+    if (itemKey === "tours") return (option === "plus" ? 70 : 25) * pax;
+    if (itemKey === "gocity") return (option === "3day" ? 139 : 99) * pax;
     return 0;
   }
 
@@ -1624,7 +1820,9 @@
     if (nights <= 0) return "";
     var co = ctx.co;
     if (nights > KLOOK_MAX_NIGHTS) co = addDays(ctx.ci, KLOOK_MAX_NIGHTS);
-    return "check_in=" + ctx.ci + "&check_out=" + co + "&adult_num=" + ctx.guests + "&child_num=0&room_num=1";
+    // Klook has no separate infant field: under-2s are counted in child_num (verified 2026-12-29).
+    var klookChildren = ctx.children + ctx.infants;
+    return "check_in=" + ctx.ci + "&check_out=" + co + "&adult_num=" + ctx.adults + "&child_num=" + klookChildren + "&room_num=1";
   }
   function klookSearchLink(ctx) {
     var m = CITY_DEEP[ctx.slug];
@@ -1650,7 +1848,8 @@
     if (!m || !m.air || !ctx.origin || !ctx.ci) return KIWI_FALLBACK;
     var deep = "https://www.kiwi.com/deep?from=" + encodeURIComponent(ctx.origin) + "&to=" + encodeURIComponent(m.air) + "&departure=" + ctx.ci;
     if (ctx.trip === "roundtrip") deep += "&return=" + ctx.co;
-    deep += "&adults=" + ctx.guests + "&lang=en";
+    // Kiwi.com deep links take adults + children + infants (verified live 2026-12-29: 2A·1C·1I → "4 passengers").
+    deep += "&adults=" + ctx.adults + "&children=" + ctx.children + "&infants=" + ctx.infants + "&lang=en";
     return "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=" + encodeURIComponent(deep);
   }
   function airaloLink(slug) {
@@ -1719,12 +1918,15 @@
   }
   function tripShareUrl() {
     var q = [];
+    var pax = travelerState;
     q.push("from=" + encodeURIComponent(originSelect ? originSelect.value : ""));
-    q.push("trip=" + encodeURIComponent(tripSelect ? tripSelect.value : "roundtrip"));
+    q.push("trip=" + encodeURIComponent(getTripType()));
     q.push("city=" + encodeURIComponent(destSelect ? destSelect.value : "tokyo"));
     q.push("in=" + encodeURIComponent(checkinInput ? checkinInput.value : ""));
     q.push("out=" + encodeURIComponent(checkoutInput ? checkoutInput.value : ""));
-    q.push("guests=" + encodeURIComponent(guestSelect ? guestSelect.value : "2"));
+    q.push("adults=" + pax.adults);
+    q.push("children=" + pax.children);
+    q.push("infants=" + pax.infants);
     return location.origin + location.pathname + "?" + q.join("&");
   }
   function syncUrl() {
@@ -1733,13 +1935,22 @@
   }
   function loadFromUrl() {
     var p = readShareParams();
-    if (!p || !p.city) return;
+    if (!p) return;
     if (p.from !== undefined && hasSelectOption(originSelect, p.from)) originSelect.value = p.from;
-    if ((p.trip === "roundtrip" || p.trip === "oneway") && tripSelect) tripSelect.value = p.trip;
-    if (hasSelectOption(destSelect, p.city)) destSelect.value = p.city;
+    if (p.trip === "roundtrip" || p.trip === "oneway") setTripType(p.trip);
+    if (p.city && hasSelectOption(destSelect, p.city)) destSelect.value = p.city;
     if (p["in"] && parseDateInput(p["in"]) && checkinInput) checkinInput.value = p["in"];
     if (p.out && parseDateInput(p.out) && checkoutInput) checkoutInput.value = p.out;
-    if (p.guests && hasSelectOption(guestSelect, p.guests)) guestSelect.value = p.guests;
+    if (p.adults !== undefined || p.children !== undefined || p.infants !== undefined) {
+      travelerState = sanitizeTravelers({
+        adults: p.adults !== undefined ? p.adults : travelerState.adults,
+        children: p.children !== undefined ? p.children : travelerState.children,
+        infants: p.infants !== undefined ? p.infants : travelerState.infants
+      });
+    } else if (p.guests !== undefined) {
+      // Legacy shared links (?guests=N) → all adults, capped at 9.
+      travelerState = sanitizeTravelers({ adults: p.guests, children: 0, infants: 0 });
+    }
   }
 
   function updateBundles() {
@@ -1747,21 +1958,29 @@
     var slug = destSelect ? destSelect.value : "tokyo";
     var city = BUNDLE_CITIES[slug] || null;
     var nights = syncTripDates();
-    var guests = parseInt(guestSelect ? guestSelect.value : "2", 10) || 2;
+    var pax = travelerState;
+    var guests = travelerTotal(pax);
     var base = getBase(slug);
-    var guestLabel = guests >= 8 ? "8+ travelers" : guests + (guests === 1 ? " traveler" : " travelers");
+    var guestLabel = travelersSummary(pax);
     var days = nights + 1;
-    var tripType = tripSelect ? tripSelect.value : "roundtrip";
+    var tripType = getTripType();
     var ctx = {
       origin: originSelect ? originSelect.value : "HAN",
       trip: tripType,
       slug: slug,
       ci: checkinInput ? checkinInput.value : "",
       co: checkoutInput ? checkoutInput.value : "",
-      guests: guests
+      guests: guests,
+      adults: pax.adults,
+      children: pax.children,
+      infants: pax.infants
     };
+    if (datesBlock) datesBlock.classList.toggle("is-oneway", tripType === "oneway");
     if (checkoutLabelEl) checkoutLabelEl.textContent = tripType === "oneway" ? "Stay check-out" : "Check-out";
-    if (checkoutNoteEl) checkoutNoteEl.hidden = tripType !== "oneway";
+    if (checkoutNoteEl) {
+      checkoutNoteEl.hidden = tripType !== "oneway";
+      checkoutNoteEl.textContent = "One-way — no return flight date · this is your stay check-out";
+    }
     var stayNights = nightsBetween(ctx.ci, ctx.co);
     if (bundlesKlook) {
       if (stayNights > KLOOK_MAX_NIGHTS) {
@@ -1817,7 +2036,7 @@
           optBtns[k].disabled = !on;
         }
         var noTotal = !!it.noTotal;
-        var cost = on && !noTotal ? itemCost(b, key, st.options[key], base, nights, guests) : 0;
+        var cost = on && !noTotal ? itemCost(b, key, st.options[key], base, nights, pax) : 0;
         var costEl = li.querySelector("[data-cost]");
         if (costEl) costEl.textContent = on ? (noTotal ? "Live fare on Kiwi.com — not included in total" : usd(cost)) : "Not included";
         if (on) { total += cost; included += 1; }
@@ -1872,10 +2091,49 @@
   }
   if (destSelect) destSelect.addEventListener("change", updateBundles);
   if (originSelect) originSelect.addEventListener("change", updateBundles);
-  if (tripSelect) tripSelect.addEventListener("change", updateBundles);
+  for (var tr = 0; tr < tripRadios.length; tr++) tripRadios[tr].addEventListener("change", function () {
+    setTripType(getTripType());
+    updateBundles();
+  });
   if (checkinInput) checkinInput.addEventListener("change", updateBundles);
   if (checkoutInput) checkoutInput.addEventListener("change", updateBundles);
-  if (guestSelect) guestSelect.addEventListener("change", updateBundles);
+
+  // Travelers panel: toggle, steppers, Done, outside click + Escape
+  if (guestToggle) {
+    guestToggle.addEventListener("click", function () {
+      setGuestPanel(guestPanel ? guestPanel.hidden : false);
+    });
+  }
+  if (guestDoneBtn) {
+    guestDoneBtn.addEventListener("click", function () {
+      setGuestPanel(false);
+      if (guestToggle) guestToggle.focus();
+    });
+  }
+  if (guestPanel) {
+    guestPanel.addEventListener("click", function (ev) {
+      var btn = closestEl(ev.target, "gp-btn");
+      if (!btn || btn.disabled) return;
+      var grp = btn.getAttribute("data-step");
+      var delta = parseInt(btn.getAttribute("data-delta"), 10) || 0;
+      if (!TRAVELER_LIMITS[grp] || !delta) return;
+      travelerState[grp] = travelerState[grp] + delta;
+      renderTravelers();
+      updateBundles();
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    if (!guestPanel || guestPanel.hidden) return;
+    var t = ev.target;
+    if (guestPanel.contains(t) || (guestToggle && guestToggle.contains(t))) return;
+    setGuestPanel(false);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape" || !guestPanel || guestPanel.hidden) return;
+    setGuestPanel(false);
+    if (guestToggle) guestToggle.focus();
+  });
+  renderTravelers();
 
   var copyTripBtn = document.getElementById("copyTripLink");
   var copyStatusEl = document.getElementById("copyStatus");
@@ -1913,6 +2171,7 @@
   }
 
   loadFromUrl();
+  renderTravelers();
   buildBundles();
   updateBundles();
 })();
