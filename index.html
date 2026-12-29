@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TripAllOne — One Search. Your Whole Trip. | All-in-One Trip Kit</title>
-<meta name="description" content="TripAllOne: one honest trip search for flights, stays, travel insurance, eSIM data, airport pickups, attraction tickets and city passes. Build your trip kit with honest tradeoffs, zero hype. Includes a trip cost and fee saver calculator.">
+<title>TripAllOne: Plan Your Trip and Compare Budgets</title>
+<meta name="description" content="Compare budget, mid-range and luxury estimates for your stay and travel extras, and check live flight prices on Kiwi.com. 15 destination guides and travel essentials in one place.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tripallone.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TripAllOne">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="TripAllOne — One Search. Your Whole Trip.">
-<meta property="og:description" content="Flights, stays, eSIM, insurance, transfers &amp; tours — honest tradeoffs, zero hype. Build your whole trip kit in one search.">
+<meta property="og:title" content="TripAllOne: Plan Your Trip and Compare Budgets">
+<meta property="og:description" content="Compare budget, mid-range and luxury estimates for your stay and travel extras, and check live flight prices on Kiwi.com. 15 destination guides and travel essentials in one place.">
 <meta property="og:url" content="https://tripallone.com/">
 <meta property="og:image" content="https://tripallone.com/assets/images/hero.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="800">
 <meta property="og:image:alt" content="The Matterhorn reflected in Stellisee at sunset, Switzerland">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TripAllOne — One Search. Your Whole Trip.">
-<meta name="twitter:description" content="Flights, stays, eSIM, insurance, transfers &amp; tours — honest tradeoffs, zero hype.">
+<meta name="twitter:title" content="TripAllOne: Plan Your Trip and Compare Budgets">
+<meta name="twitter:description" content="Compare budget, mid-range and luxury estimates for your stay and travel extras, and check live flight prices on Kiwi.com. 15 destination guides and travel essentials in one place.">
 <meta name="twitter:image" content="https://tripallone.com/assets/images/hero.jpg">
 <link rel="icon" type="image/png" href="assets/logo/favicon.png">
 <link rel="stylesheet" href="assets/i18n-fx.css">
@@ -353,7 +353,7 @@
     .hero{min-height:auto;}
     .hero-inner{padding-bottom:28px;}
     .hero-copy{padding-top:32px;}
-    .topnav{display:none;}
+    .topbar{flex-wrap:wrap;}.topbar .topbar-side{display:contents;}.topbar > .brand{order:1;}.topbar .hdr-tools{order:2;margin-left:auto;}.topbar .topnav{order:3;flex:1 1 100%;justify-content:flex-start;}
     .sf-footer{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px 14px;}
     .sf-trip-opts{justify-content:center;gap:8px;}
     .sf-trip-label{display:none;}
@@ -378,15 +378,161 @@
     .bundle{padding:18px 14px 16px;}
     .bi-bottom{padding-left:0;}
   }
+
+
+  /* ---------- v9: 3-menu header ---------- */
+  .site-head{background:#9F1239;background:linear-gradient(120deg,#9F1239 0%,#881337 100%);color:#fff;}
+  .site-head .head-inner{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;}
+  .site-head .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.22rem;letter-spacing:-.01em;}
+  .site-head .brand-mark{display:block;width:32px;height:32px;flex:none;border-radius:8px;}
+  .site-head .topbar-side{display:flex;align-items:center;justify-content:flex-end;gap:8px 10px;flex-wrap:wrap;min-width:0;margin-left:auto;}
+  .topnav a[aria-current="page"]{background:#fff;color:#881337;border-color:#fff;}
+
+  .page-head{padding:30px 0 4px;}
+  .page-head .eyebrow-line{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px;}
+  .page-head h1{margin:0 0 8px;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.1;letter-spacing:-.02em;}
+  .page-head .lead{margin:0;color:var(--muted);font-size:1rem;max-width:74ch;}
+  .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 2px;}
+  .share-btn{appearance:none;-webkit-appearance:none;font:inherit;font-size:.8rem;font-weight:800;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:9px 15px;min-height:40px;cursor:pointer;white-space:nowrap;}
+  .share-btn:hover,.share-btn:focus-visible{background:#FCE7EA;}
+  .share-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .share-status{font-size:.78rem;font-weight:800;color:var(--accent);}
+  .share-status:empty{display:none;}
+
+  /* Home: Example trip budgets preview */
+  .preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+  .preview-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px 18px 18px;}
+  .preview-card.is-mid{border:2px solid var(--accent);box-shadow:0 14px 34px rgba(159,18,57,.14);}
+  .preview-card h3{margin:8px 0 10px;font-size:1.42rem;line-height:1.15;}
+  .preview-label{display:block;font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+  .preview-total{display:block;font-size:1.8rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:2px;}
+  .preview-cap{margin:14px 0 0;font-size:.8rem;color:var(--muted);}
+  .preview-link{margin:14px 0 0;}
+  .view-all{margin:18px 0 0;}
+  .trust-line{padding:40px 0 8px;}
+  .trust-line p{margin:0;text-align:center;color:var(--muted);font-size:.9rem;}
+  .trust-line a{color:var(--brand-dark);font-weight:700;text-decoration:none;}
+  .trust-line a:hover{text-decoration:underline;}
+
+  /* Trip planner */
+  .planner-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0;}
+  .search-panel{padding:18px 0 0;}
+  .search-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:12px 16px;}
+  .ss-label{display:block;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .search-summary strong{font-size:.95rem;color:var(--ink);}
+  .search-widget--flat{margin-top:12px;box-shadow:var(--shadow-sm);border:1px solid var(--line);}
+  .search-widget--flat[hidden]{display:none;}
+  .plans-section{padding:34px 0 6px;}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;}
+  .plan-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px 18px 18px;}
+  .plan-card.is-selected{border:2px solid var(--accent);box-shadow:0 14px 34px rgba(159,18,57,.14);}
+  .plan-pick{appearance:none;-webkit-appearance:none;align-self:flex-start;font:inherit;font-size:.72rem;font-weight:800;color:var(--brand-dark);background:#fff;border:1px solid #EAD0D7;border-radius:999px;padding:6px 12px;min-height:32px;margin:0 0 10px;cursor:pointer;}
+  .plan-pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .plan-pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  /* v9 action CTAs are longer than the v8 "Open" chip → give the item label its own row */
+  .plan-card .bi-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;}
+  .plan-card .bi-check{flex:1 1 100%;}
+  .plan-card .bi-open{font-size:.66rem;padding:5px 10px;min-height:28px;}
+  .plan-card .bi-pick{margin-left:0;}
+  .plan-card .bi-bottom{padding-left:0;}
+  .refine-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-top:8px;}
+  .refine-box summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px;font-family:var(--serif);font-size:1.28rem;font-weight:700;color:var(--ink);}
+  .refine-box summary::-webkit-details-marker{display:none;}
+  .refine-box summary::after{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);border:1px solid #F5CFD8;color:var(--accent);font-family:-apple-system,sans-serif;font-size:1rem;line-height:1;flex:none;}
+  .refine-box[open] summary::after{content:"–";}
+  .refine-box .refine-body{padding:0 22px 22px;}
+  .refine-box h3{margin:0 0 4px;font-size:1.12rem;}
+  .refine-box .refine-intro{margin:0 0 12px;font-size:.88rem;color:var(--muted);}
+
+  /* Destinations */
+  .dest-tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);margin:0 0 6px;}
+  .dest-tab{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-size:.86rem;font-weight:700;color:var(--neutral);padding:9px 16px;border-radius:999px;min-height:40px;cursor:pointer;white-space:nowrap;}
+  .dest-tab:hover{background:var(--accent-soft);color:var(--accent-hover);}
+  .dest-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .dest-tab[aria-pressed="true"]{background:var(--accent);color:#fff;}
+  .dest-status{margin:8px 0 14px;font-size:.78rem;color:var(--muted);}
+  .dest-card[hidden]{display:none;}
+  .dest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+  .dest-section{padding:26px 0 6px;}
+
+  /* Travel essentials */
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;}
+  .toc a{display:inline-block;text-decoration:none;color:var(--accent-hover);font-size:.82rem;font-weight:700;background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:8px 13px;}
+  .toc a:hover,.toc a:focus{background:#FCE7EA;}
+  .ess-note{margin:14px 0 0;font-size:.86rem;color:var(--muted);}
+  .ess-section{padding:34px 0 6px;}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.86rem;box-shadow:var(--shadow-sm);}
+  .step b{display:block;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin-bottom:4px;}
+
+  @media (max-width:960px){
+    .preview-grid,.plan-grid,.dest-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:720px){
+    .site-head .topbar-side{display:contents;}
+    .site-head .head-inner > .brand{order:1;}
+    .site-head .head-inner > .topbar-side > .hdr-tools{order:2;margin-left:auto;}
+    .site-head .head-inner > .topbar-side > .topnav{order:3;flex:1 1 100%;justify-content:flex-start;}
+    .steps{grid-template-columns:1fr;}
+  }
 </style>
 <!-- Travelpayouts Drive -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://tp-em.com/NjI2MzM2.js?t=626336'; document.head.appendChild(script); })(); </script>
+<script>
+
+(function () {
+  "use strict";
+  // v9 hash-anchor + legacy share-link compatibility (the v8 one-page hub is split
+  // into plan.html, destinations/ and essentials.html).
+  var h = String(location.hash || "").toLowerCase();
+  var HMAP = {
+    "#calculator": "plan.html#budget",
+    "#budget": "plan.html#budget",
+    "#compare": "essentials.html",
+    "#partners": "essentials.html#compare",
+    "#city-guides": "destinations/",
+    "#destinations": "destinations/#costs",
+    "#checklist": "essentials.html#checklist",
+    "#bundles": "plan.html"
+  };
+  if (HMAP[h]) { location.replace(HMAP[h]); return; }
+  var q = String(location.search || "").replace(/^\?/, "");
+  if (!q) return;
+  var p = {};
+  q.split("&").forEach(function (kv) {
+    var i = kv.indexOf("=");
+    if (i > -1) {
+      try { p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " ")); } catch (e) {}
+    }
+  });
+  if (p.from === undefined && p.city === undefined && p["in"] === undefined && p.out === undefined && p.guests === undefined && p.adults === undefined) return;
+  var AIR = { "tokyo": "TYO", "singapore": "SIN", "paris": "PAR", "london": "LON", "switzerland": "ZRH", "maldives": "MLE", "new-york": "NYC", "chiang-mai": "CNX", "bali": "DPS", "da-nang": "DAD", "lisbon": "LIS", "mexico-city": "MEX", "taipei": "TPE", "medellin": "MDE", "bangkok": "BKK" };
+  var slug = p.city || "tokyo";
+  var to = AIR[slug] || "OTHER";
+  var adults = p.adults !== undefined ? p.adults : (p.guests !== undefined ? p.guests : 2);
+  var parts = [
+    "v=1",
+    "from=" + encodeURIComponent(p.from || "HAN"),
+    "to=" + encodeURIComponent(to),
+    "depart=" + encodeURIComponent(p["in"] || ""),
+    "return=" + encodeURIComponent(p.out || ""),
+    "adults=" + encodeURIComponent(adults),
+    "children=" + encodeURIComponent(p.children || 0),
+    "infants=" + encodeURIComponent(p.infants || 0),
+    "trip=" + encodeURIComponent(p.trip === "oneway" ? "oneway" : "roundtrip"),
+    "plan=mid",
+    "currency=USD"
+  ];
+  location.replace("plan.html#" + parts.join("&"));
+})();
+
+</script>
 </head>
 <body>
 
-<!-- Affiliate disclosure banner -->
 <div class="disclosure" role="note" aria-label="Affiliate disclosure">
-  <strong>Affiliate disclosure:</strong> Some links are paid affiliate links — we may earn a commission at no extra cost to you. General information, not financial, legal, tax or insurance advice.
+  <strong>Affiliate disclosure:</strong> Some links on this page are paid affiliate links — we may earn a commission at no extra cost to you. General information, not financial, legal, tax or insurance advice.
 </div>
 
 <header class="hero" id="top">
@@ -394,25 +540,17 @@
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div class="topbar">
-      <a class="brand" href="#top"><img class="brand-mark" src="assets/logo/logo-mark.png" alt="TripAllOne" width="32" height="32"> TripAllOne</a>
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo/logo-mark.png" alt="TripAllOne" width="32" height="32"> TripAllOne</a>
       <div class="topbar-side">
-        <nav class="topnav" aria-label="Page sections">
-          <a href="#compare">Compare</a>
-          <a href="#calculator">Calculator</a>
-          <a href="#city-guides">City Guides</a>
-          <a href="#checklist">Checklist</a>
-        </nav>
+        <nav class="topnav" aria-label="Main"><a href="plan.html">Trip planner</a><a href="destinations/">Destinations</a><a href="essentials.html">Travel essentials</a></nav>
         <div class="hdr-tools" data-trip-tools></div>
       </div>
     </div>
     <div class="hero-copy">
-      <span class="eyebrow">All-in-One Trip Kit</span>
-      <h1>One Search. Your Whole Trip.</h1>
-      <p class="hero-sub">Ready-made all-in-one trip sets — from Budget to Luxury. Customize any item inside.</p>
+      <h1>Plan your whole trip in one place</h1>
+      <p class="hero-sub">Compare budget, mid-range and luxury estimates for your stay and travel extras. Check live flight prices on Kiwi.com.</p>
     </div>
-
-    <!-- Unified All-in-One Search Bar -->
-    <section class="search-widget" id="search" aria-label="All-in-One trip search">
+    <section class="search-widget" id="search" aria-label="Trip search">
       <form class="search-form" id="tripSearchForm" novalidate>
         <div class="sf-main">
         <div class="sf-field sf-from">
@@ -439,7 +577,7 @@
         <div class="sf-field sf-dest">
           <label for="destSelect">Where to?</label>
           <select id="destSelect" name="destination">
-            <optgroup label="Luxury short stays">
+            <optgroup label="Short trips">
               <option value="tokyo">Tokyo, Japan</option>
               <option value="singapore">Singapore</option>
               <option value="paris">Paris, France</option>
@@ -448,7 +586,7 @@
               <option value="maldives">Maldives</option>
               <option value="new-york">New York, United States</option>
             </optgroup>
-            <optgroup label="Long-stay &amp; nomad hubs">
+            <optgroup label="Long stays">
               <option value="chiang-mai">Chiang Mai, Thailand</option>
               <option value="bali">Bali, Indonesia</option>
               <option value="da-nang">Da Nang, Vietnam</option>
@@ -522,7 +660,7 @@
             </div>
           </div>
           <div class="gp-foot">
-            <p class="gp-note" id="guestNote">1 lap infant per adult · up to 9 travelers per flight search. Infants are not charged in the bundle estimate.</p>
+            <p class="gp-note" id="guestNote">1 lap infant per adult · up to 9 travelers per flight search. Infants are not charged in the plan estimate.</p>
             <button type="button" class="gp-done" id="guestDone">Done</button>
           </div>
         </div>
@@ -533,7 +671,7 @@
             <label class="trip-opt"><input type="radio" name="trip" id="tripOneway" value="oneway"><span class="trip-mark" aria-hidden="true"></span><span>One-way</span></label>
           </div>
           <div class="sf-submit">
-            <button type="submit" class="search-cta" id="searchCta">View Trip Bundles</button>
+            <button type="submit" class="search-cta" id="searchCta">Compare Trip Plans</button>
           </div>
         </div>
       </form>
@@ -543,612 +681,96 @@
 
 <main>
 
-  <!-- 3 Ready-Made "Mannequin" All-in-One Bundles: live-rendered for the selected city, dates & travelers -->
-  <section class="bundles" id="bundles" data-tfx-skip aria-labelledby="bundles-title">
+  <!-- Example trip budgets (1-line preview) -->
+  <section class="section-pad" id="budgets" aria-labelledby="budgets-title">
     <div class="wrap">
-      <div class="bundles-head">
-        <div>
-          <span class="bundles-eyebrow">Ready-Made Trip Bundles</span>
-          <h2 id="bundles-title">Three all-in-one sets — Budget to Luxury</h2>
-          <p class="bundles-sub" id="bundlesSub">Tokyo · 5 nights · 2 Adults (12+) — pick a set, then customize any item inside.</p>
-        </div>
-        <p class="bundles-flag">Typical estimate · not a live quote</p>
+      <div class="section-head">
+        <h2 id="budgets-title">Example trip budgets</h2>
+        <p>Typical totals at each level — open the Trip planner to edit every item.</p>
       </div>
-      <p class="bundles-line" id="bundlesIndia" role="note" hidden>Departing from India? Confirm Airalo eSIM availability before flying, or switch the eSIM item to Local SIM / compare roaming.</p>
-      <p class="bundles-line" id="bundlesAssumed" role="note" hidden></p>
-      <p class="bundles-line" id="bundlesKlook" role="note" hidden></p>
-      <div class="share-row">
-        <button type="button" class="share-btn" id="copyTripLink">Copy Shareable Trip Link</button>
-        <span class="share-status" id="copyStatus" role="status" aria-live="polite"></span>
+      <div class="preview-grid">
+        <article class="preview-card" data-plan-preview="budget">
+          <span class="b-tag">Keep costs low</span>
+          <h3>Budget</h3>
+          <span class="preview-label">Estimated total, flights not included</span>
+          <span class="preview-total">$905</span>
+        </article>
+        <article class="preview-card is-mid" data-plan-preview="mid">
+          <span class="b-tag">Balance price and comfort</span>
+          <h3>Mid-range</h3>
+          <span class="preview-label">Estimated total, flights not included</span>
+          <span class="preview-total">$1,275</span>
+        </article>
+        <article class="preview-card" data-plan-preview="luxury">
+          <span class="b-tag">Upgrade your stay</span>
+          <h3>Luxury</h3>
+          <span class="preview-label">Estimated total, flights not included</span>
+          <span class="preview-total">$1,670</span>
+        </article>
       </div>
-      <div class="bundle-grid" id="bundleGrid"></div>
-      <p class="bundles-note">Every set is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flights are priced live on Kiwi.com and are not included in the estimated total. Paid links are tagged. Go City passes are offered only for Singapore, Paris, London &amp; New York. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
+      <p class="preview-cap">Example: Tokyo · 5 nights · 2 adults · Flights not included · Typical estimate, not a live quote</p>
+      <p class="preview-link"><a class="btn" href="plan.html">Open the Trip planner →</a></p>
     </div>
   </section>
 
-  <!-- City guides: photo-topped destination cards -->
-  <section class="guides-section" id="city-guides" aria-labelledby="guides-title">
+  <!-- Featured destinations (6 of 15) -->
+  <section class="section-pad" id="featured" aria-labelledby="featured-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="guides-title">City Guides</h2>
-        <p>15 photo-led, compare-first guides — 7 luxury short stays and 8 long-stay hubs.</p>
+        <h2 id="featured-title">Featured destinations</h2>
+        <p>Compare-first guides for short trips and long stays.</p>
       </div>
-
-      <div class="track-toggle" role="group" aria-label="Filter city guides by track">
-        <button type="button" class="track-tab active" data-filter="all" aria-pressed="true">All Cities (15)</button>
-        <button type="button" class="track-tab" data-filter="1" aria-pressed="false">Luxury Short Stay (7)</button>
-        <button type="button" class="track-tab" data-filter="2" aria-pressed="false">Budget Long Stay (8)</button>
-      </div>
-      <p class="track-status" id="trackStatus" aria-live="polite">Showing 15 of 15 city guides</p>
-
-      <div class="guide-group" data-track="1">
-        <h3 class="group-title">Track 1 · Luxury short stays <span class="sub">High-ticket trips</span> <span class="count">7 guides</span></h3>
-        <div class="city-grid">
+      <div class="city-grid">
           <a class="city-card" href="cities/tokyo.html">
             <div class="city-media">
               <img src="assets/images/tokyo.jpg" alt="Golden-hour Tokyo skyline with Tokyo Tower rising among the Minato City skyscrapers" width="900" height="563" loading="lazy">
-              <span class="badge">Track 1</span>
+              <span class="badge">Short trip</span>
             </div>
-            <div class="city-body"><h4>Tokyo</h4><p>Japan · Luxury short stay · skyline &amp; eSIM tips</p></div>
-          </a>
-          <a class="city-card" href="cities/singapore.html">
-            <div class="city-media">
-              <img src="assets/images/singapore.jpg" alt="Marina Bay Sands and the ArtScience Museum lit up over Marina Bay, Singapore" width="900" height="563" loading="lazy">
-              <span class="badge">Track 1</span>
-            </div>
-            <div class="city-body"><h4>Singapore</h4><p>Singapore · Luxury short stay · Marina Bay tickets</p></div>
+            <div class="city-body"><h4>Tokyo</h4><p>Japan · Short trip · Luxury stays, skyline &amp; eSIM tips</p></div>
           </a>
           <a class="city-card" href="cities/paris.html">
             <div class="city-media">
               <img src="assets/images/paris.jpg" alt="Eiffel Tower and the Paris skyline under a warm sunset sky" width="900" height="563" loading="lazy">
-              <span class="badge">Track 1</span>
+              <span class="badge">Short trip</span>
             </div>
-            <div class="city-body"><h4>Paris</h4><p>France · Luxury short stay · Eiffel &amp; museum tickets</p></div>
-          </a>
-          <a class="city-card" href="cities/london.html">
-            <div class="city-media">
-              <img src="assets/images/london.jpg" alt="Big Ben and the Palace of Westminster glowing at sunset above Westminster Bridge" width="900" height="563" loading="lazy">
-              <span class="badge">Track 1</span>
-            </div>
-            <div class="city-body"><h4>London</h4><p>United Kingdom · Luxury short stay · Westminster &amp; city pass</p></div>
-          </a>
-          <a class="city-card" href="cities/switzerland.html">
-            <div class="city-media">
-              <img src="assets/images/switzerland.jpg" alt="The Matterhorn reflected in Stellisee at sunset, Switzerland" width="900" height="563" loading="lazy">
-              <span class="badge">Track 1</span>
-            </div>
-            <div class="city-body"><h4>Switzerland</h4><p>Switzerland · Luxury short stay · Alpine rail &amp; insurance</p></div>
-          </a>
-          <a class="city-card" href="cities/maldives.html">
-            <div class="city-media">
-              <img src="assets/images/maldives.jpg" alt="Aerial view of water villas and turquoise shallows around a coral-reef island in the Maldives" width="900" height="563" loading="lazy">
-              <span class="badge">Track 1</span>
-            </div>
-            <div class="city-body"><h4>Maldives</h4><p>Maldives · Luxury short stay · resort transfer &amp; eSIM</p></div>
+            <div class="city-body"><h4>Paris</h4><p>France · Short trip · Eiffel Tower &amp; museum tickets</p></div>
           </a>
           <a class="city-card" href="cities/new-york.html">
             <div class="city-media">
               <img src="assets/images/new-york.jpg" alt="Lower Manhattan skyline across the water under a clear blue sky" width="900" height="563" loading="lazy">
-              <span class="badge">Track 1</span>
+              <span class="badge">Short trip</span>
             </div>
-            <div class="city-body"><h4>New York</h4><p>United States · Luxury short stay · skyline &amp; attraction tickets</p></div>
-          </a>
-        </div>
-      </div>
-
-      <div class="guide-group" data-track="2">
-        <h3 class="group-title">Track 2 · Long-stay &amp; nomad hubs <span class="sub">Budget long stays</span> <span class="count">8 guides</span></h3>
-        <div class="city-grid">
-          <a class="city-card" href="cities/chiang-mai.html">
-            <div class="city-media">
-              <img src="assets/images/chiang-mai.jpg" alt="Golden chedi and ceremonial umbrella at Doi Suthep temple against a deep blue sky, Chiang Mai" width="900" height="563" loading="lazy">
-              <span class="badge">Track 2</span>
-            </div>
-            <div class="city-body"><h4>Chiang Mai</h4><p>Thailand · Budget long stay · temples &amp; eSIM</p></div>
+            <div class="city-body"><h4>New York</h4><p>United States · Short trip · Skyline &amp; attraction tickets</p></div>
           </a>
           <a class="city-card" href="cities/bali.html">
             <div class="city-media">
               <img src="assets/images/bali.jpg" alt="Green terraced rice fields and palm trees at Tegallalang, Bali" width="900" height="563" loading="lazy">
-              <span class="badge">Track 2</span>
+              <span class="badge">Long stay</span>
             </div>
-            <div class="city-body"><h4>Bali</h4><p>Indonesia · Budget long stay · rice terraces &amp; tours</p></div>
+            <div class="city-body"><h4>Bali</h4><p>Indonesia · Long stay · Nomad hub, rice terraces &amp; tours</p></div>
           </a>
           <a class="city-card" href="cities/da-nang.html">
             <div class="city-media">
               <img src="assets/images/da-nang.jpg" alt="Sunny aerial view of the My Khe Beach coastline with a palm-lined road, Da Nang" width="900" height="563" loading="lazy">
-              <span class="badge">Track 2</span>
+              <span class="badge">Long stay</span>
             </div>
-            <div class="city-body"><h4>Da Nang</h4><p>Vietnam · Budget long stay · beach &amp; airport pickup</p></div>
+            <div class="city-body"><h4>Da Nang</h4><p>Vietnam · Long stay · Nomad hub, beach &amp; airport pickup</p></div>
           </a>
           <a class="city-card" href="cities/lisbon.html">
             <div class="city-media">
               <img src="assets/images/lisbon.jpg" alt="Red rooftops of Lisbon and the Tagus river under a blue sky with white clouds" width="900" height="563" loading="lazy">
-              <span class="badge">Track 2</span>
+              <span class="badge">Long stay</span>
             </div>
-            <div class="city-body"><h4>Lisbon</h4><p>Portugal · Budget long stay · rooftops &amp; insurance</p></div>
+            <div class="city-body"><h4>Lisbon</h4><p>Portugal · Long stay · Nomad hub, rooftops &amp; insurance</p></div>
           </a>
-          <a class="city-card" href="cities/mexico-city.html">
-            <div class="city-media">
-              <img src="assets/images/mexico-city.jpg" alt="Palacio de Bellas Artes lit at dusk in Mexico City" width="900" height="563" loading="lazy">
-              <span class="badge">Track 2</span>
-            </div>
-            <div class="city-body"><h4>Mexico City</h4><p>Mexico · Budget long stay · culture &amp; eSIM</p></div>
-          </a>
-          <a class="city-card" href="cities/taipei.html">
-            <div class="city-media">
-              <img src="assets/images/taipei.jpg" alt="Sunrise panorama of Taipei with Taipei 101 above the city and mountains" width="900" height="563" loading="lazy">
-              <span class="badge">Track 2</span>
-            </div>
-            <div class="city-body"><h4>Taipei</h4><p>Taiwan · Budget long stay · night markets &amp; transit</p></div>
-          </a>
-          <a class="city-card" href="cities/medellin.html">
-            <div class="city-media">
-              <img src="assets/images/medellin.jpg" alt="Colourful street-art stairs in Comuna 13, Medellín" width="900" height="563" loading="lazy">
-              <span class="badge">Track 2</span>
-            </div>
-            <div class="city-body"><h4>Medellín</h4><p>Colombia · Budget long stay · street art &amp; insurance</p></div>
-          </a>
-          <a class="city-card" href="cities/bangkok.html">
-            <div class="city-media">
-              <img src="assets/images/bangkok.jpg" alt="Wat Phra Kaew, the Temple of the Emerald Buddha, reflected in water, Bangkok" width="900" height="563" loading="lazy">
-              <span class="badge">Track 2</span>
-            </div>
-            <div class="city-body"><h4>Bangkok</h4><p>Thailand · Budget long stay · temples &amp; budget tips</p></div>
-          </a>
-        </div>
       </div>
+      <p class="view-all"><a class="btn secondary" href="destinations/">View all 15 destinations →</a></p>
     </div>
   </section>
 
-  <!-- Why TripAllOne: 3 strength tiles -->
-  <section class="why" aria-labelledby="why-title">
+  <section class="trust-line" aria-label="About TripAllOne">
     <div class="wrap">
-      <h2 class="why-title" id="why-title">Why TripAllOne</h2>
-      <div class="why-grid">
-        <article class="why-tile">
-          <span class="why-ico" aria-hidden="true">🧩</span>
-          <h3>All-in-One</h3>
-          <p>Flights, stays, eSIM, insurance, transfers &amp; tours in one kit</p>
-        </article>
-        <article class="why-tile">
-          <span class="why-ico" aria-hidden="true">⚖️</span>
-          <h3>Honest Tradeoffs</h3>
-          <p>When to book online vs. go local instead</p>
-        </article>
-        <article class="why-tile">
-          <span class="why-ico" aria-hidden="true">✅</span>
-          <h3>Zero Fake Reviews</h3>
-          <p>Terms &amp; conditions checked — no hype</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Compare: affiliate partner cards -->
-  <section class="compare" id="compare" aria-labelledby="compare-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="compare-title">Compare before you book</h2>
-        <p>Partner links are marked paid/affiliate. Flights, stays, eSIM, insurance, pickups, tours and city passes are compared below. Prices and availability change — always confirm on the provider's official site. Larger hotel/flight brands (Booking.com, Agoda, Trip.com) will be added as partner access unlocks.</p>
-      </div>
-
-      <div class="grid">
-
-        <!-- Travel Insurance -->
-        <article class="card" id="partner-safetywing" data-partner="safetywing">
-          <span class="tag">Travel Insurance</span>
-          <h3>Travel medical insurance</h3>
-          <p class="partner">Partner: SafetyWing (Nomad Insurance)</p>
-          <ul class="tradeoffs">
-            <li class="tradeoff good"><span class="t-ico" aria-hidden="true">✓</span><span class="t-label">Good for</span><span class="t-text">travelers seeking flexible travel medical coverage</span></li>
-            <li class="tradeoff watch"><span class="t-ico" aria-hidden="true">!</span><span class="t-label">Watch out</span><span class="t-text">consider local health insurance instead if you need routine care or long-term residency coverage.</span></li>
-          </ul>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Subscription-style travel medical insurance bought for a set period — aimed at long-term travelers and digital nomads. Renewal and eligibility depend on the current plan terms.</p>
-              <p class="policy-note" role="note">Open to most nationalities including residents of India (exceptions: under 14 days old or age 70+); coverage starts after leaving your home country. Claims for incidents or symptoms within the first 72 hours of purchase may require supporting documentation confirming when they began. Check policy terms.</p>
-              <ul>
-                <li>Compare medical &amp; evacuation limits and exclusions</li>
-                <li>Check the live premium for your age and dates</li>
-                <li>Read the current policy wording and renewal terms before you buy</li>
-              </ul>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn" href="https://safetywing.com/nomad-insurance?referenceID=26668066&amp;utm_source=26668066&amp;utm_medium=Ambassador" data-partner="safetywing" target="_blank" rel="sponsored noopener noreferrer">See SafetyWing →</a>
-            <span class="paid-note">Paid/affiliate link</span>
-          </div>
-        </article>
-
-        <!-- eSIM -->
-        <article class="card" id="partner-airalo" data-partner="airalo">
-          <span class="tag">eSIM Data</span>
-          <h3>Travel data in one tap</h3>
-          <p class="partner">Partner: Airalo</p>
-          <ul class="tradeoffs">
-            <li class="tradeoff good"><span class="t-ico" aria-hidden="true">✓</span><span class="t-label">Good for</span><span class="t-text">travelers who want convenient mobile data on arrival</span></li>
-            <li class="tradeoff watch"><span class="t-ico" aria-hidden="true">!</span><span class="t-label">Watch out</span><span class="t-text">go local instead if you need a local phone number or more data for an extended stay.</span></li>
-          </ul>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Digital eSIM plans for Japan, Singapore, the UK, Europe, the US, Vietnam, Thailand and much of the world. Install before you fly if your phone is unlocked and eSIM-compatible.</p>
-              <p class="availability" role="note">Availability note for travelers departing from India: confirm app/web purchase availability from your location before departure, or compare local airport SIM / Indian carrier roaming options.</p>
-              <ul>
-                <li>Compare data amount, validity days and speed caps</li>
-                <li>Check hotspot support and whether you need a local number</li>
-                <li>Skip the airport SIM counter queue if the eSIM is installed before you fly</li>
-              </ul>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn" href="https://airalo.tpx.lt/7rplJBSG" data-partner="airalo" target="_blank" rel="sponsored noopener noreferrer">See Airalo eSIMs →</a>
-            <span class="paid-note">Paid/affiliate link</span>
-          </div>
-        </article>
-
-        <!-- Airport Pickup & Transfers -->
-        <article class="card" id="partner-welcomepickups" data-partner="welcomepickups">
-          <span class="tag">Airport Pickup</span>
-          <h3>Airport pickup &amp; transfers</h3>
-          <p class="partner">Partner: Welcome Pickups</p>
-          <ul class="tradeoffs">
-            <li class="tradeoff good"><span class="t-ico" aria-hidden="true">✓</span><span class="t-label">Good for</span><span class="t-text">travelers who prefer a pre-arranged airport transfer</span></li>
-            <li class="tradeoff watch"><span class="t-ico" aria-hidden="true">!</span><span class="t-label">Watch out</span><span class="t-text">go local instead if public transport or licensed taxis better suit your budget.</span></li>
-          </ul>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Book a private airport pickup or city transfer in advance — Welcome Pickups lists 374 destinations worldwide (per welcomepickups.com), including major cities in Europe, Asia and beyond. Useful after a long flight.</p>
-              <ul>
-                <li>Price agreed before you land — compare with taxi and rail options</li>
-                <li>Check meet-and-greet, waiting time and cancellation terms</li>
-                <li>Confirm the pickup point (terminal, exit, hotel) before booking</li>
-              </ul>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn" href="https://tpx.lt/uKSuD7Lr" data-partner="welcomepickups" target="_blank" rel="sponsored noopener noreferrer">See Welcome Pickups →</a>
-            <span class="paid-note">Paid/affiliate link</span>
-          </div>
-        </article>
-
-        <!-- Attraction Tickets -->
-        <article class="card" id="partner-tiqets" data-partner="tiqets">
-          <span class="tag">Attraction Tickets</span>
-          <h3>Attraction &amp; museum tickets</h3>
-          <p class="partner">Partner: Tiqets</p>
-          <ul class="tradeoffs">
-            <li class="tradeoff good"><span class="t-ico" aria-hidden="true">✓</span><span class="t-label">Good for</span><span class="t-text">travelers who prefer advance attraction bookings</span></li>
-            <li class="tradeoff watch"><span class="t-ico" aria-hidden="true">!</span><span class="t-label">Watch out</span><span class="t-text">book directly instead if the attraction offers better pricing or more flexible entry conditions.</span></li>
-          </ul>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Timed-entry tickets for attractions, museums and tours in cities worldwide — compare single tickets, skip-the-line entry and combo deals for Paris, London, New York, Tokyo and more.</p>
-              <ul>
-                <li>Compare the attraction's own price with reseller prices</li>
-                <li>Check whether a time slot, date change or refund is allowed</li>
-                <li>Look for combo tickets only if you will really visit both</li>
-              </ul>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn" href="https://tiqets.tpx.lt/Yuhv0Ihx" data-partner="tiqets" target="_blank" rel="sponsored noopener noreferrer">See Tiqets →</a>
-            <span class="paid-note">Paid/affiliate link</span>
-          </div>
-        </article>
-
-        <!-- City Passes -->
-        <article class="card" id="partner-gocity" data-partner="gocity">
-          <span class="tag">City Passes</span>
-          <h3>Multi-attraction city passes</h3>
-          <p class="partner">Partner: Go City</p>
-          <ul class="tradeoffs">
-            <li class="tradeoff good"><span class="t-ico" aria-hidden="true">✓</span><span class="t-label">Good for</span><span class="t-text">travelers who plan to visit several paid attractions</span></li>
-            <li class="tradeoff watch"><span class="t-ico" aria-hidden="true">!</span><span class="t-label">Watch out</span><span class="t-text">add up the individual ticket prices you would actually use before you buy.</span></li>
-          </ul>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>One digital pass for many sights and tours — Go City lists 24 destinations including New York, London, Paris, Singapore, Sydney and Dubai. Works best when you plan to visit several paid attractions.</p>
-              <ul>
-                <li>Add up the individual ticket prices you would actually use</li>
-                <li>Check pass types (all-inclusive vs. pick-your-attractions)</li>
-                <li>Some popular attractions need a reservation — book slots early</li>
-                <li>Passes currently featured on this site's city guides: Singapore, Paris, London and New York only</li>
-              </ul>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn" href="https://gocity.tpx.lt/H7WqlrEd" data-partner="gocity" target="_blank" rel="sponsored noopener noreferrer">See Go City passes →</a>
-            <span class="paid-note">Paid/affiliate link</span>
-          </div>
-        </article>
-
-        <!-- Tours & Experiences -->
-        <article class="card" id="partner-klook" data-partner="klook">
-          <span class="tag">Tours &amp; Experiences</span>
-          <h3>Tours, tickets &amp; experiences</h3>
-          <p class="partner">Partner: Klook</p>
-          <ul class="tradeoffs">
-            <li class="tradeoff good"><span class="t-ico" aria-hidden="true">✓</span><span class="t-label">Good for</span><span class="t-text">travelers who prefer advance bookings</span></li>
-            <li class="tradeoff watch"><span class="t-ico" aria-hidden="true">!</span><span class="t-label">Watch out</span><span class="t-text">go local instead if direct operators offer better value or more flexible arrangements.</span></li>
-          </ul>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Klook for tours, attraction tickets, transfers, day trips and travel experiences across Asia and beyond.</p>
-              <ul>
-                <li>Compare total price incl. fees before booking</li>
-                <li>Check cancellation terms and whether a voucher is instant</li>
-                <li>Prices and availability change — always confirm on the provider's site</li>
-              </ul>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn" href="https://www.klook.com/?aid=150630" data-partner="klook" target="_blank" rel="sponsored noopener noreferrer">See Klook →</a>
-            <span class="paid-note">Paid/affiliate link</span>
-          </div>
-        </article>
-
-        <!-- Flights -->
-        <article class="card" id="partner-kiwi" data-partner="kiwi">
-          <span class="tag">Flights</span>
-          <h3>Flights — Kiwi.com</h3>
-          <p class="partner">Partner: Kiwi.com</p>
-          <ul class="tradeoffs">
-            <li class="tradeoff good"><span class="t-ico" aria-hidden="true">✓</span><span class="t-label">Good for</span><span class="t-text">travelers who want to compare fares across many airlines in one search and book in one place.</span></li>
-            <li class="tradeoff watch"><span class="t-ico" aria-hidden="true">!</span><span class="t-label">Watch out</span><span class="t-text">check baggage fees and self-transfer rules (separate tickets) and compare the total against the airline's own site before booking.</span></li>
-          </ul>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Multi-airline flight search across many carriers in one place.</p>
-              <p class="policy-note" role="note">Check current price and airline fare rules. 30-day cookie on desktop &amp; mobile web (in-app bookings excluded from partner credit).</p>
-              <ul>
-                <li>Compare the total with baggage and seat fees against the airline's own site</li>
-                <li>Check whether the itinerary uses separate tickets (self-transfer) and allows enough connection time</li>
-                <li>Read the fare rules for changes, cancellations and refunds before booking</li>
-              </ul>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn" href="https://tp.media/click?shmarker=831025&amp;promo_id=3673&amp;source_type=link&amp;type=click&amp;campaign_id=111" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer">See Kiwi.com flights →</a>
-            <span class="paid-note">Paid/affiliate link</span>
-          </div>
-        </article>
-
-        <!-- Stays & Hotels -->
-        <article class="card" id="partner-klookhotels" data-partner="klookhotels">
-          <span class="tag">Stays &amp; Hotels</span>
-          <h3>Stays &amp; Hotels — Klook Hotels</h3>
-          <p class="partner">Partner: Klook Hotels</p>
-          <ul class="tradeoffs">
-            <li class="tradeoff good"><span class="t-ico" aria-hidden="true">✓</span><span class="t-label">Good for</span><span class="t-text">travelers who want to book hotels and stays in Asia alongside tours and activities in one place.</span></li>
-            <li class="tradeoff watch"><span class="t-ico" aria-hidden="true">!</span><span class="t-label">Watch out</span><span class="t-text">compare the total price including taxes and fees with other booking sites and check the hotel's own cancellation policy before booking.</span></li>
-          </ul>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Hotels and stays in Asia and beyond, booked alongside Klook's tours and activities.</p>
-              <p class="policy-note" role="note">Check current price, taxes, and cancellation policy. 7-day cookie applies to hotel bookings (standard 30 days on other categories).</p>
-              <ul>
-                <li>Compare the total price including taxes and fees with other booking sites</li>
-                <li>Check the hotel's own cancellation policy and prepay vs. pay-at-hotel rules</li>
-                <li>Hotel prices swing by season — check current price for your dates</li>
-              </ul>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn" href="https://affiliate.klook.com/redirect?aid=150630&amp;aff_adid=1715597&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2F" data-partner="klookhotels" target="_blank" rel="sponsored noopener noreferrer">See Klook Hotels →</a>
-            <span class="paid-note">Paid/affiliate link</span>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Calculator -->
-  <section class="section-pad" id="calculator" data-tfx-skip aria-labelledby="calculator-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="calculator-title">Trip Cost &amp; Fee Saver calculator</h2>
-        <p>Pick a destination preset (typical estimate values you can edit), then see a rough estimate of accommodation, currency fees and travel insurance.</p>
-      </div>
-
-      <div class="calc">
-        <div class="presets" role="group" aria-label="Destination presets">
-          <button type="button" class="preset active" data-city="tokyo" aria-pressed="true">Tokyo</button>
-          <button type="button" class="preset" data-city="singapore" aria-pressed="false">Singapore</button>
-          <button type="button" class="preset" data-city="paris" aria-pressed="false">Paris</button>
-          <button type="button" class="preset" data-city="london" aria-pressed="false">London</button>
-          <button type="button" class="preset" data-city="switzerland" aria-pressed="false">Switzerland</button>
-          <button type="button" class="preset" data-city="maldives" aria-pressed="false">Maldives</button>
-          <button type="button" class="preset" data-city="newyork" aria-pressed="false">New York</button>
-          <button type="button" class="preset" data-city="bangkok" aria-pressed="false">Bangkok</button>
-        </div>
-        <p class="preset-info" id="presetInfo" aria-live="polite">Typical hotel: $150–$250 / night (typical estimate) · Suggested trip: 7 days · Daily spend estimate: $90 / person</p>
-
-        <div class="calc-grid">
-          <div class="field">
-            <label for="tripDays">Trip length (days)</label>
-            <input id="tripDays" type="number" inputmode="numeric" min="1" max="365" step="1" value="7">
-          </div>
-          <div class="field">
-            <label for="travelers">Travelers</label>
-            <input id="travelers" type="number" inputmode="numeric" min="1" max="10" step="1" value="1">
-          </div>
-          <div class="field">
-            <label for="hotelPerNight">Hotel per night (USD, per room)
-              <span class="hint">Typical estimate — edit it and check live rates</span>
-            </label>
-            <input id="hotelPerNight" type="number" inputmode="decimal" min="0" max="5000" step="10" value="190">
-          </div>
-          <div class="field">
-            <label for="dailySpend">Daily spend per person, excl. hotel (USD)
-              <span class="hint">Typical estimate — meals, local transport, tickets</span>
-            </label>
-            <input id="dailySpend" type="number" inputmode="decimal" min="0" max="2000" step="5" value="90">
-          </div>
-          <div class="field">
-            <label for="fxFeePct">Typical card / ATM FX fee (%)
-              <span class="hint">Assumption — check your bank or card</span>
-            </label>
-            <input id="fxFeePct" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="3">
-          </div>
-          <div class="field">
-            <label for="wiseFeePct">Wise-style conversion fee assumption (%)
-              <span class="hint">Assumption — varies by corridor and amount</span>
-            </label>
-            <input id="wiseFeePct" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0.6">
-          </div>
-          <div class="field">
-            <label for="insPerDay">Insurance estimate per person / day (USD)
-              <span class="hint">Rough baseline — real premium depends on age, plan &amp; dates</span>
-            </label>
-            <input id="insPerDay" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="1.75">
-          </div>
-        </div>
-
-        <div class="results" aria-live="polite">
-          <div class="result highlight">
-            <span class="label">Trip spend estimate (hotel + daily)</span>
-            <span class="value notranslate" translate="no" id="outTripSpend">$1,770</span>
-            <span class="sub" id="outTripSpendNote">6 nights hotel + 7 days × 1 traveler</span>
-          </div>
-          <div class="result">
-            <span class="label">Typical card FX fee on trip spend</span>
-            <span class="value notranslate" translate="no" id="outFxCost">$53</span>
-            <span class="sub" id="outFxNote">3% of $1,770</span>
-          </div>
-          <div class="result">
-            <span class="label">Wise-style conversion cost</span>
-            <span class="value notranslate" translate="no" id="outWiseCost">$10.62</span>
-            <span class="sub" id="outWiseNote">0.6% assumed conversion fee</span>
-          </div>
-          <div class="result highlight">
-            <span class="label">Estimated FX savings</span>
-            <span class="value notranslate" translate="no" id="outSavings">$42.48</span>
-            <span class="sub">Difference between the two fee assumptions</span>
-          </div>
-          <div class="result">
-            <span class="label">Travel insurance estimate</span>
-            <span class="value notranslate" translate="no" id="outInsurance">$12.25</span>
-            <span class="sub" id="outInsNote">7 days × 1 traveler × $1.75/day</span>
-          </div>
-          <div class="result">
-            <span class="label">Total to budget (incl. insurance)</span>
-            <span class="value notranslate" translate="no" id="outTotal">$1,793</span>
-            <span class="sub">Trip spend + Wise-style fee + insurance</span>
-          </div>
-        </div>
-
-        <ul class="calc-breakdown" id="breakdown">
-          <li>Hotel: 6 nights × $190 = $1,140</li>
-          <li>Daily spend: 7 days × 1 traveler × $90 = $630</li>
-          <li>Trip spend estimate: $1,770</li>
-          <li>Currency fee saved: $1,770 × (3% − 0.6%) = $42.48</li>
-          <li>Insurance: 7 days × 1 traveler × $1.75 = $12.25</li>
-        </ul>
-
-        <div class="warning" role="note">
-          <strong>Estimate only — not a quote.</strong> Preset hotel ranges and daily spend values are rough “typical estimate” figures based on public industry hotel-rate surveys (2025–26) and general travel budgets; they are not live prices. Real hotel rates, currency fees, exchange rates, insurance premiums and eligibility vary by season, bank, card, amount, route, age, plan, country and date. Always check the provider's live quote, policy wording and your card's current fee schedule before you buy.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Destination estimates -->
-  <section class="section-pad" id="destinations" aria-labelledby="destinations-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="destinations-title">Destination snapshots — typical estimates</h2>
-        <p>Starting points for the calculator above. Hotel ranges are typical estimates (not quotes); check live prices for your dates before booking.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Destination</th>
-              <th scope="col">Typical hotel / night (typical estimate)</th>
-              <th scope="col">Suggested trip</th>
-              <th scope="col">Compare first</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Tokyo</strong>Japan</td>
-              <td>$150–$250</td>
-              <td>7 days</td>
-              <td>eSIM, airport transfer, attraction tickets, travel insurance</td>
-            </tr>
-            <tr>
-              <td><strong>Singapore</strong></td>
-              <td>$180–$280</td>
-              <td>4 days</td>
-              <td>eSIM, attraction tickets, city pass, airport transfer</td>
-            </tr>
-            <tr>
-              <td><strong>Paris</strong></td>
-              <td>$250–$420</td>
-              <td>6 days</td>
-              <td>Museum &amp; attraction tickets, city pass, airport transfer</td>
-            </tr>
-            <tr>
-              <td><strong>London</strong></td>
-              <td>$220–$340</td>
-              <td>6 days</td>
-              <td>City pass, attraction tickets, airport transfer</td>
-            </tr>
-            <tr>
-              <td><strong>Switzerland</strong> (Zurich / Geneva / Lucerne)</td>
-              <td>$220–$360</td>
-              <td>7 days</td>
-              <td>Travel insurance, eSIM, rail &amp; airport transfer</td>
-            </tr>
-            <tr>
-              <td><strong>Maldives</strong> (resort)</td>
-              <td>$400–$1,500+</td>
-              <td>6 days</td>
-              <td>Travel insurance, resort transfer, eSIM</td>
-            </tr>
-            <tr>
-              <td><strong>New York</strong></td>
-              <td>$280–$420</td>
-              <td>5 days</td>
-              <td>City pass, attraction tickets, airport transfer</td>
-            </tr>
-            <tr>
-              <td><strong>Bangkok</strong> Thailand</td>
-              <td>$70–$140</td>
-              <td>5 days</td>
-              <td>eSIM, tours &amp; tickets, airport transfer, travel insurance</td>
-            </tr>
-          </tbody>
-        </table>
-        <caption>Typical estimates only — ranges overlap and vary widely by season, neighbourhood and hotel class. Always confirm the live price on the provider's site.</caption>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quick checklist -->
-  <section class="section-pad" id="checklist" aria-labelledby="checklist-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="checklist-title">Before you go: 6-step checklist</h2>
-        <p>Keep it simple — decide in this order so each choice fits the next.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><b>1 · Insurance</b>Check medical &amp; evacuation limits and exclusions. Match the plan to your trip length.</div>
-        <div class="step"><b>2 · Connectivity</b>Confirm your phone is carrier-unlocked and eSIM-compatible, or plan for a local SIM on arrival.</div>
-        <div class="step"><b>3 · Airport pickup</b>Compare a pre-booked transfer with taxi and rail. Confirm the pickup point and waiting time.</div>
-        <div class="step"><b>4 · Tickets &amp; passes</b>Add up the attractions you will really visit, then compare single tickets with a city pass.</div>
-        <div class="step"><b>5 · Money</b>Check your card's FX fee and ATM fees. Always choose the local currency (JPY / SGD / EUR / GBP / CHF / MVR / USD / THB) at terminals.</div>
-        <div class="step"><b>6 · Stays</b>Compare the total price incl. taxes and fees, and check the cancellation policy before booking.</div>
-      </div>
+      <p>Unbiased comparisons · Honest trade-offs · Clear booking information — <a href="about.html">Why TripAllOne →</a></p>
     </div>
   </section>
 
@@ -1160,8 +782,7 @@
     <h2>Disclaimer</h2>
     <p><strong>Not financial, legal, tax, or insurance advice.</strong> This page is provided for general information only and does not take into account your personal circumstances. Insurance, money transfer, eSIM, transfer, ticket and booking products are offered by third parties under their own terms, conditions, eligibility rules and privacy policies. We do not guarantee any product, price, coverage, savings, rate or availability.</p>
     <p><strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you sign up or make a purchase through them, we may earn a commission at no extra cost to you. All paid links are marked on the page. This never changes the price you pay.</p>
-    <p class="fine">Always verify current terms, fees, exchange rates and policy wording on the provider's official website before acting. Preset hotel ranges, daily spend and calculator results are illustrative “typical estimate” values based on assumptions entered by the visitor, not live quotes. Last updated: December 2026.</p>
-
+    <p class="fine">Always verify current terms, fees, exchange rates and policy wording on the provider's official website before acting. Hotel ranges, daily spend and calculator results shown here are typical estimate values, not live quotes — check current price before booking. Written for English-speaking international travelers. Last updated: December 2026.</p>
     <details class="credits">
       <summary>Photo credits</summary>
       <ul>
@@ -1184,370 +805,38 @@
       </ul>
       <p class="fine">All photos are from Wikimedia Commons under the licenses listed; images were cropped, resized and compressed for this site. CC BY / CC BY-SA photos remain under their original licenses.</p>
     </details>
+
     <p class="foot-links"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></p>
     <p class="fine">© 2026 TripAllOne</p>
   </div>
 </footer>
 
 <script>
+
 (function () {
   "use strict";
+  var AIR = { "tokyo": "TYO", "singapore": "SIN", "paris": "PAR", "london": "LON", "switzerland": "ZRH", "maldives": "MLE", "new-york": "NYC", "chiang-mai": "CNX", "bali": "DPS", "da-nang": "DAD", "lisbon": "LIS", "mexico-city": "MEX", "taipei": "TPE", "medellin": "MDE", "bangkok": "BKK" };
 
-  // Destination presets — rough editorial "typical estimate" starting points.
-  // They fill the calculator fields; visitors can edit any value afterwards.
-  var PRESETS = {
-    tokyo:       { name: "Tokyo",                    hotelMin: 150, hotelMax: 250,  hotel: 190, daily: 90,  days: 7 },
-    singapore:   { name: "Singapore",                hotelMin: 180, hotelMax: 280,  hotel: 230, daily: 100, days: 4 },
-    paris:       { name: "Paris",                    hotelMin: 250, hotelMax: 420,  hotel: 320, daily: 110, days: 6 },
-    london:      { name: "London",                   hotelMin: 220, hotelMax: 340,  hotel: 270, daily: 120, days: 6 },
-    switzerland: { name: "Switzerland (Zurich)",     hotelMin: 220, hotelMax: 360,  hotel: 290, daily: 140, days: 7 },
-    maldives:    { name: "Maldives (resort)",        hotelMin: 400, hotelMax: 1500, hotel: 650, daily: 80,  days: 6 },
-    newyork:     { name: "New York",                 hotelMin: 280, hotelMax: 420,  hotel: 340, daily: 130, days: 5 },
-    bangkok:     { name: "Bangkok",                  hotelMin: 70,  hotelMax: 140,  hotel: 100, daily: 50,  days: 5 }
-  };
-
-  function num(id, fallback, min, max) {
-    var el = document.getElementById(id);
-    if (!el) return fallback;
-    var v = parseFloat(el.value);
-    if (!isFinite(v)) return fallback;
-    if (typeof min === "number" && v < min) v = min;
-    if (typeof max === "number" && v > max) v = max;
-    return v;
+  function escHtml(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function num(el, def) { var v = el ? parseFloat(el.value) : NaN; return isFinite(v) ? v : def; }
+  function isoDate(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
   }
-
-  function money(v) {
-    if (window.TripFX) { try { return window.TripFX.fmt(v, "exact"); } catch (err) {} }
-    var n = Math.round(v * 100) / 100;
-    try {
-      return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        maximumFractionDigits: n >= 100 ? 0 : 2,
-        minimumFractionDigits: n >= 100 ? 0 : 2
-      }).format(n);
-    } catch (err) {
-      return "$" + n.toFixed(2);
-    }
+  function parseDateInput(v) {
+    var parts = String(v || "").split("-");
+    if (parts.length !== 3) return null;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return isNaN(d.getTime()) ? null : d;
   }
+  function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
 
-  function pct(v) {
-    return (Math.round(v * 100) / 100) + "%";
-  }
-
-  function setText(id, text) {
-    var el = document.getElementById(id);
-    if (el) el.textContent = text;
-  }
-
-  function setMoney(id, v) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = money(v);
-    el.setAttribute("data-usd", String(Math.round(v * 100) / 100));
-  }
-
-  function setHtml(id, html) {
-    var el = document.getElementById(id);
-    if (el) el.innerHTML = html;
-  }
-
-  function setPresetInfo(key) {
-    var p = PRESETS[key];
-    if (!p) return;
-    setHtml("presetInfo",
-      escHtml(p.name) + " · Typical hotel: " + amtSpan(p.hotelMin, "round") + "–" + amtSpan(p.hotelMax, "round") +
-      " / night (typical estimate) · Suggested trip: " + p.days + " days" +
-      " · Daily spend estimate: " + amtSpan(p.daily, "round") + " / person");
-  }
-
-  var currentPreset = "tokyo";
-
-  function applyPreset(key) {
-    var p = PRESETS[key];
-    if (!p) return;
-    currentPreset = key;
-    var daysEl = document.getElementById("tripDays");
-    var hotelEl = document.getElementById("hotelPerNight");
-    var dailyEl = document.getElementById("dailySpend");
-    if (daysEl) daysEl.value = p.days;
-    if (hotelEl) hotelEl.value = p.hotel;
-    if (dailyEl) dailyEl.value = p.daily;
-    setPresetInfo(key);
-    calculate();
-  }
-
-  function calculate() {
-    var days = num("tripDays", 7, 1, 365);
-    var travelers = num("travelers", 1, 1, 10);
-    var hotel = num("hotelPerNight", 190, 0, 5000);
-    var daily = num("dailySpend", 90, 0, 2000);
-    var fx = num("fxFeePct", 3, 0, 10);
-    var wise = num("wiseFeePct", 0.6, 0, 5);
-    var insDay = num("insPerDay", 1.75, 0, 20);
-
-    var nights = Math.max(1, Math.round(days) - 1);
-    var hotelCost = nights * hotel;
-    var dailyCost = days * travelers * daily;
-    var tripSpend = hotelCost + dailyCost;
-    var fxCost = tripSpend * fx / 100;
-    var wiseCost = tripSpend * wise / 100;
-    var savings = Math.max(0, fxCost - wiseCost);
-    var insurance = days * travelers * insDay;
-    var total = tripSpend + wiseCost + insurance;
-
-    setMoney("outTripSpend", tripSpend);
-    setText("outTripSpendNote", nights + (nights === 1 ? " night" : " nights") + " hotel + " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + (travelers === 1 ? " traveler" : " travelers"));
-    setMoney("outFxCost", fxCost);
-    setHtml("outFxNote", pct(fx) + " of " + amtSpan(tripSpend, "exact"));
-    setMoney("outWiseCost", wiseCost);
-    setText("outWiseNote", pct(wise) + " assumed conversion fee");
-    setMoney("outSavings", savings);
-    setMoney("outInsurance", insurance);
-    setHtml("outInsNote", days + (days === 1 ? " day" : " days") + " × " + travelers + (travelers === 1 ? " traveler" : " travelers") + " × " + amtSpan(insDay, "exact") + "/day");
-    setMoney("outTotal", total);
-
-    var breakdown = document.getElementById("breakdown");
-    if (breakdown) {
-      breakdown.innerHTML =
-        "<li>Hotel: " + nights + " " + (nights === 1 ? "night" : "nights") + " × " + amtSpan(hotel, "exact") + " = " + amtSpan(hotelCost, "exact") + "</li>" +
-        "<li>Daily spend: " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + " " + (travelers === 1 ? "traveler" : "travelers") + " × " + amtSpan(daily, "exact") + " = " + amtSpan(dailyCost, "exact") + "</li>" +
-        "<li>Trip spend estimate: " + amtSpan(tripSpend, "exact") + "</li>" +
-        "<li>Typical card FX fee: " + amtSpan(tripSpend, "exact") + " × " + pct(fx) + " = " + amtSpan(fxCost, "exact") + "</li>" +
-        "<li>Wise-style conversion cost: " + amtSpan(tripSpend, "exact") + " × " + pct(wise) + " = " + amtSpan(wiseCost, "exact") + " (saving " + amtSpan(savings, "exact") + ")</li>" +
-        "<li>Insurance: " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + " " + (travelers === 1 ? "traveler" : "travelers") + " × " + amtSpan(insDay, "exact") + " = " + amtSpan(insurance, "exact") + "</li>";
-    }
-  }
-
-  // Preset buttons
-  var presetButtons = document.querySelectorAll(".preset");
-  for (var k = 0; k < presetButtons.length; k++) {
-    presetButtons[k].addEventListener("click", function () {
-      var key = this.getAttribute("data-city");
-      for (var m = 0; m < presetButtons.length; m++) {
-        presetButtons[m].classList.remove("active");
-        presetButtons[m].setAttribute("aria-pressed", "false");
-      }
-      this.classList.add("active");
-      this.setAttribute("aria-pressed", "true");
-      applyPreset(key);
-    });
-  }
-
-  var inputs = document.querySelectorAll("#calculator input");
-  for (var j = 0; j < inputs.length; j++) {
-    inputs[j].addEventListener("input", calculate);
-    inputs[j].addEventListener("change", calculate);
-  }
-
-  setPresetInfo("tokyo");
-  calculate();
-
-  // City guide track filter (All / Luxury Short Stay / Budget Long Stay)
-  var trackTabs = document.querySelectorAll(".track-tab");
-  var trackGroups = document.querySelectorAll(".guide-group[data-track]");
-  var trackStatus = document.getElementById("trackStatus");
-  var TRACK_NAMES = { "all": "All Cities", "1": "Luxury Short Stay", "2": "Budget Long Stay" };
-
-  function filterTracks(value, animate) {
-    var shown = 0;
-    for (var i = 0; i < trackGroups.length; i++) {
-      var g = trackGroups[i];
-      var match = value === "all" || g.getAttribute("data-track") === value;
-      g.hidden = !match;
-      g.classList.remove("is-entering");
-      if (match) {
-        if (animate) {
-          void g.offsetWidth;
-          g.classList.add("is-entering");
-        }
-        shown += g.querySelectorAll(".city-card").length;
-      }
-    }
-    for (var t = 0; t < trackTabs.length; t++) {
-      var on = trackTabs[t].getAttribute("data-filter") === value;
-      trackTabs[t].classList.toggle("active", on);
-      trackTabs[t].setAttribute("aria-pressed", on ? "true" : "false");
-    }
-    if (trackStatus) {
-      trackStatus.textContent = "Showing " + shown + " of 15 city guides · " + TRACK_NAMES[value];
-    }
-  }
-
-  for (var q = 0; q < trackTabs.length; q++) {
-    trackTabs[q].addEventListener("click", function () {
-      filterTracks(this.getAttribute("data-filter"), true);
-    });
-  }
-  filterTracks("all", false);
-
-  // ------------------------------------------------------------------ //
-  // Unified search → 3 Ready-Made "Mannequin" All-in-One Trip Bundles
-  // Honest by design: typical estimates, not live quotes; no popups.
-  // ------------------------------------------------------------------ //
-  var BUNDLE_CITIES = {
-    "tokyo":       { name: "Tokyo",       slug: "tokyo",       preset: "tokyo" },
-    "singapore":   { name: "Singapore",   slug: "singapore",   preset: "singapore" },
-    "paris":       { name: "Paris",       slug: "paris",       preset: "paris" },
-    "london":      { name: "London",      slug: "london",      preset: "london" },
-    "switzerland": { name: "Switzerland", slug: "switzerland", preset: "switzerland" },
-    "maldives":    { name: "Maldives",    slug: "maldives",    preset: "maldives" },
-    "new-york":    { name: "New York",    slug: "new-york",    preset: "newyork" },
-    "bangkok":     { name: "Bangkok",     slug: "bangkok",     preset: "bangkok" },
-    "chiang-mai":  { name: "Chiang Mai",  slug: "chiang-mai",  preset: null },
-    "bali":        { name: "Bali",        slug: "bali",        preset: null },
-    "da-nang":     { name: "Da Nang",     slug: "da-nang",     preset: null },
-    "lisbon":      { name: "Lisbon",      slug: "lisbon",      preset: null },
-    "mexico-city": { name: "Mexico City", slug: "mexico-city", preset: null },
-    "taipei":      { name: "Taipei",      slug: "taipei",      preset: null },
-    "medellin":    { name: "Medellín",    slug: "medellin",    preset: null }
-  };
-  // Long-stay hubs have no calculator preset yet → general planning assumption only (clearly labelled).
-  var LONGSTAY_ASSUMED = {
-    "chiang-mai":  { hotelMin: 25, hotel: 45,  hotelMax: 70,  daily: 30 },
-    "bali":        { hotelMin: 30, hotel: 60,  hotelMax: 95,  daily: 35 },
-    "da-nang":     { hotelMin: 25, hotel: 45,  hotelMax: 75,  daily: 30 },
-    "lisbon":      { hotelMin: 70, hotel: 115, hotelMax: 180, daily: 70 },
-    "mexico-city": { hotelMin: 55, hotel: 95,  hotelMax: 150, daily: 55 },
-    "taipei":      { hotelMin: 60, hotel: 100, hotelMax: 160, daily: 60 },
-    "medellin":    { hotelMin: 35, hotel: 65,  hotelMax: 100, daily: 40 }
-  };
-  var GENERIC_ASSUMED = { hotelMin: 45, hotel: 80, hotelMax: 150, daily: 50 };
-  var GOCITY_CITIES = { "singapore": true, "paris": true, "london": true, "new-york": true };
-  var INDIA_AIRALO_CITIES = { "bangkok": true, "da-nang": true };
-
-  // ------------------------------------------------------------------ //
-  // Verified city / country deep-link data (checked live 2026-12-28).
-  // Every URL built from this table uses the partner's own verified
-  // parameter format and keeps our tracking IDs:
-  //   Klook AID 150630 (aff_adid 1715597) · Travelpayouts marker 831025
-  //   SafetyWing referenceID 26668066
-  // Where a partner has no city-level page (Tiqets: Maldives, Medellín),
-  // the builder falls back to the verified generic tracking link.
-  // ------------------------------------------------------------------ //
-  var CITY_DEEP = {
-    "tokyo":       { air: "TYO", klook: { id: "28", stype: "city", title: "Tokyo" }, tiqets: "tokyo-attractions-c72181", airalo: "japan-esim", wp: "tokyo", gocity: null },
-    "singapore":   { air: "SIN", klook: { id: "6", stype: "city", title: "Singapore" }, tiqets: "singapore-attractions-c78125", airalo: "singapore-esim", wp: "singapore", gocity: "singapore" },
-    "paris":       { air: "PAR", klook: { id: "107", stype: "city", title: "Paris" }, tiqets: "things-to-do-in-paris-c66746", airalo: "france-esim", wp: "paris", gocity: "paris" },
-    "london":      { air: "LON", klook: { id: "106", stype: "city", title: "London" }, tiqets: "london-attractions-c67458", airalo: "united-kingdom-esim", wp: "london", gocity: "london" },
-    "switzerland": { air: "ZRH", klook: { id: "138", stype: "city", title: "Zurich" }, tiqets: "zurich-attractions-c20", airalo: "switzerland-esim", wp: "zurich", gocity: null },
-    "maldives":    { air: "MLE", klook: { stype: "district", svalue: "1091", title: "Maldives", override: "Maldives" }, tiqets: null, airalo: "maldives-esim", wp: "male", gocity: null },
-    "new-york":    { air: "NYC", klook: { id: "93", stype: "city", title: "New York" }, tiqets: "new-york-attractions-c260932", airalo: "united-states-esim", wp: "new-york", gocity: "new-york" },
-    "chiang-mai":  { air: "CNX", klook: { id: "703137", stype: "city", title: "Chiang Mai" }, tiqets: "chiang-mai-attractions-c78479", airalo: "thailand-esim", wp: "chiang-mai", gocity: null },
-    "bali":        { air: "DPS", klook: { stype: "province", svalue: "8", title: "Bali", override: "Bali, Indonesia" }, tiqets: "bali-attractions-c267738", airalo: "indonesia-esim", wp: "bali", gocity: null },
-    "da-nang":     { air: "DAD", klook: { id: "74", stype: "city", title: "Da Nang" }, tiqets: "da-nang-attractions-c82698", airalo: "vietnam-esim", wp: "da-nang", gocity: null },
-    "lisbon":      { air: "LIS", klook: { id: "308", stype: "city", title: "Lisbon" }, tiqets: "lisbon-attractions-c76528", airalo: "portugal-esim", wp: "lisbon", gocity: null },
-    "mexico-city": { air: "MEX", klook: { id: "5238", stype: "city", title: "Mexico City" }, tiqets: "mexico-city-attractions-c74040", airalo: "mexico-esim", wp: "mexico-city", gocity: null },
-    "taipei":      { air: "TPE", klook: { id: "19", stype: "city", title: "Taipei" }, tiqets: "taipei-attractions-c79181", airalo: "taiwan-esim", wp: "taipei", gocity: null },
-    "medellin":    { air: "MDE", klook: { id: "45040", stype: "city", title: "Medellin" }, tiqets: null, airalo: "colombia-esim", wp: "medellin", gocity: null },
-    "bangkok":     { air: "BKK", klook: { id: "4", stype: "city", title: "Bangkok" }, tiqets: "bangkok-attractions-c78586", airalo: "thailand-esim", wp: "bangkok", gocity: null }
-  };
-
-  // Da Nang "Zero-Search" curated picks (real Klook / partner pages, checked 2026-12-28).
-  // Names + ratings come from the live listing; prices always stay on the partner page.
-  var DA_NANG_PICKS = {
-    value: {
-      stays: { name: "Golden Sun Hotel Danang", note: "budget · 4.6/5 · breakfast buffet available", url: "https://www.klook.com/hotels/detail/1220865-golden-sun-hotel-danang/" },
-      tours: { name: "Marble Mountain & Hoi An Day Tour from Da Nang", note: "Klook · 4.4/5 · 20K+ booked", url: "https://www.klook.com/activity/13570-marble-mountain-hoi-an-day-tour-da-nang/" },
-      esim: { name: "Vietnam eSIM — Airalo", note: "country plan · check phone compatibility" },
-      pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
-    },
-    comfort: {
-      stays: { name: "Grand Sunrise Boutique Hotel", note: "boutique · 4.7/5 · rooftop pool", url: "https://www.klook.com/hotels/detail/406483-grand-sunrise-boutique-hotel/" },
-      tours: { name: "Ba Na Hills & Golden Bridge Day Tour (late departure option)", note: "Klook · 4.5/5 · 4.9K reviews", url: "https://www.klook.com/activity/13187-ba-na-hills-day-tour-wax-statue-museum-admission-ticket-da-nang/" },
-      esim: { name: "Vietnam eSIM — Airalo", note: "country plan · check phone compatibility" },
-      pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
-    },
-    luxury: {
-      stays: { name: "InterContinental Danang Sun Peninsula Resort by IHG", note: "private bay beach · 4.8/5 · 818 reviews", url: "https://www.klook.com/hotels/detail/116077-intercontinental-danang-sun-peninsula-resort-by-ihg/" },
-      tours: { name: "Da Nang: Ba Na Hills & Hoi An Private Full-Day Tour", note: "Klook · private tour", url: "https://www.klook.com/activity/14311-private-hoi-an-day-tour-from-da-nang/" },
-      esim: { name: "Vietnam eSIM — Airalo", note: "country plan · check phone compatibility" },
-      pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
-    }
-  };
-  var CURATED_LABEL = "Curated pick · verify live price & availability";
-
-  var KIWI_FALLBACK = "https://tp.media/click?shmarker=831025&promo_id=3673&source_type=link&type=click&campaign_id=111";
-  var KLOOK_AFF_BASE = "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=";
-  var KLOOK_HOTELS_BASE = KLOOK_AFF_BASE + encodeURIComponent("https://www.klook.com/hotels/");
-  var KLOOK_TOURS_BASE = "https://www.klook.com/?aid=150630";
-  var AIRALO_BASE = "https://airalo.tpx.lt/7rplJBSG";
-  var WP_BASE = "https://tpx.lt/uKSuD7Lr";
-  var TIQETS_BASE = "https://tiqets.tpx.lt/Yuhv0Ihx";
-  var GOCITY_BASE = "https://gocity.tpx.lt/H7WqrlEd";
-  var SAFETYWING_URL = "https://safetywing.com/nomad-insurance?referenceID=26668066&utm_source=26668066&utm_medium=Ambassador";
-  var KLOOK_MAX_NIGHTS = 28;
-
-  // All 6 trip items (+ Go City only where a pass is sold). Every Open button is a real affiliate link.
-  var BUNDLE_ITEMS = [
-    { key: "flights", icon: "✈️", label: "Flights", partner: "Kiwi.com",
-      noTotal: true,
-      options: [],
-      links: [{ label: "Open", url: "https://tp.media/click?shmarker=831025&promo_id=3673&source_type=link&type=click&campaign_id=111", partner: "kiwi", aria: "Open Kiwi.com flights" }] },
-    { key: "stays", icon: "🏨", label: "Stays", partner: "Klook Hotels",
-      options: [{ value: "room", label: "Room only" }, { value: "breakfast", label: "+ Breakfast" }],
-      links: [{ label: "Open", url: "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2F", partner: "klookhotels", aria: "Open Klook Hotels" }] },
-    { key: "esim", icon: "📶", label: "eSIM", partner: "Airalo",
-      options: [{ value: "esim", label: "eSIM" }, { value: "localsim", label: "Local SIM" }],
-      links: [{ label: "Open", url: "https://airalo.tpx.lt/7rplJBSG", partner: "airalo", aria: "Open Airalo eSIM" }] },
-    { key: "insurance", icon: "🛡️", label: "Insurance", partner: "SafetyWing",
-      options: [{ value: "essential", label: "Essential" }, { value: "plus", label: "Plus" }],
-      links: [{ label: "Open", url: "https://safetywing.com/nomad-insurance?referenceID=26668066&utm_source=26668066&utm_medium=Ambassador", partner: "safetywing", aria: "Open SafetyWing insurance" }] },
-    { key: "pickup", icon: "🚘", label: "Airport Pickup", partner: "Welcome Pickups",
-      options: [{ value: "transit", label: "Transit" }, { value: "private", label: "Private Pickup" }],
-      links: [{ label: "Open", url: "https://tpx.lt/uKSuD7Lr", partner: "welcomepickups", aria: "Open Welcome Pickups airport pickup" }] },
-    { key: "tours", icon: "🎟️", label: "Tours", partner: "Klook / Tiqets",
-      options: [{ value: "standard", label: "Standard" }, { value: "plus", label: "Plus" }],
-      links: [
-        { label: "Open Klook", url: "https://www.klook.com/?aid=150630", partner: "klook", aria: "Open Klook tours" },
-        { label: "Open Tiqets", url: "https://tiqets.tpx.lt/Yuhv0Ihx", partner: "tiqets", aria: "Open Tiqets attraction tickets" }
-      ] },
-    { key: "gocity", icon: "🏙️", label: "Go City Pass", partner: "Go City · Singapore, Paris, London & New York only",
-      gocityOnly: true,
-      options: [{ value: "2day", label: "2-day pass" }, { value: "3day", label: "3-day pass" }],
-      links: [{ label: "Open", url: "https://gocity.tpx.lt/H7WqlrEd", partner: "gocity", aria: "Open Go City passes" }] }
-  ];
-
-  var BUNDLES = [
-    { id: "value", name: "Smart Value", tag: "Budget all-in-one", popular: false,
-      blurb: "Budget stay with breakfast, eSIM, essential insurance and light extras — the whole trip at a low price, with flights searched live on Kiwi.com.",
-      hotelKey: "hotelMin", breakfast: 5,
-      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "transit", tours: "standard", gocity: "2day" },
-      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: false } },
-    { id: "comfort", name: "Balanced Comfort", tag: "Mid-range all-in-one", popular: true,
-      blurb: "Mid-range boutique stay, eSIM, insurance, private pickup and a top tour — the balanced pick for most trips, with flights searched live on Kiwi.com.",
-      hotelKey: "hotel", breakfast: 10,
-      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "private", tours: "plus", gocity: "2day" },
-      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: false } },
-    { id: "luxury", name: "Luxury Escape", tag: "Upscale all-in-one", popular: false,
-      blurb: "Upscale hotel or resort, eSIM, insurance, private pickup, tours and a city pass where one is sold — flights searched live on Kiwi.com.",
-      hotelKey: "hotelMax", breakfast: 18,
-      defaults: { stays: "breakfast", esim: "esim", insurance: "plus", pickup: "private", tours: "plus", gocity: "2day" },
-      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: true } }
-  ];
-
-  var bundleState = {};
-  (function initBundleState() {
-    for (var i = 0; i < BUNDLES.length; i++) {
-      var b = BUNDLES[i];
-      bundleState[b.id] = { enabled: {}, options: {} };
-      for (var k in b.enabled) {
-        bundleState[b.id].enabled[k] = !!b.enabled[k];
-      }
-      for (var k2 in b.defaults) {
-        bundleState[b.id].options[k2] = b.defaults[k2];
-      }
-    }
-  })();
-
-  var searchForm = document.getElementById("tripSearchForm");
-  var destSelect = document.getElementById("destSelect");
   var originSelect = document.getElementById("originSelect");
+  var destSelect = document.getElementById("destSelect");
   var tripRadios = document.querySelectorAll('input[name="trip"]');
   var datesBlock = document.querySelector(".sf-dates");
   var checkoutLabelEl = document.getElementById("checkoutLabel");
   var checkoutNoteEl = document.getElementById("checkoutNote");
-  var bundlesKlook = document.getElementById("bundlesKlook");
   var checkinInput = document.getElementById("checkinDate");
   var checkoutInput = document.getElementById("checkoutDate");
   var guestToggle = document.getElementById("guestToggle");
@@ -1555,22 +844,9 @@
   var guestSummaryEl = document.getElementById("guestSummary");
   var guestDoneBtn = document.getElementById("guestDone");
   var guestField = document.querySelector(".sf-guests");
-  var bundlesSection = document.getElementById("bundles");
-  var bundleGrid = document.getElementById("bundleGrid");
-  var bundlesSub = document.getElementById("bundlesSub");
-  var bundlesIndia = document.getElementById("bundlesIndia");
-  var bundlesAssumed = document.getElementById("bundlesAssumed");
+  var searchForm = document.getElementById("tripSearchForm");
 
-  // ------------------------------------------------------------------ //
-  // Travelers: Adults (12+) · Children (2–11) · Infants (under 2, lap)
-  // Limits: Adults 1–9, Children 0–6, Infants 0–4. Every lap infant needs
-  // an adult and Kiwi.com takes at most 9 passengers per flight search.
-  // ------------------------------------------------------------------ //
-  var TRAVELER_LIMITS = {
-    adults:   { min: 1, max: 9 },
-    children: { min: 0, max: 6 },
-    infants:  { min: 0, max: 4 }
-  };
+  var TRAVELER_LIMITS = { adults: { min: 1, max: 9 }, children: { min: 0, max: 6 }, infants: { min: 0, max: 4 } };
   var MAX_FLIGHT_PAX = 9;
   var travelerState = { adults: 2, children: 0, infants: 0 };
 
@@ -1585,14 +861,12 @@
     var a = clampInt(t && t.adults, 1, 9, 2);
     var c = clampInt(t && t.children, 0, 6, 0);
     var i = clampInt(t && t.infants, 0, 4, 0);
-    if (i > a) i = a; // one lap infant per adult
+    if (i > a) i = a;
     if (a + c + i > MAX_FLIGHT_PAX) c = Math.max(0, MAX_FLIGHT_PAX - a - i);
     if (a + c + i > MAX_FLIGHT_PAX) i = Math.max(0, MAX_FLIGHT_PAX - a - c);
     return { adults: a, children: c, infants: i };
   }
   function travelerTotal(t) { return t.adults + t.children + t.infants; }
-  // Infants under 2 (lap) are not charged in the bundle estimate.
-  function chargeablePax(t) { return t.adults + t.children; }
   function travelersSummary(t) {
     var s = t.adults + (t.adults === 1 ? " Adult" : " Adults");
     if (t.children === 0 && t.infants === 0) return s + " (12+)";
@@ -1615,9 +889,7 @@
     }
   }
   function canStepTraveler(group, delta) {
-    var t = travelerState;
-    var lim = TRAVELER_LIMITS[group];
-    var cur = t[group];
+    var t = travelerState, lim = TRAVELER_LIMITS[group], cur = t[group];
     if (delta < 0) return cur > lim.min;
     if (cur >= lim.max) return false;
     if (travelerTotal(t) >= MAX_FLIGHT_PAX) return false;
@@ -1634,10 +906,9 @@
     if (guestPanel) {
       var groups = ["adults", "children", "infants"];
       for (var g = 0; g < groups.length; g++) {
-        var grp = groups[g];
-        var btns = guestPanel.querySelectorAll('.gp-btn[data-step="' + grp + '"]');
+        var btns = guestPanel.querySelectorAll('.gp-btn[data-step="' + groups[g] + '"]');
         for (var b = 0; b < btns.length; b++) {
-          btns[b].disabled = !canStepTraveler(grp, parseInt(btns[b].getAttribute("data-delta"), 10));
+          btns[b].disabled = !canStepTraveler(groups[g], parseInt(btns[b].getAttribute("data-delta"), 10));
         }
       }
     }
@@ -1648,30 +919,13 @@
     guestToggle.setAttribute("aria-expanded", open ? "true" : "false");
     if (guestField) guestField.classList.toggle("is-open", open);
   }
-
-  function escHtml(t) {
-    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function closestEl(el, cls) {
+    while (el && el !== document) {
+      if (el.classList && el.classList.contains(cls)) return el;
+      el = el.parentElement;
+    }
+    return null;
   }
-  function usd(v) {
-    if (window.TripFX) { try { return window.TripFX.fmt(v, "round"); } catch (err) {} }
-    var n = Math.round(v);
-    try { return "$" + n.toLocaleString("en-US"); } catch (err) { return "$" + n; }
-  }
-  function amtSpan(v, mode) {
-    var txt = mode === "round" ? usd(v) : money(v);
-    return '<span class="notranslate" translate="no" data-usd="' + v + '">' + txt + "</span>";
-  }
-  function isoDate(d) {
-    var m = d.getMonth() + 1, day = d.getDate();
-    return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
-  }
-  function parseDateInput(v) {
-    var parts = String(v || "").split("-");
-    if (parts.length !== 3) return null;
-    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    return isNaN(d.getTime()) ? null : d;
-  }
-  // Smart default: check-in ~14 days from today, 5 nights.
   (function initTripDates() {
     if (!checkinInput || !checkoutInput) return;
     var now = new Date();
@@ -1680,7 +934,6 @@
     checkinInput.value = isoDate(ci);
     checkoutInput.value = isoDate(co);
   })();
-
   function syncTripDates() {
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1698,465 +951,35 @@
     var nights = Math.round((co.getTime() - ci.getTime()) / 86400000);
     return nights > 0 ? nights : 5;
   }
-
-  function getBase(slug) {
-    var city = BUNDLE_CITIES[slug];
-    if (city && city.preset && PRESETS[city.preset]) {
-      var p = PRESETS[city.preset];
-      return { hotelMin: p.hotelMin, hotel: p.hotel, hotelMax: p.hotelMax, daily: p.daily, assumed: false };
-    }
-    if (LONGSTAY_ASSUMED[slug]) {
-      var a = LONGSTAY_ASSUMED[slug];
-      return { hotelMin: a.hotelMin, hotel: a.hotel, hotelMax: a.hotelMax, daily: a.daily, assumed: true };
-    }
-    var g = GENERIC_ASSUMED;
-    return { hotelMin: g.hotelMin, hotel: g.hotel, hotelMax: g.hotelMax, daily: g.daily, assumed: true };
-  }
-
-  // Each item's typical estimate — derived from the city base preset × nights × travelers × option.
-  // Per-person items are charged for adults + children only; lap infants (under 2) are free in this estimate.
-  function itemCost(bundle, itemKey, option, base, nights, t) {
-    var days = nights + 1;
-    var pax = chargeablePax(t);
-    if (itemKey === "flights") return 0; // flights are priced live on Kiwi.com and excluded from the estimated total
-    if (itemKey === "stays") {
-      var stay = base[bundle.hotelKey] * nights;
-      if (option === "breakfast") stay += bundle.breakfast * pax * nights;
-      return stay;
-    }
-    if (itemKey === "esim") return (option === "localsim" ? 6 : 13) * pax;
-    if (itemKey === "insurance") return (option === "plus" ? 3 : 1.75) * days * pax;
-    if (itemKey === "pickup") return option === "private" ? 38 : 4 * pax;
-    if (itemKey === "tours") return (option === "plus" ? 70 : 25) * pax;
-    if (itemKey === "gocity") return (option === "3day" ? 139 : 99) * pax;
-    return 0;
-  }
-
-  function buildBundles() {
-    if (!bundleGrid) return;
-    var html = "";
-    for (var i = 0; i < BUNDLES.length; i++) {
-      var b = BUNDLES[i];
-      var st = bundleState[b.id];
-      html += '<article class="bundle' + (b.popular ? ' is-popular' : '') + '" data-bundle="' + b.id + '">';
-      if (b.popular) html += '<span class="b-popular">Popular</span>';
-      html += '<span class="b-tag">' + escHtml(b.tag) + '</span>';
-      html += '<h3>' + escHtml(b.name) + '</h3>';
-      html += '<p class="b-blurb">' + escHtml(b.blurb) + '</p>';
-      html += '<div class="b-total">';
-      html += '<span class="b-total-label">Estimated bundle total (excl. flights)</span>';
-      html += '<span class="b-total-value notranslate" translate="no" data-total>—</span>';
-      html += '<span class="b-total-note">Typical estimate · not a live quote</span>';
-      html += '<span class="b-total-sub" data-total-sub></span>';
-      html += '</div>';
-      html += '<ul class="b-items">';
-      for (var j = 0; j < BUNDLE_ITEMS.length; j++) {
-        var it = BUNDLE_ITEMS[j];
-        var on = st.enabled[it.key];
-        var opt = st.options[it.key];
-        html += '<li class="b-item' + (on ? '' : ' is-off') + '" data-item="' + it.key + '"' + (it.gocityOnly ? ' data-gocity-only hidden' : '') + '>';
-        html += '<div class="bi-top">';
-        html += '<label class="bi-check"><input type="checkbox" data-role="include"' + (on ? ' checked' : '') + '><span class="bi-name"><span class="bi-ico" aria-hidden="true">' + it.icon + '</span>' + escHtml(it.label) + ' <em>· ' + escHtml(it.partner) + '</em></span></label>';
-        for (var l = 0; l < it.links.length; l++) {
-          var lk = it.links[l];
-          html += '<button type="button" class="bi-open" data-partner="' + lk.partner + '" data-deeplink="' + escHtml(lk.url) + '" aria-label="' + escHtml(lk.aria) + '">' + escHtml(lk.label) + '</button>';
-          html += '<span class="paid-tag" title="Paid/affiliate link">Paid link</span>';
-        }
-        html += '</div>';
-        html += '<span class="bi-pick" data-pick hidden></span>';
-        html += '<div class="bi-bottom">';
-        if (it.options && it.options.length) {
-          html += '<span class="bi-opt" role="group" aria-label="' + escHtml(it.label) + ' option">';
-          for (var o = 0; o < it.options.length; o++) {
-            var op = it.options[o];
-            html += '<button type="button" class="bi-opt-btn' + (op.value === opt ? ' is-on' : '') + '" data-opt="' + op.value + '" aria-pressed="' + (op.value === opt ? 'true' : 'false') + '"' + (on ? '' : ' disabled') + '>' + escHtml(op.label) + '</button>';
-          }
-          html += '</span>';
-        }
-        html += '<span class="bi-cost' + (it.noTotal ? ' is-live' : '') + ' notranslate" translate="no" data-cost>—</span>';
-        html += '</div>';
-        html += '</li>';
-      }
-      html += '</ul>';
-      html += '<div class="b-foot">';
-      html += '<a class="b-guide" data-guide href="cities/tokyo.html">Full Tokyo Guide →</a>';
-      html += '<p class="b-excl" data-excl></p>';
-      html += '</div>';
-      html += '</article>';
-    }
-    bundleGrid.innerHTML = html;
-  }
-
-  function closestEl(el, cls) {
-    while (el && el !== document) {
-      if (el.classList && el.classList.contains(cls)) return el;
-      el = el.parentElement;
-    }
-    return null;
-  }
-
-  if (bundleGrid) {
-    bundleGrid.addEventListener("change", function (ev) {
-      var t = ev.target;
-      if (!t || t.getAttribute("data-role") !== "include") return;
-      var li = closestEl(t, "b-item");
-      var card = closestEl(t, "bundle");
-      if (!li || !card) return;
-      bundleState[card.getAttribute("data-bundle")].enabled[li.getAttribute("data-item")] = !!t.checked;
-      updateBundles();
-    });
-    bundleGrid.addEventListener("click", function (ev) {
-      var opener = closestEl(ev.target, "bi-open");
-      if (opener) {
-        var dl = opener.getAttribute("data-deeplink");
-        if (dl) {
-          var win = window.open(dl, "_blank", "noopener,noreferrer");
-          if (win) { try { win.opener = null; } catch (err) {} }
-        }
-        return;
-      }
-      var btn = closestEl(ev.target, "bi-opt-btn");
-      if (!btn || btn.disabled) return;
-      var li = closestEl(btn, "b-item");
-      var card = closestEl(btn, "bundle");
-      if (!li || !card) return;
-      bundleState[card.getAttribute("data-bundle")].options[li.getAttribute("data-item")] = btn.getAttribute("data-opt");
-      updateBundles();
-    });
-  }
-
-  // ------------------------------------------------------------------ //
-  // Dynamic affiliate deep-link builders (verified live 2026-12-28)
-  // ------------------------------------------------------------------ //
-  function addDays(dateStr, n) {
-    var d = parseDateInput(dateStr);
-    if (!d) return "";
-    d.setDate(d.getDate() + n);
-    return isoDate(d);
-  }
-  function nightsBetween(ci, co) {
-    var a = parseDateInput(ci), b = parseDateInput(co);
-    if (!a || !b) return 0;
-    return Math.round((b.getTime() - a.getTime()) / 86400000);
-  }
-  function klookAff(siteUrl) {
-    return KLOOK_AFF_BASE + encodeURIComponent(siteUrl);
-  }
-  function klookStayQuery(ctx) {
-    var nights = nightsBetween(ctx.ci, ctx.co);
-    if (nights <= 0) return "";
-    var co = ctx.co;
-    if (nights > KLOOK_MAX_NIGHTS) co = addDays(ctx.ci, KLOOK_MAX_NIGHTS);
-    // Klook has no separate infant field: under-2s are counted in child_num (verified 2026-12-29).
-    var klookChildren = ctx.children + ctx.infants;
-    return "check_in=" + ctx.ci + "&check_out=" + co + "&adult_num=" + ctx.adults + "&child_num=" + klookChildren + "&room_num=1";
-  }
-  function klookSearchLink(ctx) {
-    var m = CITY_DEEP[ctx.slug];
-    if (!m || !m.klook) return KLOOK_HOTELS_BASE;
-    var k = m.klook;
-    var q = [];
-    if (k.id) q.push("city_id=" + encodeURIComponent(k.id));
-    q.push("stype=" + encodeURIComponent(k.stype));
-    q.push("svalue=" + encodeURIComponent(k.id || k.svalue));
-    if (k.override) q.push("override=" + encodeURIComponent(k.override));
-    q.push("title=" + encodeURIComponent(k.title));
-    var stayQ = klookStayQuery(ctx);
-    if (stayQ) q.push(stayQ);
-    return klookAff("https://www.klook.com/hotels/searchresult/?" + q.join("&"));
-  }
-  function klookHotelLink(hotelUrl, ctx) {
-    var stayQ = klookStayQuery(ctx);
-    if (!stayQ) return klookAff(hotelUrl);
-    return klookAff(hotelUrl + (hotelUrl.indexOf("?") === -1 ? "?" : "&") + stayQ);
-  }
-  function kiwiLink(ctx) {
-    var m = CITY_DEEP[ctx.slug];
-    if (!m || !m.air || !ctx.origin || !ctx.ci) return KIWI_FALLBACK;
-    var deep = "https://www.kiwi.com/deep?from=" + encodeURIComponent(ctx.origin) + "&to=" + encodeURIComponent(m.air) + "&departure=" + ctx.ci;
-    if (ctx.trip === "roundtrip") deep += "&return=" + ctx.co;
-    // Kiwi.com deep links take adults + children + infants (verified live 2026-12-29: 2A·1C·1I → "4 passengers").
-    deep += "&adults=" + ctx.adults + "&children=" + ctx.children + "&infants=" + ctx.infants + "&lang=en";
-    return "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=" + encodeURIComponent(deep);
-  }
-  function airaloLink(slug) {
-    var m = CITY_DEEP[slug];
-    if (!m || !m.airalo) return AIRALO_BASE;
-    return AIRALO_BASE + "?u=" + encodeURIComponent("https://www.airalo.com/" + m.airalo);
-  }
-  function pickupLink(slug) {
-    var m = CITY_DEEP[slug];
-    if (!m || !m.wp) return WP_BASE;
-    return WP_BASE + "?u=" + encodeURIComponent("https://www.welcomepickups.com/" + m.wp + "/");
-  }
-  function tiqetsLink(slug) {
-    var m = CITY_DEEP[slug];
-    if (!m || !m.tiqets) return TIQETS_BASE;
-    return TIQETS_BASE + "?u=" + encodeURIComponent("https://www.tiqets.com/en/" + m.tiqets + "/");
-  }
-  function gocityLink(slug) {
-    var m = CITY_DEEP[slug];
-    if (!m || !m.gocity) return GOCITY_BASE;
-    return GOCITY_BASE + "?u=" + encodeURIComponent("https://gocity.com/en/" + m.gocity);
-  }
-  function pickFor(bundleId, slug, key) {
-    if (slug !== "da-nang") return null;
-    var b = DA_NANG_PICKS[bundleId];
-    return b && b[key] ? b[key] : null;
-  }
-  function itemLinks(key, bundleId, slug, ctx) {
-    if (key === "flights") return [{ label: "Open", url: kiwiLink(ctx), partner: "kiwi", aria: "Open Kiwi.com flights" }];
-    if (key === "stays") {
-      var pick = pickFor(bundleId, slug, "stays");
-      if (pick && pick.url) return [{ label: "Open", url: klookHotelLink(pick.url, ctx), partner: "klookhotels", aria: "Open " + pick.name + " on Klook" }];
-      return [{ label: "Open", url: klookSearchLink(ctx), partner: "klookhotels", aria: "Open Klook Hotels" }];
-    }
-    if (key === "esim") return [{ label: "Open", url: airaloLink(slug), partner: "airalo", aria: "Open Airalo eSIM" }];
-    if (key === "insurance") return [{ label: "Open", url: SAFETYWING_URL, partner: "safetywing", aria: "Open SafetyWing insurance" }];
-    if (key === "pickup") return [{ label: "Open", url: pickupLink(slug), partner: "welcomepickups", aria: "Open Welcome Pickups airport pickup" }];
-    if (key === "tours") {
-      var pickT = pickFor(bundleId, slug, "tours");
-      var kUrl = pickT && pickT.url ? klookAff(pickT.url) : KLOOK_TOURS_BASE;
-      return [
-        { label: "Open Klook", url: kUrl, partner: "klook", aria: "Open Klook tours" },
-        { label: "Open Tiqets", url: tiqetsLink(slug), partner: "tiqets", aria: "Open Tiqets attraction tickets" }
-      ];
-    }
-    if (key === "gocity") return [{ label: "Open", url: gocityLink(slug), partner: "gocity", aria: "Open Go City passes" }];
-    return [];
-  }
-
-  function hasSelectOption(sel, val) {
-    if (!sel) return false;
-    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === val) return true;
-    return false;
-  }
-  function readShareParams() {
-    var params = {};
-    var qs = String(location.search || "").replace(/^\?/, "");
-    if (!qs) return params;
-    var parts = qs.split("&");
-    for (var i = 0; i < parts.length; i++) {
-      var eq = parts[i].indexOf("=");
-      if (eq === -1) continue;
-      try { params[decodeURIComponent(parts[i].slice(0, eq))] = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, " ")); } catch (err) {}
-    }
-    return params;
-  }
-  function tripShareUrl() {
-    var q = [];
-    var pax = travelerState;
-    q.push("from=" + encodeURIComponent(originSelect ? originSelect.value : ""));
-    q.push("trip=" + encodeURIComponent(getTripType()));
-    q.push("city=" + encodeURIComponent(destSelect ? destSelect.value : "tokyo"));
-    q.push("in=" + encodeURIComponent(checkinInput ? checkinInput.value : ""));
-    q.push("out=" + encodeURIComponent(checkoutInput ? checkoutInput.value : ""));
-    q.push("adults=" + pax.adults);
-    q.push("children=" + pax.children);
-    q.push("infants=" + pax.infants);
-    return location.origin + location.pathname + "?" + q.join("&");
-  }
-  function syncUrl() {
-    if (!window.history || !history.replaceState) return;
-    try { history.replaceState(null, "", tripShareUrl()); } catch (err) {}
-  }
-  function loadFromUrl() {
-    var p = readShareParams();
-    if (!p) return;
-    if (p.from !== undefined && hasSelectOption(originSelect, p.from)) originSelect.value = p.from;
-    if (p.trip === "roundtrip" || p.trip === "oneway") setTripType(p.trip);
-    if (p.city && hasSelectOption(destSelect, p.city)) destSelect.value = p.city;
-    if (p["in"] && parseDateInput(p["in"]) && checkinInput) checkinInput.value = p["in"];
-    if (p.out && parseDateInput(p.out) && checkoutInput) checkoutInput.value = p.out;
-    if (p.adults !== undefined || p.children !== undefined || p.infants !== undefined) {
-      travelerState = sanitizeTravelers({
-        adults: p.adults !== undefined ? p.adults : travelerState.adults,
-        children: p.children !== undefined ? p.children : travelerState.children,
-        infants: p.infants !== undefined ? p.infants : travelerState.infants
-      });
-    } else if (p.guests !== undefined) {
-      // Legacy shared links (?guests=N) → all adults, capped at 9.
-      travelerState = sanitizeTravelers({ adults: p.guests, children: 0, infants: 0 });
-    }
-  }
-
-  function updateBundles() {
-    if (!bundleGrid) return;
-    var slug = destSelect ? destSelect.value : "tokyo";
-    var city = BUNDLE_CITIES[slug] || null;
-    var nights = syncTripDates();
-    var pax = travelerState;
-    var guests = travelerTotal(pax);
-    var base = getBase(slug);
-    var guestLabel = travelersSummary(pax);
-    var days = nights + 1;
+  function updateOnewayUi() {
     var tripType = getTripType();
-    var ctx = {
-      origin: originSelect ? originSelect.value : "HAN",
-      trip: tripType,
-      slug: slug,
-      ci: checkinInput ? checkinInput.value : "",
-      co: checkoutInput ? checkoutInput.value : "",
-      guests: guests,
-      adults: pax.adults,
-      children: pax.children,
-      infants: pax.infants
-    };
     if (datesBlock) datesBlock.classList.toggle("is-oneway", tripType === "oneway");
     if (checkoutLabelEl) checkoutLabelEl.textContent = tripType === "oneway" ? "Stay check-out" : "Check-out";
     if (checkoutNoteEl) {
       checkoutNoteEl.hidden = tripType !== "oneway";
       checkoutNoteEl.textContent = "One-way — no return flight date · this is your stay check-out";
     }
-    var stayNights = nightsBetween(ctx.ci, ctx.co);
-    if (bundlesKlook) {
-      if (stayNights > KLOOK_MAX_NIGHTS) {
-        bundlesKlook.hidden = false;
-        bundlesKlook.textContent = "Klook Hotels accepts stays up to " + KLOOK_MAX_NIGHTS + " nights — its link pre-fills " + ctx.ci + " → " + addDays(ctx.ci, KLOOK_MAX_NIGHTS) + " (the first " + KLOOK_MAX_NIGHTS + " nights). Split a longer stay or change the dates on Klook.";
-      } else {
-        bundlesKlook.hidden = true;
-        bundlesKlook.textContent = "";
-      }
-    }
-    var summaryCity = city ? city.name : "Other destination";
-    var isGocityCity = !!(city && GOCITY_CITIES[slug]);
-    var india = !!(city && INDIA_AIRALO_CITIES[slug]);
-
-    if (bundlesSub) {
-      bundlesSub.textContent = summaryCity + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + guestLabel + " — pick a set, then customize any item inside.";
-    }
-    if (bundlesIndia) bundlesIndia.hidden = !india;
-    if (bundlesAssumed) {
-      if (base.assumed) {
-        bundlesAssumed.hidden = false;
-        bundlesAssumed.innerHTML = "No calculator preset for " + escHtml(summaryCity) + " yet — this set uses a general long-stay planning assumption (stay " + amtSpan(base.hotelMin, "round") + "–" + amtSpan(base.hotelMax, "round") + "/night, " + amtSpan(base.daily, "round") + "/person/day). Check current prices before booking.";
-      } else {
-        bundlesAssumed.hidden = true;
-        bundlesAssumed.textContent = "";
-      }
-    }
-
-    var cards = bundleGrid.querySelectorAll(".bundle");
-    for (var c = 0; c < cards.length; c++) {
-      var card = cards[c];
-      var b = BUNDLES[c];
-      var st = bundleState[b.id];
-      var total = 0, included = 0;
-      var items = card.querySelectorAll(".b-item");
-      for (var i = 0; i < items.length; i++) {
-        var li = items[i];
-        var key = li.getAttribute("data-item");
-        var it = null;
-        for (var m = 0; m < BUNDLE_ITEMS.length; m++) if (BUNDLE_ITEMS[m].key === key) it = BUNDLE_ITEMS[m];
-        if (!it) continue;
-        var visible = !it.gocityOnly || isGocityCity;
-        li.hidden = !visible;
-        var on = visible && !!st.enabled[key];
-        li.classList.toggle("is-off", !on);
-        var chk = li.querySelector('input[data-role="include"]');
-        if (chk) chk.checked = !!st.enabled[key];
-        var optBtns = li.querySelectorAll(".bi-opt-btn");
-        for (var k = 0; k < optBtns.length; k++) {
-          var isOn = optBtns[k].getAttribute("data-opt") === st.options[key];
-          optBtns[k].classList.toggle("is-on", isOn);
-          optBtns[k].setAttribute("aria-pressed", isOn ? "true" : "false");
-          optBtns[k].disabled = !on;
-        }
-        var noTotal = !!it.noTotal;
-        var cost = on && !noTotal ? itemCost(b, key, st.options[key], base, nights, pax) : 0;
-        var costEl = li.querySelector("[data-cost]");
-        if (costEl) {
-          if (!on) { costEl.textContent = "Not included"; costEl.removeAttribute("data-usd"); }
-          else if (noTotal) { costEl.textContent = "Live fare on Kiwi.com — not included in total"; costEl.removeAttribute("data-usd"); }
-          else { costEl.textContent = usd(cost); costEl.setAttribute("data-usd", String(cost)); }
-        }
-        if (on) { total += cost; included += 1; }
-        var itemLks = itemLinks(key, b.id, slug, ctx);
-        var openBtns = li.querySelectorAll(".bi-open");
-        for (var a = 0; a < openBtns.length; a++) {
-          var l2 = itemLks[a];
-          if (!l2) continue;
-          openBtns[a].setAttribute("data-deeplink", l2.url);
-          openBtns[a].setAttribute("data-partner", l2.partner);
-          openBtns[a].setAttribute("aria-label", l2.aria);
-          openBtns[a].textContent = l2.label;
-        }
-        var pickEl = li.querySelector("[data-pick]");
-        var pick = pickFor(b.id, slug, key);
-        if (pickEl) {
-          if (pick) {
-            pickEl.hidden = false;
-            pickEl.innerHTML = escHtml(pick.name) + " <em>· " + escHtml(pick.note) + "</em><span class=\"cur\">" + escHtml(CURATED_LABEL) + "</span>";
-          } else {
-            pickEl.hidden = true;
-            pickEl.textContent = "";
-          }
-        }
-      }
-      var totalEl = card.querySelector("[data-total]");
-      if (totalEl) { totalEl.textContent = usd(total); totalEl.setAttribute("data-usd", String(total)); }
-      var subEl = card.querySelector("[data-total-sub]");
-      if (subEl) subEl.textContent = guestLabel + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + included + " of " + (isGocityCity ? 7 : 6) + " items included";
-      var guide = card.querySelector("[data-guide]");
-      if (guide) {
-        if (city) {
-          guide.hidden = false;
-          guide.href = "cities/" + city.slug + ".html";
-          guide.textContent = "Full " + city.name + " Guide →";
-        } else {
-          guide.hidden = true;
-        }
-      }
-      var excl = card.querySelector("[data-excl]");
-      if (excl) excl.innerHTML = "Excl. flights, meals &amp; local transport — typical estimate " + amtSpan(base.daily, "round") + "/person/day (" + days + " days).";
-    }
-    syncUrl();
   }
 
-  if (searchForm) {
-    searchForm.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      updateBundles();
-      if (bundlesSection) bundlesSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }
-  if (destSelect) destSelect.addEventListener("change", updateBundles);
-  if (originSelect) originSelect.addEventListener("change", updateBundles);
+  if (destSelect) destSelect.addEventListener("change", updateOnewayUi);
   for (var tr = 0; tr < tripRadios.length; tr++) tripRadios[tr].addEventListener("change", function () {
     setTripType(getTripType());
-    updateBundles();
+    updateOnewayUi();
   });
-  if (checkinInput) checkinInput.addEventListener("change", updateBundles);
-  if (checkoutInput) checkoutInput.addEventListener("change", updateBundles);
-
-  // Travelers panel: toggle, steppers, Done, outside click + Escape
-  if (guestToggle) {
-    guestToggle.addEventListener("click", function () {
-      setGuestPanel(guestPanel ? guestPanel.hidden : false);
-    });
-  }
-  if (guestDoneBtn) {
-    guestDoneBtn.addEventListener("click", function () {
-      setGuestPanel(false);
-      if (guestToggle) guestToggle.focus();
-    });
-  }
-  if (guestPanel) {
-    guestPanel.addEventListener("click", function (ev) {
-      var btn = closestEl(ev.target, "gp-btn");
-      if (!btn || btn.disabled) return;
-      var grp = btn.getAttribute("data-step");
-      var delta = parseInt(btn.getAttribute("data-delta"), 10) || 0;
-      if (!TRAVELER_LIMITS[grp] || !delta) return;
-      travelerState[grp] = travelerState[grp] + delta;
-      renderTravelers();
-      updateBundles();
-    });
-  }
+  if (guestToggle) guestToggle.addEventListener("click", function () { setGuestPanel(guestPanel ? guestPanel.hidden : false); });
+  if (guestDoneBtn) guestDoneBtn.addEventListener("click", function () { setGuestPanel(false); if (guestToggle) guestToggle.focus(); });
+  if (guestPanel) guestPanel.addEventListener("click", function (ev) {
+    var btn = closestEl(ev.target, "gp-btn");
+    if (!btn || btn.disabled) return;
+    var grp = btn.getAttribute("data-step");
+    var delta = parseInt(btn.getAttribute("data-delta"), 10) || 0;
+    if (!TRAVELER_LIMITS[grp] || !delta) return;
+    travelerState[grp] = travelerState[grp] + delta;
+    renderTravelers();
+  });
   document.addEventListener("click", function (ev) {
     if (!guestPanel || guestPanel.hidden) return;
-    var t = ev.target;
-    if (guestPanel.contains(t) || (guestToggle && guestToggle.contains(t))) return;
+    if (guestPanel.contains(ev.target) || (guestToggle && guestToggle.contains(ev.target))) return;
     setGuestPanel(false);
   });
   document.addEventListener("keydown", function (ev) {
@@ -2164,54 +987,37 @@
     setGuestPanel(false);
     if (guestToggle) guestToggle.focus();
   });
-  renderTravelers();
 
-  var copyTripBtn = document.getElementById("copyTripLink");
-  var copyStatusEl = document.getElementById("copyStatus");
-  var copyTimer = null;
-  function showCopyStatus(ok) {
-    if (!copyStatusEl) return;
-    copyStatusEl.textContent = ok ? "Copied!" : "Copy failed — copy the address bar link instead";
-    if (copyTimer) clearTimeout(copyTimer);
-    copyTimer = setTimeout(function () { copyStatusEl.textContent = ""; }, 2400);
-  }
-  function legacyCopy(text) {
-    try {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "absolute";
-      ta.style.left = "-9999px";
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      return ok;
-    } catch (err) { return false; }
-  }
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-  if (copyTripBtn) {
-    copyTripBtn.addEventListener("click", function () {
-      copyText(tripShareUrl()).then(showCopyStatus);
+  if (searchForm) {
+    searchForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      syncTripDates();
+      updateOnewayUi();
+      var slug = destSelect ? destSelect.value : "tokyo";
+      var to = AIR[slug] || "OTHER";
+      var cur = (window.TripFX && window.TripFX.getCurrency) ? window.TripFX.getCurrency() : (function () { try { return localStorage.getItem("tripfx_cur_v1") || "USD"; } catch (e) { return "USD"; } })();
+      var parts = [
+        "v=1",
+        "from=" + encodeURIComponent(originSelect ? originSelect.value : ""),
+        "to=" + encodeURIComponent(to),
+        "depart=" + encodeURIComponent(checkinInput ? checkinInput.value : ""),
+        "return=" + encodeURIComponent(checkoutInput ? checkoutInput.value : ""),
+        "adults=" + travelerState.adults,
+        "children=" + travelerState.children,
+        "infants=" + travelerState.infants,
+        "trip=" + encodeURIComponent(getTripType()),
+        "plan=mid",
+        "currency=" + encodeURIComponent(cur)
+      ];
+      location.href = "plan.html#" + parts.join("&");
     });
   }
 
-  document.addEventListener("tripfx:change", function () {
-    setPresetInfo(currentPreset);
-    calculate();
-    updateBundles();
-  });
-
-  loadFromUrl();
   renderTravelers();
-  buildBundles();
-  updateBundles();
+  syncTripDates();
+  updateOnewayUi();
 })();
+
 </script>
 </body>
 </html>

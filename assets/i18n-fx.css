@@ -1,7 +1,8 @@
-/* TripAllOne v8.1 — header currency + language switcher (shared by every page)
+/* TripAllOne v9.0 — header currency + language switcher (shared by every page)
    Deep burgundy #9F1239 brand tone, compact on mobile.
-   63 currencies / 43 languages with an instant search filter in each menu,
-   scrollable list, and RTL-safe header + price handling. */
+   63 currencies / 43 languages in a single pure A–Z list (no pinned group),
+   an instant search filter in each menu, scrollable list, selected option
+   highlighted + ticked, and RTL-safe header + price handling. */
 
 /* ---------- Header tools placement ---------- */
 .topbar-side{display:flex;align-items:center;justify-content:flex-end;gap:8px 10px;flex-wrap:wrap;min-width:0;margin-left:auto;}
@@ -31,10 +32,11 @@
 .tfx-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:7px 9px;font-family:inherit;font-size:.85rem;font-weight:600;color:#111827;cursor:pointer;line-height:1.25;}
 .tfx-opt:hover,.tfx-opt:focus-visible{background:#FFF1F2;color:#881337;outline:none;}
 .tfx-opt[aria-selected="true"]{background:#FFF1F2;color:#881337;font-weight:800;}
+.tfx-opt[aria-selected="true"]::after{content:"✓";flex:none;margin-left:2px;font-size:.78rem;font-weight:800;color:#9F1239;}
 .tfx-opt-main{display:inline-flex;align-items:center;gap:8px;min-width:0;}
 .tfx-opt-sym{display:inline-block;min-width:34px;font-weight:800;color:#9F1239;font-size:.82rem;}
 .tfx-opt[aria-selected="true"] .tfx-opt-sym{color:#881337;}
-.tfx-opt-code{font-size:.68rem;color:#6b7280;font-weight:800;letter-spacing:.04em;flex:none;}
+.tfx-opt-code{font-size:.68rem;color:#6b7280;font-weight:800;letter-spacing:.04em;flex:none;margin-left:auto;}
 .tfx-opt[aria-selected="true"] .tfx-opt-code{color:#9F1239;}
 .tfx-opt-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .tfx-empty{margin:16px 8px;font-size:.8rem;line-height:1.4;color:#6b7280;text-align:center;font-weight:500;}
@@ -49,6 +51,8 @@
    keep LTR geometry so the layout never breaks. */
 html[dir="rtl"] .topbar,
 html[dir="rtl"] .head-inner,
+html[dir="rtl"] .site-head .head-inner,
+html[dir="rtl"] .site-head .topnav,
 html[dir="rtl"] .topbar-side,
 html[dir="rtl"] .hdr-tools,
 html[dir="rtl"] .topnav,

@@ -37,14 +37,27 @@
   a{color:inherit;}
   .wrap{max-width:1040px;margin:0 auto;padding:0 20px;}
   h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;}
-  .trust-head{background:#9F1239;background:linear-gradient(120deg,#9F1239 0%,#881337 100%);color:#fff;}
-  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;}
+  .site-head{background:#9F1239;background:linear-gradient(120deg,#9F1239 0%,#881337 100%);color:#fff;}
+  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;}
   .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.22rem;}
   .brand-mark{display:block;width:32px;height:32px;flex:none;border-radius:8px;}
-  .trust-nav{display:flex;flex-wrap:wrap;gap:5px 6px;justify-content:flex-end;}
-  .trust-nav a{color:#fff;text-decoration:none;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);}
-  .trust-nav a:hover,.trust-nav a:focus{background:rgba(255,255,255,.22);}
-  .trust-nav a[aria-current="page"]{background:#fff;color:var(--accent-hover);border-color:#fff;}
+  .topnav{display:flex;flex-wrap:wrap;gap:5px 6px;justify-content:flex-end;}
+  .topnav a{color:#fff;text-decoration:none;font-size:.84rem;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);}
+  .topnav a:hover,.topnav a:focus{background:rgba(255,255,255,.22);}
+  .topnav a[aria-current="page"]{background:#fff;color:var(--accent-hover);border-color:#fff;}
+  .site-head .topbar-side{display:flex;align-items:center;justify-content:flex-end;gap:8px 10px;flex-wrap:wrap;min-width:0;margin-left:auto;}
+  .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 4px;}
+  .why-tile{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 18px rgba(17,24,39,.06);padding:18px 18px 16px;}
+  .why-ico{font-size:1.4rem;display:block;margin-bottom:8px;line-height:1;}
+  .why-tile h3{margin:0 0 5px;font-size:1.08rem;}
+  .why-tile p{margin:0;color:var(--muted);font-size:.9rem;}
+  @media (max-width:720px){
+    .site-head .topbar-side{display:contents;}
+    .head-inner > .brand{order:1;}
+    .head-inner > .topbar-side > .hdr-tools{order:2;margin-left:auto;}
+    .head-inner > .topbar-side > .topnav{order:3;flex:1 1 100%;justify-content:flex-start;}
+    .why-grid{grid-template-columns:1fr;}
+  }
   .trust-main{padding:42px 0 30px;}
   .trust-wrap{max-width:820px;}
   .eyebrow{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:5px 12px;}
@@ -76,7 +89,6 @@
   .foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.84rem;font-weight:700;}
   .foot-links a{color:#fff;text-decoration:underline;text-underline-offset:2px;}
   @media (max-width:600px){
-    .trust-nav{justify-content:flex-start;}
     .trust-main{padding-top:28px;}
   }
 </style>
@@ -87,18 +99,11 @@
 </head>
 <body>
 
-<header class="trust-head">
+<header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo/logo-mark.png" alt="TripAllOne" width="32" height="32"> TripAllOne</a>
     <div class="topbar-side">
-      <nav class="trust-nav" aria-label="Site">
-      <a href="index.html">Home</a>
-      <a href="index.html#compare">Compare</a>
-      <a href="index.html#city-guides">City Guides</a>
-      <a href="about.html" aria-current="page">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy</a>
-      </nav>
+      <nav class="topnav" aria-label="Main"><a href="plan.html">Trip planner</a><a href="destinations/">Destinations</a><a href="essentials.html">Travel essentials</a></nav>
       <div class="hdr-tools" data-trip-tools></div>
     </div>
   </div>
@@ -114,16 +119,37 @@
     <section class="trust-section">
       <h2>Who runs TripAllOne</h2>
       <p>TripAllOne is operated and edited by the <strong>TripAllOne Editorial Team</strong>. We are a small editorial project, not a travel agency: we do not sell, book or manage travel.</p>
-      <p>We cover 15 destinations in two tracks — 7 luxury short-stay cities and 8 long-stay and digital-nomad hubs — and explain each travel essential in plain English, without hype.</p>
+      <p>We cover 15 destinations — 7 short trips and 8 long-stay hubs — and explain each travel essential in plain English, without hype.</p>
+    </section>
+
+    <section class="trust-section" id="why">
+      <h2>Why TripAllOne</h2>
+      <div class="why-grid">
+        <article class="why-tile">
+          <span class="why-ico" aria-hidden="true">⚖️</span>
+          <h3>Unbiased</h3>
+          <p>We compare only partners we can link to officially, and a commission never buys a place on this site.</p>
+        </article>
+        <article class="why-tile">
+          <span class="why-ico" aria-hidden="true">🔍</span>
+          <h3>Honest trade-offs</h3>
+          <p>Every partner gets a plain-English <em>Best for</em> and <em>Keep in mind</em> line — including when going local is the better call.</p>
+        </article>
+        <article class="why-tile">
+          <span class="why-ico" aria-hidden="true">🧾</span>
+          <h3>Clear booking information</h3>
+          <p>Real terms, no fake reviews or invented prices — and every estimate is labelled as an estimate.</p>
+        </article>
+      </div>
     </section>
 
     <section class="trust-section">
       <h2>Our editorial principles (Principle 5)</h2>
       <ul>
         <li><strong>Official, verified brands only.</strong> We compare established partners we can link to officially, and we only list a partner when we can show a real link.</li>
-        <li><strong>Honest trade-offs.</strong> Every partner gets one line on who it suits (<em>Good for</em>) and one line on what to watch out for (<em>Watch out</em>).</li>
+        <li><strong>Honest trade-offs.</strong> Every partner gets one line on who it suits (<em>Best for</em>) and one line on what to watch out for (<em>Keep in mind</em>).</li>
         <li><strong>No fake reviews or invented experiences.</strong> We do not write made-up stays, ratings, testimonials or prices.</li>
-        <li><strong>Estimates are labelled as estimates.</strong> Hotel ranges, daily spend and bundle totals are planning estimates, not live quotes — always check current price on the partner's site.</li>
+        <li><strong>Estimates are labelled as estimates.</strong> Hotel ranges, daily spend and trip totals are planning estimates, not live quotes — always check current price on the partner's site.</li>
         <li><strong>Plain, current terms.</strong> We note the points worth checking — cancellation, exclusions, cookie windows — and point to the partner's official terms.</li>
       </ul>
     </section>
@@ -131,7 +157,7 @@
     <section class="trust-section">
       <h2>How we make money</h2>
       <p>TripAllOne is free to use and earns through affiliate commissions. When you click a partner link and sign up or book, the partner may pay us a commission — at no extra cost to you, and it never changes the price you pay.</p>
-      <p>Some links on this site are paid/affiliate links and are marked as such next to the link. A commission does not buy a place on this site: we compare only the partners whose terms we could verify, and the <em>Watch out</em> line stays for every affiliate partner. We do not accept paid guest posts or sponsored reviews.</p>
+      <p>Some links on this site are paid/affiliate links and are marked as such next to the link. A commission does not buy a place on this site: we compare only the partners whose terms we could verify, and the <em>Keep in mind</em> line stays for every affiliate partner. We do not accept paid guest posts or sponsored reviews.</p>
     </section>
 
     <section class="trust-section">

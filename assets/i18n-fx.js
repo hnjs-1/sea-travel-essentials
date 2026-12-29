@@ -1,11 +1,13 @@
-/* TripAllOne v8.1 — shared header currency (FX) + language switcher.
+/* TripAllOne v9.0 — shared header currency (FX) + language switcher.
  *
- * - Currency: 63 currencies (16 popular pinned + A–Z), live mid-market rates
- *   from open.er-api.com (fallback: api.frankfurter.dev / jsDelivr currency-api
- *   / built-in offline table), cached in localStorage for 12 hours. Original
- *   USD values are kept in data-usd, so USD -> INR -> JPY -> USD never drifts.
- *   Each dropdown has an instant search box (code / symbol / name).
- * - Language: 43 languages (12 popular pinned + A–Z by English name), through
+ * - Currency: 63 currencies in a single pure A–Z list by ISO code (AED → ZAR).
+ *   No pinned group at the top. Live mid-market rates from open.er-api.com
+ *   (fallback: api.frankfurter.dev / jsDelivr currency-api / built-in offline
+ *   table), cached in localStorage for 12 hours. Original USD values are kept
+ *   in data-usd, so USD -> INR -> JPY -> USD never drifts. Each dropdown has
+ *   an instant search box (code / symbol / name); the selected option is
+ *   highlighted and ticked.
+ * - Language: 43 languages in a single pure A–Z list by English name, through
  *   the Google Translate Website Element, driven by the googtrans cookie and
  *   our own compact dropdown with an instant search filter. RTL languages
  *   (Arabic, Hebrew, Persian) flip the document direction and keep prices,
@@ -21,8 +23,7 @@
   var STORE_LANG = "tripfx_lang_v1";
   var CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 
-  // 16 popular currencies first (pinned at the top of the dropdown), then the
-  // rest of the Agoda-level roster, alphabetical by ISO code.
+  // 63 currencies — rendered in one pure A–Z list by ISO code.
   var CURRENCIES = [
     { code: "USD", sym: "$",   name: "US Dollar",           space: false },
     { code: "KRW", sym: "₩",   name: "South Korean Won",    space: false },
@@ -89,11 +90,10 @@
     { code: "UZS", sym: "so'm", name: "Uzbekistani Sum",    space: true },
     { code: "ZAR", sym: "R",   name: "South African Rand",  space: true }
   ];
-  var POPULAR_CUR = ["USD", "KRW", "INR", "AUD", "GBP", "EUR", "JPY", "SGD", "VND", "THB", "TWD", "IDR", "CAD", "MXN", "CHF", "KZT"];
   var ZERO_DEC = { KRW: 1, JPY: 1, VND: 1, IDR: 1, CLP: 1, KZT: 1, UZS: 1, KHR: 1, LAK: 1, MMK: 1, ISK: 1, HUF: 1, PYG: 1 };
   var THREE_DEC = { KWD: 1, BHD: 1, OMR: 1 };
 
-  // 12 popular languages pinned at the top; the rest sorted A–Z by English name.
+  // 43 languages — rendered in one pure A–Z list by English name.
   // `gt` = Google Translate code when it differs (Hebrew is "iw" there).
   var LANGS = [
     { code: "en",    short: "EN",    native: "English",        en: "English" },
@@ -141,7 +141,6 @@
     { code: "tr",    short: "TR",    native: "Türkçe",         en: "Turkish" },
     { code: "uk",    short: "UK",    native: "Українська",     en: "Ukrainian" }
   ];
-  var POPULAR_LANG = ["en", "ko", "hi", "ja", "zh-CN", "zh-TW", "vi", "th", "es", "fr", "de", "ru"];
   var GT_LANGS = LANGS.map(function (l) { return l.gt || l.code; }).join(",");
 
   // Built-in offline fallback (per 1 USD), snapshot 2026-12-29 00:02 UTC (open.er-api.com).
@@ -172,19 +171,10 @@
   function currencyByCode(code) { return byCode(CURRENCIES, code); }
   function langByCode(code) { return byCode(LANGS, code); }
 
-  function orderList(list, popular) {
-    var pop = [], rest = [];
-    for (var i = 0; i < list.length; i++) {
-      if (popular.indexOf(list[i].code) !== -1) pop.push(list[i]);
-      else rest.push(list[i]);
-    }
-    pop.sort(function (a, b) { return popular.indexOf(a.code) - popular.indexOf(b.code); });
-    return { popular: pop, rest: rest };
-  }
-  var CUR_ORDER = orderList(CURRENCIES, POPULAR_CUR);
-  CUR_ORDER.rest.sort(function (a, b) { return a.code < b.code ? -1 : (a.code > b.code ? 1 : 0); });
-  var LANG_ORDER = orderList(LANGS, POPULAR_LANG);
-  LANG_ORDER.rest.sort(function (a, b) { return a.en < b.en ? -1 : (a.en > b.en ? 1 : 0); });
+  // Pure A–Z ordering (v9.0): one flat list each — currencies by ISO code,
+  // languages by English name. No pinned section at the top.
+  var CUR_SORTED = CURRENCIES.slice().sort(function (a, b) { return a.code < b.code ? -1 : (a.code > b.code ? 1 : 0); });
+  var LANG_SORTED = LANGS.slice().sort(function (a, b) { return a.en < b.en ? -1 : (a.en > b.en ? 1 : 0); });
 
   var state = {
     cur: "USD",
@@ -613,12 +603,8 @@
       host.setAttribute("data-trip-tools", "");
       target.appendChild(host);
     }
-    var curHtml =
-      groupHtml("popular", "Popular", CUR_ORDER.popular, curOptionHtml) +
-      groupHtml("all", "All currencies · A–Z", CUR_ORDER.rest, curOptionHtml);
-    var langHtml =
-      groupHtml("popular", "Popular", LANG_ORDER.popular, langOptionHtml) +
-      groupHtml("all", "All languages · A–Z", LANG_ORDER.rest, langOptionHtml);
+    var curHtml = groupHtml("all", "Currencies · A–Z", CUR_SORTED, curOptionHtml);
+    var langHtml = groupHtml("all", "Languages · A–Z", LANG_SORTED, langOptionHtml);
 
     host.innerHTML =
       '<div class="tfx" data-tfx="cur">' +
@@ -905,7 +891,7 @@
 
   // -------------------------------------------------------------- public API
   window.TripFX = {
-    version: "8.1",
+    version: "9.0",
     fmt: fmt,
     currencies: CURRENCIES,
     languages: LANGS,

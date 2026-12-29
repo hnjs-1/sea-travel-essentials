@@ -49,6 +49,11 @@
   .hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,24,39,.66) 0%,rgba(17,24,39,.20) 30%,rgba(17,24,39,.46) 60%,rgba(17,24,39,.92) 100%);}
   .hero-inner{position:relative;flex:1;display:flex;flex-direction:column;width:100%;padding-top:18px;padding-bottom:28px;}
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;}
+  .topnav{display:flex;flex-wrap:wrap;gap:5px 6px;justify-content:flex-end;}
+  .topnav a{color:#fff;text-decoration:none;font-size:.84rem;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);}
+  .topnav a:hover,.topnav a:focus{background:rgba(255,255,255,.22);}
+  .topnav a[aria-current="page"]{background:#fff;color:#881337;border-color:#fff;}
+  .topbar-side{display:flex;align-items:center;justify-content:flex-end;gap:8px 10px;flex-wrap:wrap;min-width:0;margin-left:auto;}
   .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.15rem;}
   .brand-mark{display:block;width:32px;height:32px;flex:none;border-radius:8px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));}
   .brand-tag{text-decoration:none;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E5E7EB;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 11px;}
@@ -147,6 +152,11 @@
     .guides{grid-template-columns:1fr 1fr;}
     header.hero{min-height:min(66vh,460px);}
     .hero h1{font-size:clamp(1.5rem,6.4vw,2rem);}
+    .topbar{flex-wrap:wrap;}
+    .topbar .topbar-side{display:contents;}
+    .topbar > .brand{order:1;}
+    .topbar .hdr-tools{order:2;margin-left:auto;}
+    .topbar .topnav{order:3;flex:1 1 100%;justify-content:flex-start;}
   }
   @media (max-width:460px){ .guides{grid-template-columns:1fr;} .brand-tag{display:none;} }
 </style>
@@ -154,7 +164,7 @@
 <script src="../assets/i18n-fx.js" defer></script>
 <!-- Travelpayouts Drive -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://tp-em.com/NjI2MzM2.js?t=626336'; document.head.appendChild(script); })(); </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "New York Arrival & Travel Essentials: What to Book Before You Go", "name": "New York Travel Essentials: Transfers, eSIM & City Passes | TripAllOne", "description": "Compare New York airport transfers, subway and rail options, eSIM plans, travel insurance, attraction tickets and city passes. Check current prices first.", "inLanguage": "en", "dateModified": "2026-12-29", "image": ["https://tripallone.com/assets/images/new-york.jpg"], "mainEntityOfPage": "https://tripallone.com/cities/new-york.html", "isPartOf": {"@type": "WebSite", "name": "TripAllOne", "url": "https://tripallone.com/"}, "author": {"@type": "Organization", "name": "TripAllOne"}, "publisher": {"@type": "Organization", "name": "TripAllOne"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TripAllOne", "item": "https://tripallone.com/"}, {"@type": "ListItem", "position": 2, "name": "New York", "item": "https://tripallone.com/cities/new-york.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "New York Travel Essentials: What to Book Before You Go", "name": "New York Travel Essentials: Transfers, eSIM & City Passes | TripAllOne", "description": "Compare New York airport transfers, subway and rail options, eSIM plans, travel insurance, attraction tickets and city passes. Check current prices first.", "inLanguage": "en", "dateModified": "2026-12-29", "image": ["https://tripallone.com/assets/images/new-york.jpg"], "mainEntityOfPage": "https://tripallone.com/cities/new-york.html", "isPartOf": {"@type": "WebSite", "name": "TripAllOne", "url": "https://tripallone.com/"}, "author": {"@type": "Organization", "name": "TripAllOne"}, "publisher": {"@type": "Organization", "name": "TripAllOne"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TripAllOne", "item": "https://tripallone.com/"}, {"@type": "ListItem", "position": 2, "name": "New York", "item": "https://tripallone.com/cities/new-york.html"}]}]}</script>
 </head>
 <body>
 
@@ -170,7 +180,7 @@
     <div class="topbar">
       <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/logo/logo-mark.png" alt="TripAllOne" width="32" height="32"> TripAllOne</a>
       <div class="topbar-side">
-        <a class="brand-tag" href="../index.html#search">All-in-One Trip Kit</a>
+        <nav class="topnav" aria-label="Main"><a href="../plan.html">Trip planner</a><a href="../destinations/">Destinations</a><a href="../essentials.html">Travel essentials</a></nav>
         <div class="hdr-tools" data-trip-tools></div>
       </div>
     </div>
@@ -178,8 +188,8 @@
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="../index.html">TripAllOne</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">New York</span>
       </nav>
-      <span class="eyebrow">New York · United States · High-ticket short trip</span>
-      <h1>New York Arrival &amp; Travel Essentials: What to Book Before You Go</h1>
+      <span class="eyebrow">New York · United States · Short trip</span>
+      <h1>New York Travel Essentials: What to Book Before You Go</h1>
       <p class="lead">New York charges by the day, not by the week: airport transfers, attraction tickets and city passes decide most of a five-day budget. Here is what to compare before you fly — from JFK, Newark or LaGuardia into Manhattan, eSIM data, travel insurance and tickets.</p>
     </div>
   </div>
@@ -190,7 +200,6 @@
     <ul class="chips">
         <li>Country: United States</li>
         <li>Currency: USD</li>
-        <li>Track: High-ticket short trip</li>
         <li>Updated: December 2026</li>
     </ul>
     <nav class="quick" aria-label="On this page">
@@ -199,8 +208,8 @@
         <a href="#insurance">Travel insurance</a>
         <a href="#tickets">Tickets &amp; passes</a>
         <a href="#budget">Budget &amp; checklist</a>
-        <a href="#other-guides">Other guides</a>
-        <a href="#hub">Back to hub</a>
+        <a href="#other-guides">Other destinations</a>
+        <a href="#hub">Explore TripAllOne</a>
     </nav>
   </div>
 </div>
@@ -209,8 +218,8 @@
   <div class="wrap">
 
             <nav class="pill-jumps" aria-label="Jump to a travel essential">
-        <a class="pill-jump" href="../index.html#partner-kiwi"><span class="ico" aria-hidden="true">✈️</span> Flights</a>
-        <a class="pill-jump" href="../index.html#partner-klookhotels"><span class="ico" aria-hidden="true">🏨</span> Stays</a>
+        <a class="pill-jump" href="../essentials.html#partner-kiwi"><span class="ico" aria-hidden="true">✈️</span> Flights</a>
+        <a class="pill-jump" href="../essentials.html#partner-klookhotels"><span class="ico" aria-hidden="true">🏨</span> Stays</a>
         <a class="pill-jump" href="#esim"><span class="ico" aria-hidden="true">📶</span> eSIM</a>
         <a class="pill-jump" href="#insurance"><span class="ico" aria-hidden="true">🛡️</span> Insurance</a>
         <a class="pill-jump" href="#arrival"><span class="ico" aria-hidden="true">🚘</span> Pickup</a>
@@ -244,7 +253,8 @@
           </div>
         </article>
       </div>
-      <p class="note-line compare-all">→ <a href="../index.html#compare">Compare all partners, key terms and trade-offs on the hub</a></p>
+      <p class="note-line compare-all">→ <a href="../essentials.html#compare">Compare all partners, key details and trade-offs in Travel essentials</a></p>
+      <p class="note-line">→ <a href="../essentials.html#compare">Compare New York travel essentials</a></p>
     </section>
 
     <section class="city-section" id="esim" aria-labelledby="esim-title">
@@ -274,7 +284,7 @@
           </div>
         </article>
       </div>
-      <p class="note-line">→ <a href="../index.html#checklist">See the hub’s 6-step pre-departure checklist</a></p>
+      <p class="note-line">→ <a href="../essentials.html#checklist">See the 6-step pre-departure checklist</a></p>
     </section>
 
     <section class="city-section" id="insurance" aria-labelledby="insurance-title">
@@ -304,7 +314,7 @@
           </div>
         </article>
       </div>
-      <p class="note-line">→ <a href="../index.html#compare">Compare insurance options on the hub</a></p>
+      <p class="note-line">→ <a href="../essentials.html#compare">Compare insurance options in Travel essentials</a></p>
     </section>
 
     <section class="city-section" id="tickets" aria-labelledby="tickets-title">
@@ -354,14 +364,14 @@
           </div>
         </article>
       </div>
-      <p class="note-line">→ <a href="../index.html#destinations">See the hub’s destination snapshot for New York</a></p>
+      <p class="note-line">→ <a href="../destinations/#costs">See typical costs by city for New York</a></p>
     </section>
 
     <section class="city-section" id="budget" aria-labelledby="budget-title">
       <div class="section-head">
         <h2 id="budget-title">New York Trip Budget and Pre-Departure Checklist</h2>
       </div>
-      <p>The hub’s typical estimate for New York is $280–$420 per night for a hotel and about $130 per person per day for meals, local subway rides and tickets over a suggested 5 days — a typical estimate, not a quote. Check current prices for your dates.</p>
+      <p>TripAllOne’s typical estimate for New York is $280–$420 per night for a hotel and about $130 per person per day for meals, local subway rides and tickets over a suggested 5 days — a typical estimate, not a quote. Check current prices for your dates.</p>
       <p>Tipping, sales tax and hotel fees can add up quickly in New York — read the hotel’s full fee list, and check your card’s foreign transaction fee before you rely on it for the whole trip.</p>
       <div class="checklist-box">
         <h3>What to check before you book</h3>
@@ -381,13 +391,13 @@
         </table>
         <p class="fine">Typical estimate values from the hub's public hotel-rate survey range (2025–26) and general travel budgets — not live prices. Check current price for your dates before booking.</p>
       </div>
-      <p class="note-line">→ <a href="../index.html#calculator">Open the Trip Cost &amp; Fee Saver calculator with the New York preset</a></p>
+      <p class="note-line">→ <a href="../plan.html#budget">Open the Trip budget calculator with the New York preset</a></p>
     </section>
 
     <section class="other-guides" id="other-guides" aria-label="Other destination guides">
-      <p class="block-title">Explore other destination guides</p>
+      <p class="block-title">Explore other destinations</p>
       <div class="guide-group">
-        <h3>Track 1 · High-ticket short trips</h3>
+        <h3>Short trips</h3>
         <div class="guides">
             <a href="tokyo.html"><strong>Tokyo</strong><span>Japan</span></a>
             <a href="singapore.html"><strong>Singapore</strong><span>Singapore</span></a>
@@ -399,7 +409,7 @@
         </div>
       </div>
       <div class="guide-group">
-        <h3>Track 2 · Long-stay &amp; digital nomad</h3>
+        <h3>Long stays</h3>
         <div class="guides">
             <a href="chiang-mai.html"><strong>Chiang Mai</strong><span>Thailand</span></a>
             <a href="bali.html"><strong>Bali</strong><span>Indonesia</span></a>
@@ -413,13 +423,14 @@
       </div>
     </section>
 
-    <section class="hub-box" id="hub" aria-label="Back to TripAllOne">
-      <p class="block-title">Back to TripAllOne</p>
+    <section class="hub-box" id="hub" aria-label="Explore TripAllOne">
+      <p class="block-title">Explore TripAllOne</p>
       <div class="hub-links">
-        <a href="../index.html">Hub home</a>
-        <a href="../index.html#compare">Compare all partners</a>
-        <a href="../index.html#calculator">Trip cost &amp; fee saver calculator</a>
-        <a href="../index.html#checklist">6-step pre-departure checklist</a>
+        <a href="../index.html">Home</a>
+        <a href="../plan.html">Trip planner</a>
+        <a href="../destinations/">All destinations</a>
+        <a href="../essentials.html">Travel essentials</a>
+        <a href="../essentials.html#checklist">Pre-trip checklist</a>
       </div>
     </section>
 

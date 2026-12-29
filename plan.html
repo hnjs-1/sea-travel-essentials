@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip planner — Compare Trip Budgets | TripAllOne</title>
+<meta name="description" content="Compare budget, mid-range and luxury trip estimates for your stay and travel extras, customize every item, refine your budget and copy your trip link. Check live flight prices on Kiwi.com.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tripallone.com/plan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TripAllOne">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Trip planner — Compare Trip Budgets | TripAllOne">
+<meta property="og:description" content="Compare budget, mid-range and luxury trip estimates for your stay and travel extras, customize every item, refine your budget and copy your trip link. Check live flight prices on Kiwi.com.">
+<meta property="og:url" content="https://tripallone.com/plan.html">
+<meta property="og:image" content="https://tripallone.com/assets/images/hero.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="The Matterhorn reflected in Stellisee at sunset, Switzerland">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trip planner — Compare Trip Budgets | TripAllOne">
+<meta name="twitter:description" content="Compare budget, mid-range and luxury trip estimates for your stay and travel extras, customize every item, refine your budget and copy your trip link. Check live flight prices on Kiwi.com.">
+<meta name="twitter:image" content="https://tripallone.com/assets/images/hero.jpg">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="stylesheet" href="assets/i18n-fx.css">
+<script src="assets/i18n-fx.js" defer></script>
+<style>
+  :root{
+    --ink:#111827; --muted:#5b6470; --paper:#faf9f6; --card:#ffffff; --line:#e8e1d5;
+    --accent:#9F1239; --accent-hover:#881337; --accent-soft:#FFF1F2;
+    --brand:#9F1239; --brand-dark:#881337; --soft:#F7F5F1;
+    --neutral:#475569; --neutral-bg:#F3F4F6; --neutral-line:#E2E5E9;
+    --live:#9F1239; --live-bg:#FFF1F2; --soon:#6B7280; --soon-bg:#F3F4F6;
+    --radius:22px; --shadow:0 14px 40px rgba(17,24,39,.10); --shadow-sm:0 6px 18px rgba(17,24,39,.07);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
+  h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;}
+  .disclosure{background:#111827;color:#ffffff;padding:9px 16px;font-size:.82rem;line-height:1.45;text-align:center;}
+  .disclosure strong{color:#FECDD3;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:min(84vh,760px);display:flex;flex-direction:column;color:#fff;overflow:hidden;isolation:isolate;background:#111827;}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;z-index:-2;}
+  .hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,24,39,.64) 0%,rgba(17,24,39,.22) 30%,rgba(17,24,39,.42) 58%,rgba(17,24,39,.9) 100%);}
+  .hero-inner{flex:1;display:flex;flex-direction:column;width:100%;padding-top:20px;padding-bottom:46px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+  .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.28rem;letter-spacing:-.01em;}
+  .brand-mark{display:block;width:32px;height:32px;flex:none;border-radius:8px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));}
+  .topnav{display:flex;flex-wrap:wrap;gap:5px 6px;justify-content:flex-end;}
+  .topnav a{color:#fff;text-decoration:none;font-size:.84rem;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);}
+  .topnav a:hover,.topnav a:focus{background:rgba(255,255,255,.22);}
+  .hero-copy{margin-top:auto;padding-top:52px;max-width:840px;}
+  .eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.36);border-radius:999px;padding:5px 14px;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+  .hero h1{margin:16px 0 10px;font-size:clamp(2.1rem,5.6vw,3.7rem);line-height:1.06;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.35);}
+  .hero-sub{margin:0;max-width:84ch;color:#E5E7EB;font-size:clamp(.95rem,1.6vw,1.08rem);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center;font-weight:700;font-size:.92rem;padding:12px 20px;border-radius:999px;background:var(--accent);color:#fff;border:1px solid var(--accent);min-height:46px;transition:transform .15s ease,background .15s ease;}
+  .btn:hover,.btn:focus{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px);}
+  .btn-accent{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn-accent:hover,.btn-accent:focus{background:var(--accent-hover);border-color:var(--accent-hover);}
+  .btn-ghost{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.55);color:#fff;}
+  .btn-ghost:hover,.btn-ghost:focus{background:rgba(255,255,255,.22);border-color:#fff;}
+  .btn.secondary{background:#fff;color:var(--accent-hover);border-color:#EAD0D7;}
+
+  main{padding:0 0 30px;}
+  section{scroll-margin-top:14px;}
+  .section-head{margin:0 0 18px;max-width:66ch;}
+  .section-head h2{margin:0 0 6px;font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.15;}
+  .section-head p{margin:0;color:var(--muted);font-size:.94rem;}
+  .section-pad{padding:52px 0 6px;}
+
+  /* ---------- Hero search widget (single unified bar) ---------- */
+  .search-widget{background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.34),0 2px 6px rgba(0,0,0,.12);color:var(--ink);margin-top:24px;overflow:hidden;}
+  .search-form{display:flex;flex-direction:column;}
+  .sf-main{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.12fr) minmax(0,1.5fr) minmax(0,.95fr);align-items:stretch;}
+  .sf-field{padding:13px 16px 14px;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;justify-content:center;}
+  .sf-main .sf-field:last-child{border-right:0;}
+  .sf-field > label,.sf-date label,.sf-guests-label{display:block;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+  .sf-field select,.sf-date input{width:100%;border:0;background:transparent;font:inherit;font-size:.96rem;font-weight:700;color:var(--ink);padding:1px 0;min-height:28px;outline:none;cursor:pointer;}
+  .sf-field select:focus-visible,.sf-date input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .sf-dates{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;}
+  .sf-date{min-width:0;}
+  .sf-date input{font-weight:600;font-size:.9rem;}
+  .sf-arrow{color:var(--muted);font-size:.85rem;margin-top:14px;}
+  .sf-from select{font-size:.88rem;}
+  .sf-date-note{display:block;font-size:.6rem;font-weight:700;color:var(--accent-hover);margin-top:1px;line-height:1.2;}
+  .sf-date-note[hidden]{display:none;}
+  .sf-dates.is-oneway .sf-date:last-child input{opacity:.5;}
+  .sf-dates.is-oneway .sf-date:last-child label{color:var(--accent-hover);}
+
+  /* Travelers button + expandable age-breakdown panel */
+  .sf-guests{position:relative;}
+  .sf-guests.is-open{background:var(--accent-soft);}
+  .sf-guest-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-size:.92rem;font-weight:700;color:var(--ink);padding:1px 0;min-height:28px;text-align:left;cursor:pointer;}
+  .sf-guest-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .sf-guest-summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+  .sf-chev{flex:none;font-size:.72rem;color:var(--muted);transition:transform .18s ease;}
+  .sf-guest-btn[aria-expanded="true"] .sf-chev{transform:rotate(180deg);color:var(--accent);}
+  .guest-panel{border-top:1px solid var(--line);background:#fff;padding:13px 16px 14px;}
+  .guest-panel[hidden]{display:none;}
+  .gp-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:8px;}
+  .gp-title{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--brand-dark);}
+  .gp-hint{font-size:.68rem;color:var(--muted);}
+  .gp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .gp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;padding:8px 9px 8px 12px;background:var(--soft);}
+  .gp-info{min-width:0;}
+  .gp-name{display:block;font-size:.86rem;font-weight:800;line-height:1.2;color:var(--ink);}
+  .gp-age{display:block;font-size:.68rem;color:var(--muted);line-height:1.3;margin-top:1px;}
+  .gp-step{display:inline-flex;align-items:center;gap:2px;flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px;}
+  .gp-btn{appearance:none;-webkit-appearance:none;width:32px;height:32px;border-radius:50%;border:1px solid #EAD0D7;background:#fff;color:var(--accent-hover);font:inherit;font-size:1.05rem;font-weight:800;line-height:1;display:inline-grid;place-items:center;cursor:pointer;}
+  .gp-btn:hover:not(:disabled),.gp-btn:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .gp-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .gp-btn:disabled{opacity:.32;cursor:not-allowed;}
+  .gp-count{min-width:24px;text-align:center;font-size:.92rem;font-weight:800;color:var(--ink);}
+  .gp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:10px;}
+  .gp-note{margin:0;font-size:.68rem;line-height:1.4;color:var(--muted);max-width:64ch;}
+  .gp-done{appearance:none;-webkit-appearance:none;font:inherit;font-size:.78rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:8px 22px;min-height:38px;cursor:pointer;}
+  .gp-done:hover,.gp-done:focus-visible{background:var(--accent-hover);border-color:var(--accent-hover);}
+
+  /* Slim footer row: trip-type radios (left/top) + CTA */
+  .sf-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 10px 10px 16px;}
+  .sf-trip-opts{display:flex;align-items:center;gap:6px;min-width:0;}
+  .sf-trip-label{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-right:4px;white-space:nowrap;}
+  .trip-opt{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 11px 5px 8px;min-height:34px;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,background .15s ease,color .15s ease;}
+  .trip-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none;}
+  .trip-mark{flex:none;width:16px;height:16px;border-radius:4px;border:1.5px solid #C9B8BD;background:#fff;display:inline-grid;place-items:center;transition:background .15s ease,border-color .15s ease;}
+  .trip-mark::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(0,-1px);opacity:0;}
+  .trip-opt:hover{border-color:#EAD0D7;background:var(--accent-soft);}
+  .trip-opt input:checked + .trip-mark{background:var(--accent);border-color:var(--accent);}
+  .trip-opt input:checked + .trip-mark::after{opacity:1;}
+  .trip-opt.is-on{border-color:#E9A7B7;background:var(--accent-soft);color:var(--brand-dark);}
+  .trip-opt input:focus-visible + .trip-mark{outline:2px solid var(--accent);outline-offset:2px;}
+  .sf-submit{padding:0;display:flex;flex:0 0 auto;min-width:230px;}
+  .search-cta{flex:1;appearance:none;-webkit-appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:1rem;font-weight:800;letter-spacing:.01em;border-radius:14px;padding:0 24px;min-height:50px;cursor:pointer;white-space:nowrap;transition:background .15s ease,transform .15s ease;}
+  .search-cta:hover,.search-cta:focus-visible{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px);}
+  .search-cta:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+
+  /* ---------- Ready-made Trip Bundles (3 mannequin sets) ---------- */
+  .bundles{padding:36px 0 4px;scroll-margin-top:12px;}
+  .bundles-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px;margin-bottom:6px;}
+  .bundles-eyebrow{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .bundles-head h2{margin:4px 0 4px;font-size:clamp(1.45rem,2.8vw,1.95rem);line-height:1.15;}
+  .bundles-sub{margin:0;font-size:.92rem;color:var(--muted);}
+  .bundles-flag{display:inline-flex;align-items:center;margin:0;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:6px 12px;white-space:nowrap;}
+  .bundles-line{margin:12px 0 0;font-size:.8rem;color:var(--neutral);background:var(--neutral-bg);border:1px solid var(--neutral-line);border-radius:12px;padding:9px 12px;line-height:1.45;}
+  .bundles-line[hidden]{display:none;}
+  .bundle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px;align-items:stretch;}
+  .bundle{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px 18px 18px;}
+  .bundle.is-popular{border:2px solid var(--accent);box-shadow:0 14px 34px rgba(159,18,57,.14);}
+  .b-popular{position:absolute;top:-12px;left:18px;background:var(--accent);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:4px 11px;}
+  .b-tag{align-self:flex-start;display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px;}
+  .bundle h3{margin:8px 0 4px;font-size:1.42rem;line-height:1.15;}
+  .b-blurb{margin:0 0 12px;font-size:.8rem;color:var(--muted);line-height:1.45;min-height:3.4em;}
+  .b-total{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;}
+  .bundle.is-popular .b-total{background:var(--accent-soft);border-color:#F5CFD8;}
+  .b-total-label{display:block;font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+  .b-total-value{display:block;font-size:1.72rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.15;}
+  .b-total-note{display:block;font-size:.68rem;font-weight:800;color:var(--brand-dark);margin-top:2px;}
+  .b-total-sub{display:block;font-size:.7rem;color:var(--muted);margin-top:2px;}
+  .b-items{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:7px;}
+  .b-item{border:1px solid var(--line);border-radius:12px;padding:8px 9px;background:#fff;transition:opacity .15s ease,background .15s ease;}
+  .b-item[hidden]{display:none;}
+  .b-item.is-off{background:var(--soft);}
+  .b-item.is-off .bi-name,.b-item.is-off .bi-cost{opacity:.55;}
+  .bi-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+  .bi-check{display:flex;align-items:center;gap:6px;flex:1;min-width:0;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--ink);line-height:1.25;}
+  .bi-check input{width:17px;height:17px;accent-color:var(--accent);flex:none;cursor:pointer;margin:0;}
+  .bi-name{min-width:0;}
+  .bi-name em{font-style:normal;font-weight:600;color:var(--muted);font-size:.72rem;}
+  .bi-ico{font-size:.9rem;line-height:1;margin-right:2px;}
+  .bi-open{flex:none;appearance:none;-webkit-appearance:none;font:inherit;font-family:inherit;cursor:pointer;text-decoration:none;font-size:.68rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;min-height:28px;display:inline-flex;align-items:center;white-space:nowrap;}
+  .bi-open:hover,.bi-open:focus{background:var(--accent-hover);border-color:var(--accent-hover);}
+  .bi-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .b-item.is-off .bi-open{display:none;}
+  .bi-pick{display:block;margin:5px 0 0 23px;font-size:.68rem;line-height:1.35;color:var(--brand-dark);font-weight:800;}
+  .bi-pick em{font-style:normal;font-weight:600;color:var(--muted);}
+  .bi-pick .cur{display:inline-block;margin-left:4px;font-weight:700;color:var(--accent-hover);}
+  .bi-pick[hidden]{display:none;}
+  .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 2px;}
+  .share-btn{appearance:none;-webkit-appearance:none;font:inherit;font-size:.78rem;font-weight:800;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:9px 15px;min-height:40px;cursor:pointer;white-space:nowrap;}
+  .share-btn:hover,.share-btn:focus-visible{background:#FCE7EA;}
+  .share-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .share-status{font-size:.78rem;font-weight:800;color:var(--accent);}
+  .share-status:empty{display:none;}
+  .bi-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;padding-left:23px;flex-wrap:wrap;}
+  .bi-opt{display:inline-flex;gap:2px;padding:2px;background:var(--soft);border:1px solid var(--line);border-radius:999px;}
+  .bi-opt-btn{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-size:.68rem;font-weight:700;color:var(--muted);padding:3px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:24px;}
+  .bi-opt-btn:hover{color:var(--accent-hover);}
+  .bi-opt-btn.is-on{background:var(--accent);color:#fff;}
+  .bi-opt-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  .bi-opt-btn:disabled{opacity:.45;cursor:not-allowed;}
+  .bi-cost{font-size:.74rem;font-weight:800;color:var(--ink);white-space:nowrap;}
+  .bi-cost.is-live{white-space:normal;font-weight:700;color:var(--brand-dark);font-size:.7rem;line-height:1.3;}
+  .b-item.is-off .bi-cost{font-weight:600;color:var(--muted);}
+  .b-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px;}
+  .b-guide{font-size:.84rem;font-weight:800;color:var(--brand-dark);text-decoration:none;}
+  .b-guide:hover{color:var(--accent);text-decoration:underline;}
+  .b-guide[hidden]{display:none;}
+  .b-excl{margin:0;font-size:.68rem;color:var(--muted);line-height:1.4;}
+  .bundles-note{margin:14px 0 0;font-size:.74rem;color:var(--muted);line-height:1.5;}
+
+  /* ---------- City guides ---------- */
+  .guides-section{padding:50px 0 6px;}
+  .guide-group{margin-top:26px;}
+  .guide-group[hidden]{display:none;}
+  .guide-group.is-entering{animation:groupIn .22s ease;}
+  @keyframes groupIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .track-toggle{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);margin:0 0 6px;}
+  .track-tab{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-size:.86rem;font-weight:700;color:var(--neutral);padding:9px 16px;border-radius:999px;min-height:40px;cursor:pointer;white-space:nowrap;transition:background .18s ease,color .18s ease;}
+  .track-tab:hover{background:var(--accent-soft);color:var(--accent-hover);}
+  .track-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .track-tab.active,.track-tab[aria-pressed="true"]{background:var(--accent);color:#fff;}
+  .track-status{margin:8px 0 0;font-size:.78rem;color:var(--muted);}
+  .group-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-dark);margin:0 0 14px;}
+  .group-title .sub{font-weight:600;letter-spacing:.02em;text-transform:none;font-size:.82rem;color:var(--muted);}
+  .count{font-size:.7rem;letter-spacing:.02em;text-transform:none;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:2px 9px;}
+  .city-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+  .city-card{display:flex;flex-direction:column;background:var(--card);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .22s ease,box-shadow .22s ease;}
+  .city-card:hover,.city-card:focus{transform:translateY(-5px);box-shadow:var(--shadow);}
+  .city-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#ECEAE5;}
+  .city-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .city-card:hover .city-media img,.city-card:focus .city-media img{transform:scale(1.045);}
+  .badge{position:absolute;top:12px;left:12px;display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(17,24,39,.78);color:#fff;}
+  .city-body{padding:15px 18px 17px;}
+  .city-body h4{margin:0 0 3px;font-family:var(--serif);font-size:1.36rem;line-height:1.15;}
+  .city-body p{margin:0;color:var(--muted);font-size:.85rem;}
+
+  /* ---------- Why TripAllOne ---------- */
+  .why{padding:56px 0 6px;}
+  .why-title{text-align:center;font-size:clamp(1.4rem,2.6vw,1.85rem);margin:0 0 18px;}
+  .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+  .why-tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;box-shadow:var(--shadow-sm);}
+  .why-ico{font-size:1.5rem;display:block;margin-bottom:9px;line-height:1;}
+  .why-tile h3{margin:0 0 5px;font-size:1.16rem;}
+  .why-tile p{margin:0;color:var(--muted);font-size:.9rem;}
+
+  /* ---------- Compare cards ---------- */
+  .compare{padding:56px 0 6px;}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;scroll-margin-top:14px;}
+  .card:hover{box-shadow:var(--shadow);}
+  .card .tag{align-self:flex-start;display:inline-block;font-size:.67rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 11px;margin-bottom:12px;}
+  .card h3{margin:0 0 4px;font-family:var(--serif);font-size:1.38rem;line-height:1.2;}
+  .card .partner{font-size:.8rem;color:var(--muted);margin:0 0 10px;}
+  .card .suits{margin:0 0 12px;font-size:.95rem;font-weight:600;color:var(--ink);}
+  .card .summary{margin:0 0 12px;font-size:.95rem;color:var(--ink);}
+  .tradeoffs{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;}
+  .tradeoff{display:grid;grid-template-columns:18px 78px 1fr;align-items:start;gap:6px;font-size:.86rem;line-height:1.4;color:var(--ink);}
+  .tradeoff .t-ico{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:.72rem;font-weight:800;line-height:1;margin-top:1px;}
+  .tradeoff.good .t-ico{background:var(--accent-soft);color:var(--accent);border:1px solid #F5CFD8;}
+  .tradeoff.watch .t-ico{background:#F3F4F6;color:#475569;border:1px solid #DDE1E6;}
+  .tradeoff .t-label{font-weight:700;color:var(--ink);white-space:nowrap;}
+  .tradeoff .t-text{color:#374151;}
+  details.terms{margin:0 0 16px;border-top:1px solid var(--line);padding-top:12px;}
+  details.terms summary{cursor:pointer;font-size:.82rem;font-weight:700;color:var(--brand-dark);list-style:none;display:flex;align-items:center;gap:7px;}
+  details.terms summary::-webkit-details-marker{display:none;}
+  details.terms summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);border:1px solid #F5CFD8;font-size:.85rem;line-height:1;color:var(--accent);flex:none;}
+  details.terms[open] summary::before{content:"–";}
+  details.terms .terms-body{padding-top:10px;}
+  .card p{margin:0 0 10px;font-size:.9rem;}
+  .card ul{margin:0 0 12px;padding-left:18px;font-size:.86rem;color:var(--muted);}
+  .card li{margin-bottom:4px;}
+  .card .actions{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;}
+  .paid-note{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:2px 8px;margin-top:6px;}
+  .paid-tag{display:inline-flex;align-items:center;font-size:.56rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:1px 7px;white-space:nowrap;}
+  .b-item.is-off .paid-tag{display:none;}
+  .policy-note{margin:0 0 10px;font-size:.8rem;color:var(--neutral);background:var(--neutral-bg);border:1px solid var(--neutral-line);border-radius:10px;padding:8px 10px;line-height:1.45;}
+  .availability{margin:0 0 10px;font-size:.82rem;color:var(--neutral);background:var(--neutral-bg);border:1px solid var(--neutral-line);border-radius:10px;padding:8px 10px;}
+  .soon{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--muted);background:#eef1f2;border:1px dashed #b8c4c9;border-radius:999px;padding:9px 14px;min-height:42px;}
+  .soon .dot{font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;background:#e0e6e8;border-radius:999px;padding:2px 8px;color:#4a5961;}
+  .card.is-soon{border-style:dashed;box-shadow:none;}
+
+  /* ---------- Calculator ---------- */
+  .calc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:24px;}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .preset{font:inherit;font-size:.85rem;font-weight:700;color:var(--accent-hover);background:#fff;border:1px solid #EAD0D7;border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;}
+  .preset:hover,.preset:focus{background:var(--accent-soft);}
+  .preset.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .preset-info{margin:0 0 14px;font-size:.85rem;color:var(--neutral);background:var(--neutral-bg);border:1px solid var(--neutral-line);border-radius:12px;padding:9px 12px;}
+  .preset-info strong{color:var(--accent-hover);}
+  .calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;}
+  .field label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;}
+  .field .hint{display:block;font-weight:400;font-size:.74rem;color:var(--muted);margin-top:2px;}
+  .field input{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border-radius:12px;border:1px solid #D8DEE5;background:#fff;color:var(--ink);min-height:44px;}
+  .field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+  .results{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .result{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;}
+  .result .label{font-size:.76rem;color:var(--muted);display:block;margin-bottom:3px;}
+  .result .value{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;}
+  .result .sub{font-size:.74rem;color:var(--muted);display:block;margin-top:3px;}
+  .result.highlight{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .result.highlight .label,.result.highlight .sub{color:#FCE7EA;}
+  .calc-breakdown{margin:14px 0 0;font-size:.84rem;color:var(--muted);padding-left:18px;}
+  .calc-breakdown li{margin-bottom:3px;}
+  .warning{margin-top:16px;background:var(--neutral-bg);border:1px solid var(--neutral-line);border-radius:12px;padding:10px 12px;font-size:.82rem;color:var(--neutral);}
+  .warning strong{color:var(--ink);}
+
+  /* ---------- Destination table ---------- */
+  .table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:640px;}
+  caption{caption-side:bottom;text-align:left;font-size:.76rem;color:var(--muted);padding:10px 14px;}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:var(--soft);font-size:.76rem;letter-spacing:.03em;color:var(--brand-dark);text-transform:uppercase;}
+  tr:last-child td{border-bottom:none;}
+  td strong{display:block;}
+
+  /* ---------- Checklist ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.86rem;box-shadow:var(--shadow-sm);}
+  .step b{display:block;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin-bottom:4px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:#111827;color:#D1D5DB;padding:38px 0 46px;font-size:.82rem;margin-top:46px;}
+  footer h2{color:#fff;font-size:1.08rem;margin:0 0 8px;font-family:var(--serif);}
+  footer p{margin:0 0 10px;}
+  footer .fine{color:#9CA3AF;font-size:.76rem;}
+  footer strong{color:#FECDD3;}
+  .foot-brand{font-family:var(--serif);font-size:1.28rem;color:#fff;font-weight:700;margin:0 0 14px;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.84rem;font-weight:700;}
+  .foot-links a{color:#fff;text-decoration:underline;text-underline-offset:2px;}
+  .credits{margin:16px 0 0;border-top:1px solid rgba(255,255,255,.14);padding-top:13px;}
+  .credits summary{cursor:pointer;color:#E5E7EB;font-weight:700;font-size:.8rem;list-style:none;display:flex;align-items:center;gap:7px;}
+  .credits summary::-webkit-details-marker{display:none;}
+  .credits summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.12);font-size:.8rem;line-height:1;}
+  .credits[open] summary::before{content:"–";}
+  .credits ul{margin:10px 0 8px;padding-left:18px;columns:2;column-gap:30px;}
+  .credits li{margin-bottom:5px;break-inside:avoid;}
+  .credits a{color:#fff;}
+
+  @media (max-width:1100px){
+    .sf-main{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .sf-field{border-bottom:1px solid var(--line);border-right:0;}
+    .sf-from{border-right:1px solid var(--line);}
+    .sf-guests{border-bottom:1px solid var(--line);}
+  }
+  @media (max-width:960px){
+    .sf-main{grid-template-columns:1fr;}
+    .sf-field{border-right:0;border-bottom:1px solid var(--line);}
+    .sf-from{border-right:0;}
+    .sf-guests{border-bottom:0;}
+    .guest-panel{border-top:0;border-bottom:1px solid var(--line);}
+    .bundle-grid{grid-template-columns:1fr;}
+    .city-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+    .grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:720px){
+    .hero{min-height:auto;}
+    .hero-inner{padding-bottom:28px;}
+    .hero-copy{padding-top:32px;}
+    .topbar{flex-wrap:wrap;}.topbar .topbar-side{display:contents;}.topbar > .brand{order:1;}.topbar .hdr-tools{order:2;margin-left:auto;}.topbar .topnav{order:3;flex:1 1 100%;justify-content:flex-start;}
+    .sf-footer{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px 14px;}
+    .sf-trip-opts{justify-content:center;gap:8px;}
+    .sf-trip-label{display:none;}
+    .trip-opt{flex:1;justify-content:center;min-height:38px;font-size:.84rem;}
+    .sf-submit{min-width:0;width:100%;}
+    .search-cta{width:100%;min-height:54px;}
+    .gp-grid{grid-template-columns:1fr;gap:8px;}
+    .gp-row{padding:7px 10px 7px 14px;}
+    .gp-btn{width:36px;height:36px;}
+    .guest-panel{padding:12px 14px 14px;}
+    .gp-foot{flex-direction:column;align-items:stretch;}
+    .gp-done{width:100%;min-height:44px;}
+    .why-grid{grid-template-columns:1fr;}
+    .calc-grid{grid-template-columns:1fr;}
+    .results{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .credits ul{columns:1;}
+  }
+  @media (max-width:560px){
+    .city-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .bundle{padding:18px 14px 16px;}
+    .bi-bottom{padding-left:0;}
+  }
+
+
+  /* ---------- v9: 3-menu header ---------- */
+  .site-head{background:#9F1239;background:linear-gradient(120deg,#9F1239 0%,#881337 100%);color:#fff;}
+  .site-head .head-inner{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;}
+  .site-head .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.22rem;letter-spacing:-.01em;}
+  .site-head .brand-mark{display:block;width:32px;height:32px;flex:none;border-radius:8px;}
+  .site-head .topbar-side{display:flex;align-items:center;justify-content:flex-end;gap:8px 10px;flex-wrap:wrap;min-width:0;margin-left:auto;}
+  .topnav a[aria-current="page"]{background:#fff;color:#881337;border-color:#fff;}
+
+  .page-head{padding:30px 0 4px;}
+  .page-head .eyebrow-line{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px;}
+  .page-head h1{margin:0 0 8px;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.1;letter-spacing:-.02em;}
+  .page-head .lead{margin:0;color:var(--muted);font-size:1rem;max-width:74ch;}
+  .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 2px;}
+  .share-btn{appearance:none;-webkit-appearance:none;font:inherit;font-size:.8rem;font-weight:800;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:9px 15px;min-height:40px;cursor:pointer;white-space:nowrap;}
+  .share-btn:hover,.share-btn:focus-visible{background:#FCE7EA;}
+  .share-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .share-status{font-size:.78rem;font-weight:800;color:var(--accent);}
+  .share-status:empty{display:none;}
+
+  /* Home: Example trip budgets preview */
+  .preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+  .preview-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px 18px 18px;}
+  .preview-card.is-mid{border:2px solid var(--accent);box-shadow:0 14px 34px rgba(159,18,57,.14);}
+  .preview-card h3{margin:8px 0 10px;font-size:1.42rem;line-height:1.15;}
+  .preview-label{display:block;font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+  .preview-total{display:block;font-size:1.8rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:2px;}
+  .preview-cap{margin:14px 0 0;font-size:.8rem;color:var(--muted);}
+  .preview-link{margin:14px 0 0;}
+  .view-all{margin:18px 0 0;}
+  .trust-line{padding:40px 0 8px;}
+  .trust-line p{margin:0;text-align:center;color:var(--muted);font-size:.9rem;}
+  .trust-line a{color:var(--brand-dark);font-weight:700;text-decoration:none;}
+  .trust-line a:hover{text-decoration:underline;}
+
+  /* Trip planner */
+  .planner-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0;}
+  .search-panel{padding:18px 0 0;}
+  .search-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:12px 16px;}
+  .ss-label{display:block;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .search-summary strong{font-size:.95rem;color:var(--ink);}
+  .search-widget--flat{margin-top:12px;box-shadow:var(--shadow-sm);border:1px solid var(--line);}
+  .search-widget--flat[hidden]{display:none;}
+  .plans-section{padding:34px 0 6px;}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;}
+  .plan-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px 18px 18px;}
+  .plan-card.is-selected{border:2px solid var(--accent);box-shadow:0 14px 34px rgba(159,18,57,.14);}
+  .plan-pick{appearance:none;-webkit-appearance:none;align-self:flex-start;font:inherit;font-size:.72rem;font-weight:800;color:var(--brand-dark);background:#fff;border:1px solid #EAD0D7;border-radius:999px;padding:6px 12px;min-height:32px;margin:0 0 10px;cursor:pointer;}
+  .plan-pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .plan-pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  /* v9 action CTAs are longer than the v8 "Open" chip → give the item label its own row */
+  .plan-card .bi-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;}
+  .plan-card .bi-check{flex:1 1 100%;}
+  .plan-card .bi-open{font-size:.66rem;padding:5px 10px;min-height:28px;}
+  .plan-card .bi-pick{margin-left:0;}
+  .plan-card .bi-bottom{padding-left:0;}
+  .refine-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-top:8px;}
+  .refine-box summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px;font-family:var(--serif);font-size:1.28rem;font-weight:700;color:var(--ink);}
+  .refine-box summary::-webkit-details-marker{display:none;}
+  .refine-box summary::after{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);border:1px solid #F5CFD8;color:var(--accent);font-family:-apple-system,sans-serif;font-size:1rem;line-height:1;flex:none;}
+  .refine-box[open] summary::after{content:"–";}
+  .refine-box .refine-body{padding:0 22px 22px;}
+  .refine-box h3{margin:0 0 4px;font-size:1.12rem;}
+  .refine-box .refine-intro{margin:0 0 12px;font-size:.88rem;color:var(--muted);}
+
+  /* Destinations */
+  .dest-tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);margin:0 0 6px;}
+  .dest-tab{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;font-size:.86rem;font-weight:700;color:var(--neutral);padding:9px 16px;border-radius:999px;min-height:40px;cursor:pointer;white-space:nowrap;}
+  .dest-tab:hover{background:var(--accent-soft);color:var(--accent-hover);}
+  .dest-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .dest-tab[aria-pressed="true"]{background:var(--accent);color:#fff;}
+  .dest-status{margin:8px 0 14px;font-size:.78rem;color:var(--muted);}
+  .dest-card[hidden]{display:none;}
+  .dest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+  .dest-section{padding:26px 0 6px;}
+
+  /* Travel essentials */
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;}
+  .toc a{display:inline-block;text-decoration:none;color:var(--accent-hover);font-size:.82rem;font-weight:700;background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:8px 13px;}
+  .toc a:hover,.toc a:focus{background:#FCE7EA;}
+  .ess-note{margin:14px 0 0;font-size:.86rem;color:var(--muted);}
+  .ess-section{padding:34px 0 6px;}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.86rem;box-shadow:var(--shadow-sm);}
+  .step b{display:block;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin-bottom:4px;}
+
+  @media (max-width:960px){
+    .preview-grid,.plan-grid,.dest-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:720px){
+    .site-head .topbar-side{display:contents;}
+    .site-head .head-inner > .brand{order:1;}
+    .site-head .head-inner > .topbar-side > .hdr-tools{order:2;margin-left:auto;}
+    .site-head .head-inner > .topbar-side > .topnav{order:3;flex:1 1 100%;justify-content:flex-start;}
+    .steps{grid-template-columns:1fr;}
+  }
+</style>
+<!-- Travelpayouts Drive -->
+<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://tp-em.com/NjI2MzM2.js?t=626336'; document.head.appendChild(script); })(); </script>
+</head>
+<body>
+
+<div class="disclosure" role="note" aria-label="Affiliate disclosure">
+  <strong>Affiliate disclosure:</strong> Some links on this page are paid affiliate links — we may earn a commission at no extra cost to you. General information, not financial, legal, tax or insurance advice.
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo/logo-mark.png" alt="TripAllOne" width="32" height="32"> TripAllOne</a>
+    <div class="topbar-side">
+      <nav class="topnav" aria-label="Main"><a href="plan.html" aria-current="page">Trip planner</a><a href="destinations/">Destinations</a><a href="essentials.html">Travel essentials</a></nav>
+      <div class="hdr-tools" data-trip-tools></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow-line">Trip planner</span>
+      <h1>Your trip estimate</h1>
+      <p class="lead" id="tripSummary">Tokyo · 5 nights · 2 Adults (12+) · From Hanoi (HAN) · Round-trip</p>
+      <div class="planner-cta">
+        <a class="btn" id="topKiwi" href="https://tp.media/click?shmarker=831025&amp;promo_id=3673&amp;source_type=link&amp;type=click&amp;campaign_id=111" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer">Check flights on Kiwi.com →</a>
+        <button type="button" class="share-btn" id="copyTripLink">Copy trip link</button>
+        <span class="share-status" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="search-panel" aria-label="Trip search">
+    <div class="wrap">
+      <div class="search-summary">
+        <div>
+          <span class="ss-label">Your trip</span>
+          <strong>Search conditions — edit any time</strong>
+        </div>
+        <button type="button" class="share-btn" id="editSearchBtn" aria-expanded="true" aria-controls="search">Edit search</button>
+      </div>
+      <section class="search-widget search-widget--flat" id="search" aria-label="Trip search">
+      <form class="search-form" id="tripSearchForm" novalidate>
+        <div class="sf-main">
+        <div class="sf-field sf-from">
+          <label for="originSelect">From</label>
+          <select id="originSelect" name="from">
+            <option value="HAN" selected>Hanoi (HAN)</option>
+            <option value="ICN">Seoul (ICN)</option>
+            <option value="SGN">Ho Chi Minh City (SGN)</option>
+            <option value="BKK">Bangkok (BKK)</option>
+            <option value="SIN">Singapore (SIN)</option>
+            <option value="KUL">Kuala Lumpur (KUL)</option>
+            <option value="DEL">Delhi (DEL)</option>
+            <option value="BOM">Mumbai (BOM)</option>
+            <option value="SYD">Sydney (SYD)</option>
+            <option value="MEL">Melbourne (MEL)</option>
+            <option value="TYO">Tokyo (TYO)</option>
+            <option value="LON">London (LON)</option>
+            <option value="PAR">Paris (PAR)</option>
+            <option value="NYC">New York (NYC)</option>
+            <option value="LAX">Los Angeles (LAX)</option>
+            <option value="">Any — choose on partner</option>
+          </select>
+        </div>
+        <div class="sf-field sf-dest">
+          <label for="destSelect">Where to?</label>
+          <select id="destSelect" name="destination">
+            <optgroup label="Short trips">
+              <option value="tokyo">Tokyo, Japan</option>
+              <option value="singapore">Singapore</option>
+              <option value="paris">Paris, France</option>
+              <option value="london">London, United Kingdom</option>
+              <option value="switzerland">Switzerland (Zurich / Geneva / Lucerne)</option>
+              <option value="maldives">Maldives</option>
+              <option value="new-york">New York, United States</option>
+            </optgroup>
+            <optgroup label="Long stays">
+              <option value="chiang-mai">Chiang Mai, Thailand</option>
+              <option value="bali">Bali, Indonesia</option>
+              <option value="da-nang">Da Nang, Vietnam</option>
+              <option value="lisbon">Lisbon, Portugal</option>
+              <option value="mexico-city">Mexico City, Mexico</option>
+              <option value="taipei">Taipei, Taiwan</option>
+              <option value="medellin">Medellín, Colombia</option>
+              <option value="bangkok">Bangkok, Thailand</option>
+            </optgroup>
+            <option value="other">Other destination</option>
+          </select>
+        </div>
+        <div class="sf-field sf-dates">
+          <div class="sf-date">
+            <label for="checkinDate">Check-in</label>
+            <input type="date" id="checkinDate" name="checkin">
+          </div>
+          <span class="sf-arrow" aria-hidden="true">→</span>
+          <div class="sf-date">
+            <label for="checkoutDate" id="checkoutLabel">Check-out</label>
+            <input type="date" id="checkoutDate" name="checkout">
+            <span class="sf-date-note" id="checkoutNote" hidden>One-way — no return flight date · this is your stay check-out</span>
+          </div>
+        </div>
+        <div class="sf-field sf-guests">
+          <span class="sf-guests-label" id="guestLabel">Travelers</span>
+          <button type="button" class="sf-guest-btn" id="guestToggle" aria-expanded="false" aria-controls="guestPanel" aria-labelledby="guestLabel guestSummary">
+            <span class="sf-guest-summary" id="guestSummary">2 Adults (12+)</span>
+            <span class="sf-chev" aria-hidden="true">▾</span>
+          </button>
+        </div>
+        </div>
+        <div class="guest-panel" id="guestPanel" role="region" aria-label="Travelers — age breakdown" hidden>
+          <div class="gp-head">
+            <span class="gp-title">Travelers · age breakdown</span>
+            <span class="gp-hint">Infants under 2 travel on an adult's lap</span>
+          </div>
+          <div class="gp-grid">
+            <div class="gp-row">
+              <div class="gp-info">
+                <span class="gp-name">Adults</span>
+                <span class="gp-age">Ages 12+</span>
+              </div>
+              <div class="gp-step">
+                <button type="button" class="gp-btn" data-step="adults" data-delta="-1" aria-label="Fewer adults">−</button>
+                <output class="gp-count" id="adultsCount" aria-live="polite">2</output>
+                <button type="button" class="gp-btn" data-step="adults" data-delta="1" aria-label="More adults">+</button>
+              </div>
+            </div>
+            <div class="gp-row">
+              <div class="gp-info">
+                <span class="gp-name">Children</span>
+                <span class="gp-age">Ages 2–11</span>
+              </div>
+              <div class="gp-step">
+                <button type="button" class="gp-btn" data-step="children" data-delta="-1" aria-label="Fewer children">−</button>
+                <output class="gp-count" id="childrenCount" aria-live="polite">0</output>
+                <button type="button" class="gp-btn" data-step="children" data-delta="1" aria-label="More children">+</button>
+              </div>
+            </div>
+            <div class="gp-row">
+              <div class="gp-info">
+                <span class="gp-name">Infants</span>
+                <span class="gp-age">Under 2 · lap</span>
+              </div>
+              <div class="gp-step">
+                <button type="button" class="gp-btn" data-step="infants" data-delta="-1" aria-label="Fewer infants">−</button>
+                <output class="gp-count" id="infantsCount" aria-live="polite">0</output>
+                <button type="button" class="gp-btn" data-step="infants" data-delta="1" aria-label="More infants">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="gp-foot">
+            <p class="gp-note" id="guestNote">1 lap infant per adult · up to 9 travelers per flight search. Infants are not charged in the plan estimate.</p>
+            <button type="button" class="gp-done" id="guestDone">Done</button>
+          </div>
+        </div>
+        <div class="sf-footer">
+          <div class="sf-trip-opts" role="radiogroup" aria-labelledby="tripTypeLabel">
+            <span class="sf-trip-label" id="tripTypeLabel">Trip type</span>
+            <label class="trip-opt is-on"><input type="radio" name="trip" id="tripRound" value="roundtrip" checked><span class="trip-mark" aria-hidden="true"></span><span>Round-trip</span></label>
+            <label class="trip-opt"><input type="radio" name="trip" id="tripOneway" value="oneway"><span class="trip-mark" aria-hidden="true"></span><span>One-way</span></label>
+          </div>
+          <div class="sf-submit">
+            <button type="submit" class="search-cta" id="searchCta">Update trip</button>
+          </div>
+        </div>
+      </form>
+    </section>
+    </div>
+  </section>
+
+  <section class="plans-section" id="plans" aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="plans-title">Choose a plan, then customize any item</h2>
+        <p id="planSub">Tokyo · 5 nights · 2 Adults (12+) — pick a plan, then customize any item inside.</p>
+      </div>
+      <p class="bundles-line" id="planIndia" role="note" hidden>Departing from India? Confirm Airalo eSIM availability before flying, or switch the eSIM item to Local SIM / compare roaming.</p>
+      <p class="bundles-line" id="planAssumed" role="note" hidden></p>
+      <p class="bundles-line" id="planKlook" role="note" hidden></p>
+      <div class="plan-grid" id="planGrid"></div>
+      <p class="bundles-note">Every plan is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flights are priced live on Kiwi.com and are not included in the estimated total. Affiliate links are tagged. Go City passes are offered only for Singapore, Paris, London &amp; New York. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
+    </div>
+  </section>
+
+  <section class="section-pad" id="budget" aria-labelledby="budget-title">
+    <div class="wrap">
+      <details class="refine-box" id="refineBox">
+        <summary>Refine your budget</summary>
+        <div class="refine-body">
+          <h3 id="budget-title">Trip budget calculator</h3>
+          <p class="refine-intro">Pick a destination preset (typical estimate values you can edit), then see a rough estimate of accommodation, currency fees and travel insurance.</p>
+          <div class="presets" role="group" aria-label="Destination presets">
+          <button type="button" class="preset active" data-city="tokyo" aria-pressed="true">Tokyo</button>
+          <button type="button" class="preset" data-city="singapore" aria-pressed="false">Singapore</button>
+          <button type="button" class="preset" data-city="paris" aria-pressed="false">Paris</button>
+          <button type="button" class="preset" data-city="london" aria-pressed="false">London</button>
+          <button type="button" class="preset" data-city="switzerland" aria-pressed="false">Switzerland</button>
+          <button type="button" class="preset" data-city="maldives" aria-pressed="false">Maldives</button>
+          <button type="button" class="preset" data-city="newyork" aria-pressed="false">New York</button>
+          <button type="button" class="preset" data-city="bangkok" aria-pressed="false">Bangkok</button>
+          </div>
+          <p class="preset-info" id="presetInfo" aria-live="polite">Tokyo · Typical hotel: $150–$250 / night (typical estimate) · Suggested trip: 7 days · Daily spending: $90 / person</p>
+
+          <div class="calc-grid">
+            <div class="field">
+              <label for="calcNights">Nights</label>
+              <input id="calcNights" type="number" inputmode="numeric" min="1" max="365" step="1" value="5">
+            </div>
+            <div class="field">
+              <label for="calcTravelers">Travelers</label>
+              <input id="calcTravelers" type="number" inputmode="numeric" min="1" max="10" step="1" value="2">
+            </div>
+            <div class="field">
+              <label for="calcRooms">Rooms</label>
+              <input id="calcRooms" type="number" inputmode="numeric" min="1" max="10" step="1" value="1">
+            </div>
+            <div class="field">
+              <label for="hotelPerNight">Hotel per room per night (USD)
+                <span class="hint">Typical estimate — edit it and check live rates</span>
+              </label>
+              <input id="hotelPerNight" type="number" inputmode="decimal" min="0" max="5000" step="10" value="190">
+            </div>
+            <div class="field">
+              <label for="dailySpend">Daily spending per person (excluding hotel) (USD)
+                <span class="hint">Typical estimate — meals, local transport, tickets</span>
+              </label>
+              <input id="dailySpend" type="number" inputmode="decimal" min="0" max="2000" step="5" value="90">
+            </div>
+            <div class="field">
+              <label for="fxFeePct">Foreign transaction fee (%)
+                <span class="hint">Assumption — check your bank or card</span>
+              </label>
+              <input id="fxFeePct" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="3">
+            </div>
+            <div class="field">
+              <label for="altFeePct">Alternative card fee (%)
+                <span class="hint">Assumption — varies by card, corridor and amount</span>
+              </label>
+              <input id="altFeePct" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0.6">
+            </div>
+            <div class="field">
+              <label for="insPerDay">Insurance per person per day (USD)
+                <span class="hint">Rough baseline — real premium depends on age, plan &amp; dates</span>
+              </label>
+              <input id="insPerDay" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="1.75">
+            </div>
+          </div>
+
+          <div class="results" aria-live="polite">
+            <div class="result highlight">
+              <span class="label">Trip spend estimate (hotel + daily)</span>
+              <span class="value notranslate" translate="no" id="outTripSpend">$2,030</span>
+              <span class="sub" id="outTripSpendNote">5 nights × 1 room + 6 days × 2 travelers</span>
+            </div>
+            <div class="result">
+              <span class="label">Typical card FX fee on trip spend</span>
+              <span class="value notranslate" translate="no" id="outFxCost">$61</span>
+              <span class="sub" id="outFxNote">3% of $2,030</span>
+            </div>
+            <div class="result">
+              <span class="label">Alternative card fee</span>
+              <span class="value notranslate" translate="no" id="outAltCost">$12.18</span>
+              <span class="sub" id="outAltNote">0.6% assumed card fee</span>
+            </div>
+            <div class="result highlight">
+              <span class="label">Estimated FX savings</span>
+              <span class="value notranslate" translate="no" id="outSavings">$48.72</span>
+              <span class="sub" id="outSavingsNote">Difference between the two fee assumptions</span>
+            </div>
+            <div class="result">
+              <span class="label">Travel insurance estimate</span>
+              <span class="value notranslate" translate="no" id="outInsurance">$21</span>
+              <span class="sub" id="outInsNote">6 days × 2 travelers × $1.75/day</span>
+            </div>
+            <div class="result">
+              <span class="label">Total to budget (incl. insurance)</span>
+              <span class="value notranslate" translate="no" id="outTotal">$2,063</span>
+              <span class="sub" id="outTotalNote">Trip spend + alternative card fee + insurance</span>
+            </div>
+          </div>
+
+          <ul class="calc-breakdown" id="breakdown"></ul>
+
+          <div class="warning" role="note">
+            <strong>Estimate only — not a quote.</strong> Preset hotel ranges and daily spending values are rough “typical estimate” figures based on public industry hotel-rate surveys (2025–26) and general travel budgets; they are not live prices. Real hotel rates, currency fees, exchange rates, insurance premiums and eligibility vary by season, bank, card, amount, route, age, plan, country and date. Always check the provider's live quote, policy wording and your card's current fee schedule before you buy.
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer id="disclaimer">
+  <div class="wrap">
+    <p class="foot-brand">TripAllOne</p>
+    <h2>Disclaimer</h2>
+    <p><strong>Not financial, legal, tax, or insurance advice.</strong> This page is provided for general information only and does not take into account your personal circumstances. Insurance, money transfer, eSIM, transfer, ticket and booking products are offered by third parties under their own terms, conditions, eligibility rules and privacy policies. We do not guarantee any product, price, coverage, savings, rate or availability.</p>
+    <p><strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you sign up or make a purchase through them, we may earn a commission at no extra cost to you. All paid links are marked on the page. This never changes the price you pay.</p>
+    <p class="fine">Always verify current terms, fees, exchange rates and policy wording on the provider's official website before acting. Hotel ranges, daily spend and calculator results shown here are typical estimate values, not live quotes — check current price before booking. Written for English-speaking international travelers. Last updated: December 2026.</p>
+    <p class="foot-links"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></p>
+    <p class="fine">© 2026 TripAllOne</p>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  "use strict";
+
+  // ------------------------------------------------------------------ //
+  // Typical-estimate presets and verified partner deep-link data
+  // (checked live 2026-12-28/29). Every URL keeps our tracking IDs:
+  //   Klook AID 150630 (aff_adid 1715597) · Travelpayouts marker 831025
+  //   SafetyWing referenceID 26668066
+  // ------------------------------------------------------------------ //
+  var PRESETS = {
+    tokyo:       { name: "Tokyo",                 hotelMin: 150, hotelMax: 250,  hotel: 190, daily: 90,  days: 7, nights: 6 },
+    singapore:   { name: "Singapore",             hotelMin: 180, hotelMax: 280,  hotel: 230, daily: 100, days: 4, nights: 3 },
+    paris:       { name: "Paris",                 hotelMin: 250, hotelMax: 420,  hotel: 320, daily: 110, days: 6, nights: 5 },
+    london:      { name: "London",                hotelMin: 220, hotelMax: 340,  hotel: 270, daily: 120, days: 6, nights: 5 },
+    switzerland: { name: "Switzerland (Zurich)",  hotelMin: 220, hotelMax: 360,  hotel: 290, daily: 140, days: 7, nights: 6 },
+    maldives:    { name: "Maldives (resort)",     hotelMin: 400, hotelMax: 1500, hotel: 650, daily: 80,  days: 6, nights: 5 },
+    newyork:     { name: "New York",              hotelMin: 280, hotelMax: 420,  hotel: 340, daily: 130, days: 5, nights: 4 },
+    bangkok:     { name: "Bangkok",               hotelMin: 70,  hotelMax: 140,  hotel: 100, daily: 50,  days: 5, nights: 4 }
+  };
+  var CITY_PRESET = {
+    "tokyo": "tokyo", "singapore": "singapore", "paris": "paris", "london": "london",
+    "switzerland": "switzerland", "maldives": "maldives", "new-york": "newyork", "bangkok": "bangkok"
+  };
+  var BUNDLE_CITIES = {
+    "tokyo":       { name: "Tokyo",       slug: "tokyo",       preset: "tokyo" },
+    "singapore":   { name: "Singapore",   slug: "singapore",   preset: "singapore" },
+    "paris":       { name: "Paris",       slug: "paris",       preset: "paris" },
+    "london":      { name: "London",      slug: "london",      preset: "london" },
+    "switzerland": { name: "Switzerland", slug: "switzerland", preset: "switzerland" },
+    "maldives":    { name: "Maldives",    slug: "maldives",    preset: "maldives" },
+    "new-york":    { name: "New York",    slug: "new-york",    preset: "newyork" },
+    "bangkok":     { name: "Bangkok",     slug: "bangkok",     preset: "bangkok" },
+    "chiang-mai":  { name: "Chiang Mai",  slug: "chiang-mai",  preset: null },
+    "bali":        { name: "Bali",        slug: "bali",        preset: null },
+    "da-nang":     { name: "Da Nang",     slug: "da-nang",     preset: null },
+    "lisbon":      { name: "Lisbon",      slug: "lisbon",      preset: null },
+    "mexico-city": { name: "Mexico City", slug: "mexico-city", preset: null },
+    "taipei":      { name: "Taipei",      slug: "taipei",      preset: null },
+    "medellin":    { name: "Medellín",    slug: "medellin",    preset: null }
+  };
+  // Long-stay hubs have no calculator preset yet → general planning assumption only (clearly labelled).
+  var LONGSTAY_ASSUMED = {
+    "chiang-mai":  { hotelMin: 25, hotel: 45,  hotelMax: 70,  daily: 30 },
+    "bali":        { hotelMin: 30, hotel: 60,  hotelMax: 95,  daily: 35 },
+    "da-nang":     { hotelMin: 25, hotel: 45,  hotelMax: 75,  daily: 30 },
+    "lisbon":      { hotelMin: 70, hotel: 115, hotelMax: 180, daily: 70 },
+    "mexico-city": { hotelMin: 55, hotel: 95,  hotelMax: 150, daily: 55 },
+    "taipei":      { hotelMin: 60, hotel: 100, hotelMax: 160, daily: 60 },
+    "medellin":    { hotelMin: 35, hotel: 65,  hotelMax: 100, daily: 40 }
+  };
+  var GENERIC_ASSUMED = { hotelMin: 45, hotel: 80, hotelMax: 150, daily: 50 };
+  var GOCITY_CITIES = { "singapore": true, "paris": true, "london": true, "new-york": true };
+  var INDIA_AIRALO_CITIES = { "bangkok": true, "da-nang": true };
+
+  var CITY_DEEP = {
+    "tokyo":       { air: "TYO", klook: { id: "28", stype: "city", title: "Tokyo" }, tiqets: "tokyo-attractions-c72181", airalo: "japan-esim", wp: "tokyo", gocity: null },
+    "singapore":   { air: "SIN", klook: { id: "6", stype: "city", title: "Singapore" }, tiqets: "singapore-attractions-c78125", airalo: "singapore-esim", wp: "singapore", gocity: "singapore" },
+    "paris":       { air: "PAR", klook: { id: "107", stype: "city", title: "Paris" }, tiqets: "things-to-do-in-paris-c66746", airalo: "france-esim", wp: "paris", gocity: "paris" },
+    "london":      { air: "LON", klook: { id: "106", stype: "city", title: "London" }, tiqets: "london-attractions-c67458", airalo: "united-kingdom-esim", wp: "london", gocity: "london" },
+    "switzerland": { air: "ZRH", klook: { id: "138", stype: "city", title: "Zurich" }, tiqets: "zurich-attractions-c20", airalo: "switzerland-esim", wp: "zurich", gocity: null },
+    "maldives":    { air: "MLE", klook: { stype: "district", svalue: "1091", title: "Maldives", override: "Maldives" }, tiqets: null, airalo: "maldives-esim", wp: "male", gocity: null },
+    "new-york":    { air: "NYC", klook: { id: "93", stype: "city", title: "New York" }, tiqets: "new-york-attractions-c260932", airalo: "united-states-esim", wp: "new-york", gocity: "new-york" },
+    "chiang-mai":  { air: "CNX", klook: { id: "703137", stype: "city", title: "Chiang Mai" }, tiqets: "chiang-mai-attractions-c78479", airalo: "thailand-esim", wp: "chiang-mai", gocity: null },
+    "bali":        { air: "DPS", klook: { stype: "province", svalue: "8", title: "Bali", override: "Bali, Indonesia" }, tiqets: "bali-attractions-c267738", airalo: "indonesia-esim", wp: "bali", gocity: null },
+    "da-nang":     { air: "DAD", klook: { id: "74", stype: "city", title: "Da Nang" }, tiqets: "da-nang-attractions-c82698", airalo: "vietnam-esim", wp: "da-nang", gocity: null },
+    "lisbon":      { air: "LIS", klook: { id: "308", stype: "city", title: "Lisbon" }, tiqets: "lisbon-attractions-c76528", airalo: "portugal-esim", wp: "lisbon", gocity: null },
+    "mexico-city": { air: "MEX", klook: { id: "5238", stype: "city", title: "Mexico City" }, tiqets: "mexico-city-attractions-c74040", airalo: "mexico-esim", wp: "mexico-city", gocity: null },
+    "taipei":      { air: "TPE", klook: { id: "19", stype: "city", title: "Taipei" }, tiqets: "taipei-attractions-c79181", airalo: "taiwan-esim", wp: "taipei", gocity: null },
+    "medellin":    { air: "MDE", klook: { id: "45040", stype: "city", title: "Medellin" }, tiqets: null, airalo: "colombia-esim", wp: "medellin", gocity: null },
+    "bangkok":     { air: "BKK", klook: { id: "4", stype: "city", title: "Bangkok" }, tiqets: "bangkok-attractions-c78586", airalo: "thailand-esim", wp: "bangkok", gocity: null }
+  };
+  var AIR_TO_SLUG = {};
+  for (var _s in CITY_DEEP) { if (CITY_DEEP[_s].air) AIR_TO_SLUG[CITY_DEEP[_s].air] = _s; }
+
+  // Da Nang "zero-search" curated picks (real Klook / partner pages, checked 2026-12-28).
+  var DA_NANG_PICKS = {
+    budget: {
+      stays: { name: "Golden Sun Hotel Danang", note: "budget · 4.6/5 · breakfast buffet available", url: "https://www.klook.com/hotels/detail/1220865-golden-sun-hotel-danang/" },
+      tours: { name: "Marble Mountain & Hoi An Day Tour from Da Nang", note: "Klook · 4.4/5 · 20K+ booked", url: "https://www.klook.com/activity/13570-marble-mountain-hoi-an-day-tour-da-nang/" },
+      esim: { name: "Vietnam eSIM — Airalo", note: "country plan · check phone compatibility" },
+      pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
+    },
+    mid: {
+      stays: { name: "Grand Sunrise Boutique Hotel", note: "boutique · 4.7/5 · rooftop pool", url: "https://www.klook.com/hotels/detail/406483-grand-sunrise-boutique-hotel/" },
+      tours: { name: "Ba Na Hills & Golden Bridge Day Tour (late departure option)", note: "Klook · 4.5/5 · 4.9K reviews", url: "https://www.klook.com/activity/13187-ba-na-hills-day-tour-wax-statue-museum-admission-ticket-da-nang/" },
+      esim: { name: "Vietnam eSIM — Airalo", note: "country plan · check phone compatibility" },
+      pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
+    },
+    luxury: {
+      stays: { name: "InterContinental Danang Sun Peninsula Resort by IHG", note: "private bay beach · 4.8/5 · 818 reviews", url: "https://www.klook.com/hotels/detail/116077-intercontinental-danang-sun-peninsula-resort-by-ihg/" },
+      tours: { name: "Da Nang: Ba Na Hills & Hoi An Private Full-Day Tour", note: "Klook · private tour", url: "https://www.klook.com/activity/14311-private-hoi-an-day-tour-from-da-nang/" },
+      esim: { name: "Vietnam eSIM — Airalo", note: "country plan · check phone compatibility" },
+      pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
+    }
+  };
+  var CURATED_LABEL = "Curated pick · verify live price & availability";
+
+  var KIWI_FALLBACK = "https://tp.media/click?shmarker=831025&promo_id=3673&source_type=link&type=click&campaign_id=111";
+  var KLOOK_AFF_BASE = "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=";
+  var KLOOK_HOTELS_BASE = KLOOK_AFF_BASE + encodeURIComponent("https://www.klook.com/hotels/");
+  var KLOOK_TOURS_BASE = "https://www.klook.com/?aid=150630";
+  var AIRALO_BASE = "https://airalo.tpx.lt/7rplJBSG";
+  var WP_BASE = "https://tpx.lt/uKSuD7Lr";
+  var TIQETS_BASE = "https://tiqets.tpx.lt/Yuhv0Ihx";
+  var GOCITY_BASE = "https://gocity.tpx.lt/H7WqrlEd";
+  var SAFETYWING_URL = "https://safetywing.com/nomad-insurance?referenceID=26668066&utm_source=26668066&utm_medium=Ambassador";
+  var KLOOK_MAX_NIGHTS = 28;
+
+  // Seven trip items (+ Go City only where a pass is sold). Every CTA is a real affiliate link.
+  var PLAN_ITEMS = [
+    { key: "flights", icon: "✈️", label: "Flights", partner: "Kiwi.com", noTotal: true, options: [],
+      links: [{ label: "Check flights on Kiwi.com →", url: KIWI_FALLBACK, partner: "kiwi", aria: "Check flights on Kiwi.com" }] },
+    { key: "stays", icon: "🏨", label: "Hotels", partner: "Klook Hotels",
+      options: [{ value: "room", label: "Room only" }, { value: "breakfast", label: "+ Breakfast" }],
+      links: [{ label: "Check Klook Hotels →", url: "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2F", partner: "klookhotels", aria: "Check Klook Hotels" }] },
+    { key: "esim", icon: "📶", label: "eSIMs", partner: "Airalo",
+      options: [{ value: "esim", label: "eSIM" }, { value: "localsim", label: "Local SIM" }],
+      links: [{ label: "Check Airalo eSIMs →", url: AIRALO_BASE, partner: "airalo", aria: "Check Airalo eSIMs" }] },
+    { key: "insurance", icon: "🛡️", label: "Travel insurance", partner: "SafetyWing",
+      options: [{ value: "essential", label: "Essential" }, { value: "plus", label: "Plus" }],
+      links: [{ label: "Check SafetyWing →", url: SAFETYWING_URL, partner: "safetywing", aria: "Check SafetyWing insurance" }] },
+    { key: "pickup", icon: "🚘", label: "Airport transfers", partner: "Welcome Pickups",
+      options: [{ value: "transit", label: "Transit" }, { value: "private", label: "Private pickup" }],
+      links: [{ label: "Check Welcome Pickups →", url: WP_BASE, partner: "welcomepickups", aria: "Check Welcome Pickups airport transfers" }] },
+    { key: "tours", icon: "🎟️", label: "Tours & experiences", partner: "Klook / Tiqets",
+      options: [{ value: "standard", label: "Standard" }, { value: "plus", label: "Plus" }],
+      links: [
+        { label: "Check Klook tours →", url: KLOOK_TOURS_BASE, partner: "klook", aria: "Check Klook tours" },
+        { label: "Check Tiqets tickets →", url: TIQETS_BASE, partner: "tiqets", aria: "Check Tiqets attraction tickets" }
+      ] },
+    { key: "gocity", icon: "🏙️", label: "City passes", partner: "Go City · Singapore, Paris, London & New York only",
+      gocityOnly: true,
+      options: [{ value: "2day", label: "2-day pass" }, { value: "3day", label: "3-day pass" }],
+      links: [{ label: "Check Go City passes →", url: GOCITY_BASE, partner: "gocity", aria: "Check Go City passes" }] }
+  ];
+
+  var PLANS = [
+    { id: "budget", name: "Budget", tag: "Keep costs low",
+      blurb: "Budget stay, eSIMs, essential insurance and light extras — with flights searched live on Kiwi.com.",
+      hotelKey: "hotelMin", breakfast: 5,
+      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "transit", tours: "standard", gocity: "2day" },
+      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: false } },
+    { id: "mid", name: "Mid-range", tag: "Balance price and comfort",
+      blurb: "Mid-range stay, eSIMs, insurance, private airport transfer and a top tour — the balanced pick for most trips, with flights searched live on Kiwi.com.",
+      hotelKey: "hotel", breakfast: 10,
+      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "private", tours: "plus", gocity: "2day" },
+      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: false } },
+    { id: "luxury", name: "Luxury", tag: "Upgrade your stay",
+      blurb: "Upscale hotel or resort, eSIMs, insurance, private transfer, tours and a city pass where one is sold — with flights searched live on Kiwi.com.",
+      hotelKey: "hotelMax", breakfast: 18,
+      defaults: { stays: "breakfast", esim: "esim", insurance: "plus", pickup: "private", tours: "plus", gocity: "2day" },
+      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: true } }
+  ];
+
+  var planState = {};
+  (function initPlanState() {
+    for (var i = 0; i < PLANS.length; i++) {
+      var b = PLANS[i];
+      planState[b.id] = { enabled: {}, options: {} };
+      for (var k in b.enabled) planState[b.id].enabled[k] = !!b.enabled[k];
+      for (var k2 in b.defaults) planState[b.id].options[k2] = b.defaults[k2];
+    }
+  })();
+  var state = { plan: "mid" };
+
+  var searchForm = document.getElementById("tripSearchForm");
+  var destSelect = document.getElementById("destSelect");
+  var originSelect = document.getElementById("originSelect");
+  var tripRadios = document.querySelectorAll('input[name="trip"]');
+  var datesBlock = document.querySelector(".sf-dates");
+  var checkoutLabelEl = document.getElementById("checkoutLabel");
+  var checkoutNoteEl = document.getElementById("checkoutNote");
+  var checkinInput = document.getElementById("checkinDate");
+  var checkoutInput = document.getElementById("checkoutDate");
+  var guestToggle = document.getElementById("guestToggle");
+  var guestPanel = document.getElementById("guestPanel");
+  var guestSummaryEl = document.getElementById("guestSummary");
+  var guestDoneBtn = document.getElementById("guestDone");
+  var guestField = document.querySelector(".sf-guests");
+  var planGrid = document.getElementById("planGrid");
+  var planSub = document.getElementById("planSub");
+  var planIndia = document.getElementById("planIndia");
+  var planAssumed = document.getElementById("planAssumed");
+  var planKlook = document.getElementById("planKlook");
+  var tripSummary = document.getElementById("tripSummary");
+  var topKiwi = document.getElementById("topKiwi");
+  var copyTripBtn = document.getElementById("copyTripLink");
+  var copyStatusEl = document.getElementById("copyStatus");
+  var editSearchBtn = document.getElementById("editSearchBtn");
+  var searchWidget = document.getElementById("search");
+  var refineBox = document.getElementById("refineBox");
+
+  var TRAVELER_LIMITS = { adults: { min: 1, max: 9 }, children: { min: 0, max: 6 }, infants: { min: 0, max: 4 } };
+  var MAX_FLIGHT_PAX = 9;
+  var travelerState = { adults: 2, children: 0, infants: 0 };
+
+  function clampInt(v, lo, hi, fallback) {
+    v = parseInt(v, 10);
+    if (!isFinite(v)) v = fallback;
+    if (v < lo) v = lo;
+    if (v > hi) v = hi;
+    return v;
+  }
+  function sanitizeTravelers(t) {
+    var a = clampInt(t && t.adults, 1, 9, 2);
+    var c = clampInt(t && t.children, 0, 6, 0);
+    var i = clampInt(t && t.infants, 0, 4, 0);
+    if (i > a) i = a;
+    if (a + c + i > MAX_FLIGHT_PAX) c = Math.max(0, MAX_FLIGHT_PAX - a - i);
+    if (a + c + i > MAX_FLIGHT_PAX) i = Math.max(0, MAX_FLIGHT_PAX - a - c);
+    return { adults: a, children: c, infants: i };
+  }
+  function travelerTotal(t) { return t.adults + t.children + t.infants; }
+  function chargeablePax(t) { return t.adults + t.children; }
+  function travelersSummary(t) {
+    var s = t.adults + (t.adults === 1 ? " Adult" : " Adults");
+    if (t.children === 0 && t.infants === 0) return s + " (12+)";
+    if (t.children > 0) s += " · " + t.children + (t.children === 1 ? " Child" : " Children");
+    if (t.infants > 0) s += " · " + t.infants + (t.infants === 1 ? " Infant" : " Infants");
+    if (t.children > 0 && t.infants === 0) s += " (2–11)";
+    else if (t.children === 0 && t.infants > 0) s += " (under 2)";
+    return s;
+  }
+  function getTripType() {
+    for (var i = 0; i < tripRadios.length; i++) if (tripRadios[i].checked) return tripRadios[i].value;
+    return "roundtrip";
+  }
+  function setTripType(v) {
+    for (var i = 0; i < tripRadios.length; i++) {
+      var on = tripRadios[i].value === v;
+      tripRadios[i].checked = on;
+      var lab = tripRadios[i].closest ? tripRadios[i].closest(".trip-opt") : tripRadios[i].parentNode;
+      if (lab && lab.classList) lab.classList.toggle("is-on", on);
+    }
+  }
+  function canStepTraveler(group, delta) {
+    var t = travelerState, lim = TRAVELER_LIMITS[group], cur = t[group];
+    if (delta < 0) return cur > lim.min;
+    if (cur >= lim.max) return false;
+    if (travelerTotal(t) >= MAX_FLIGHT_PAX) return false;
+    if (group === "infants" && t.infants >= t.adults) return false;
+    return true;
+  }
+  function renderTravelers() {
+    travelerState = sanitizeTravelers(travelerState);
+    var t = travelerState;
+    setText("adultsCount", String(t.adults));
+    setText("childrenCount", String(t.children));
+    setText("infantsCount", String(t.infants));
+    if (guestSummaryEl) guestSummaryEl.textContent = travelersSummary(t);
+    if (guestPanel) {
+      var groups = ["adults", "children", "infants"];
+      for (var g = 0; g < groups.length; g++) {
+        var btns = guestPanel.querySelectorAll('.gp-btn[data-step="' + groups[g] + '"]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].disabled = !canStepTraveler(groups[g], parseInt(btns[b].getAttribute("data-delta"), 10));
+        }
+      }
+    }
+  }
+  function setGuestPanel(open) {
+    if (!guestPanel || !guestToggle) return;
+    guestPanel.hidden = !open;
+    guestToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (guestField) guestField.classList.toggle("is-open", open);
+  }
+  function escHtml(t) {
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function money(v) {
+    if (window.TripFX) { try { return window.TripFX.fmt(v, "exact"); } catch (err) {} }
+    var n = Math.round(v * 100) / 100;
+    try {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n >= 100 ? 0 : 2, minimumFractionDigits: n >= 100 ? 0 : 2 }).format(n);
+    } catch (err) { return "$" + n.toFixed(2); }
+  }
+  function usd(v) {
+    if (window.TripFX) { try { return window.TripFX.fmt(v, "round"); } catch (err) {} }
+    var n = Math.round(v);
+    try { return "$" + n.toLocaleString("en-US"); } catch (err) { return "$" + n; }
+  }
+  function amtSpan(v, mode) {
+    var txt = mode === "round" ? usd(v) : money(v);
+    return '<span class="notranslate" translate="no" data-usd="' + v + '">' + txt + "</span>";
+  }
+  function pct(v) { return (Math.round(v * 100) / 100) + "%"; }
+  function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+  function setHtml(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+  function setMoney(id, v) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = money(v);
+    el.setAttribute("data-usd", String(Math.round(v * 100) / 100));
+  }
+  function isoDate(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+  }
+  function parseDateInput(v) {
+    var parts = String(v || "").split("-");
+    if (parts.length !== 3) return null;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  (function initTripDates() {
+    if (!checkinInput || !checkoutInput) return;
+    var now = new Date();
+    var ci = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14);
+    var co = new Date(ci.getFullYear(), ci.getMonth(), ci.getDate() + 5);
+    checkinInput.value = isoDate(ci);
+    checkoutInput.value = isoDate(co);
+  })();
+  function syncTripDates() {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var ci = parseDateInput(checkinInput ? checkinInput.value : "");
+    var co = parseDateInput(checkoutInput ? checkoutInput.value : "");
+    if (!ci || ci < today) {
+      ci = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14);
+      if (checkinInput) checkinInput.value = isoDate(ci);
+      co = null;
+    }
+    if (!co || co <= ci) {
+      co = new Date(ci.getFullYear(), ci.getMonth(), ci.getDate() + 5);
+      if (checkoutInput) checkoutInput.value = isoDate(co);
+    }
+    var nights = Math.round((co.getTime() - ci.getTime()) / 86400000);
+    return nights > 0 ? nights : 5;
+  }
+  function nightsBetween(ci, co) {
+    var a = parseDateInput(ci), b = parseDateInput(co);
+    if (!a || !b) return 0;
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+  function getBase(slug) {
+    var city = BUNDLE_CITIES[slug];
+    if (city && city.preset && PRESETS[city.preset]) {
+      var p = PRESETS[city.preset];
+      return { hotelMin: p.hotelMin, hotel: p.hotel, hotelMax: p.hotelMax, daily: p.daily, assumed: false };
+    }
+    if (LONGSTAY_ASSUMED[slug]) {
+      var a = LONGSTAY_ASSUMED[slug];
+      return { hotelMin: a.hotelMin, hotel: a.hotel, hotelMax: a.hotelMax, daily: a.daily, assumed: true };
+    }
+    var g = GENERIC_ASSUMED;
+    return { hotelMin: g.hotelMin, hotel: g.hotel, hotelMax: g.hotelMax, daily: g.daily, assumed: true };
+  }
+
+  // Each item's typical estimate — derived from the city base preset × nights × travelers × option.
+  // Per-person items are charged for adults + children only; lap infants (under 2) are free in this estimate.
+  function itemCost(plan, itemKey, option, base, nights, t) {
+    var days = nights + 1;
+    var pax = chargeablePax(t);
+    if (itemKey === "flights") return 0;
+    if (itemKey === "stays") {
+      var stay = base[plan.hotelKey] * nights;
+      if (option === "breakfast") stay += plan.breakfast * pax * nights;
+      return stay;
+    }
+    if (itemKey === "esim") return (option === "localsim" ? 6 : 13) * pax;
+    if (itemKey === "insurance") return (option === "plus" ? 3 : 1.75) * days * pax;
+    if (itemKey === "pickup") return option === "private" ? 38 : 4 * pax;
+    if (itemKey === "tours") return (option === "plus" ? 70 : 25) * pax;
+    if (itemKey === "gocity") return (option === "3day" ? 139 : 99) * pax;
+    return 0;
+  }
+
+  // ------------------------------------------------------------------ //
+  // Affiliate deep-link builders (verified live 2026-12-28/29)
+  // ------------------------------------------------------------------ //
+  function addDays(dateStr, n) {
+    var d = parseDateInput(dateStr);
+    if (!d) return "";
+    d.setDate(d.getDate() + n);
+    return isoDate(d);
+  }
+  function klookAff(siteUrl) { return KLOOK_AFF_BASE + encodeURIComponent(siteUrl); }
+  function klookStayQuery(ctx) {
+    var nights = nightsBetween(ctx.ci, ctx.co);
+    if (nights <= 0) return "";
+    var co = ctx.co;
+    if (nights > KLOOK_MAX_NIGHTS) co = addDays(ctx.ci, KLOOK_MAX_NIGHTS);
+    var klookChildren = ctx.children + ctx.infants;
+    return "check_in=" + ctx.ci + "&check_out=" + co + "&adult_num=" + ctx.adults + "&child_num=" + klookChildren + "&room_num=1";
+  }
+  function klookSearchLink(ctx) {
+    var m = CITY_DEEP[ctx.slug];
+    if (!m || !m.klook) return KLOOK_HOTELS_BASE;
+    var k = m.klook;
+    var q = [];
+    if (k.id) q.push("city_id=" + encodeURIComponent(k.id));
+    q.push("stype=" + encodeURIComponent(k.stype));
+    q.push("svalue=" + encodeURIComponent(k.id || k.svalue));
+    if (k.override) q.push("override=" + encodeURIComponent(k.override));
+    q.push("title=" + encodeURIComponent(k.title));
+    var stayQ = klookStayQuery(ctx);
+    if (stayQ) q.push(stayQ);
+    return klookAff("https://www.klook.com/hotels/searchresult/?" + q.join("&"));
+  }
+  function klookHotelLink(hotelUrl, ctx) {
+    var stayQ = klookStayQuery(ctx);
+    if (!stayQ) return klookAff(hotelUrl);
+    return klookAff(hotelUrl + (hotelUrl.indexOf("?") === -1 ? "?" : "&") + stayQ);
+  }
+  function kiwiLink(ctx) {
+    var m = CITY_DEEP[ctx.slug];
+    if (!m || !m.air || !ctx.origin || !ctx.ci) return KIWI_FALLBACK;
+    var deep = "https://www.kiwi.com/deep?from=" + encodeURIComponent(ctx.origin) + "&to=" + encodeURIComponent(m.air) + "&departure=" + ctx.ci;
+    if (ctx.trip === "roundtrip") deep += "&return=" + ctx.co;
+    deep += "&adults=" + ctx.adults + "&children=" + ctx.children + "&infants=" + ctx.infants + "&lang=en";
+    return "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=" + encodeURIComponent(deep);
+  }
+  function airaloLink(slug) {
+    var m = CITY_DEEP[slug];
+    if (!m || !m.airalo) return AIRALO_BASE;
+    return AIRALO_BASE + "?u=" + encodeURIComponent("https://www.airalo.com/" + m.airalo);
+  }
+  function pickupLink(slug) {
+    var m = CITY_DEEP[slug];
+    if (!m || !m.wp) return WP_BASE;
+    return WP_BASE + "?u=" + encodeURIComponent("https://www.welcomepickups.com/" + m.wp + "/");
+  }
+  function tiqetsLink(slug) {
+    var m = CITY_DEEP[slug];
+    if (!m || !m.tiqets) return TIQETS_BASE;
+    return TIQETS_BASE + "?u=" + encodeURIComponent("https://www.tiqets.com/en/" + m.tiqets + "/");
+  }
+  function gocityLink(slug) {
+    var m = CITY_DEEP[slug];
+    if (!m || !m.gocity) return GOCITY_BASE;
+    return GOCITY_BASE + "?u=" + encodeURIComponent("https://gocity.com/en/" + m.gocity);
+  }
+  function pickFor(planId, slug, key) {
+    if (slug !== "da-nang") return null;
+    var b = DA_NANG_PICKS[planId];
+    return b && b[key] ? b[key] : null;
+  }
+  function itemLinks(key, planId, slug, ctx) {
+    if (key === "flights") return [{ label: "Check flights on Kiwi.com →", url: kiwiLink(ctx), partner: "kiwi", aria: "Check flights on Kiwi.com" }];
+    if (key === "stays") {
+      var pick = pickFor(planId, slug, "stays");
+      if (pick && pick.url) return [{ label: "Check Klook Hotels →", url: klookHotelLink(pick.url, ctx), partner: "klookhotels", aria: "Check " + pick.name + " on Klook Hotels" }];
+      return [{ label: "Check Klook Hotels →", url: klookSearchLink(ctx), partner: "klookhotels", aria: "Check Klook Hotels" }];
+    }
+    if (key === "esim") return [{ label: "Check Airalo eSIMs →", url: airaloLink(slug), partner: "airalo", aria: "Check Airalo eSIMs" }];
+    if (key === "insurance") return [{ label: "Check SafetyWing →", url: SAFETYWING_URL, partner: "safetywing", aria: "Check SafetyWing insurance" }];
+    if (key === "pickup") return [{ label: "Check Welcome Pickups →", url: pickupLink(slug), partner: "welcomepickups", aria: "Check Welcome Pickups airport transfers" }];
+    if (key === "tours") {
+      var pickT = pickFor(planId, slug, "tours");
+      var kUrl = pickT && pickT.url ? klookAff(pickT.url) : KLOOK_TOURS_BASE;
+      return [
+        { label: "Check Klook tours →", url: kUrl, partner: "klook", aria: "Check Klook tours" },
+        { label: "Check Tiqets tickets →", url: tiqetsLink(slug), partner: "tiqets", aria: "Check Tiqets attraction tickets" }
+      ];
+    }
+    if (key === "gocity") return [{ label: "Check Go City passes →", url: gocityLink(slug), partner: "gocity", aria: "Check Go City passes" }];
+    return [];
+  }
+
+  function closestEl(el, cls) {
+    while (el && el !== document) {
+      if (el.classList && el.classList.contains(cls)) return el;
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function buildPlans() {
+    if (!planGrid) return;
+    var html = "";
+    for (var i = 0; i < PLANS.length; i++) {
+      var b = PLANS[i];
+      var st0 = planState[b.id];
+      html += '<article class="plan-card' + (state.plan === b.id ? ' is-selected' : '') + '" data-plan="' + b.id + '">';
+      html += '<span class="b-tag">' + escHtml(b.tag) + '</span>';
+      html += '<h3>' + escHtml(b.name) + '</h3>';
+      html += '<p class="b-blurb">' + escHtml(b.blurb) + '</p>';
+      html += '<div class="b-total">';
+      html += '<span class="b-total-label">Estimated total, flights not included</span>';
+      html += '<span class="b-total-value notranslate" translate="no" data-total>—</span>';
+      html += '<span class="b-total-note">Typical estimate · not a live quote</span>';
+      html += '<span class="b-total-sub" data-total-sub></span>';
+      html += '</div>';
+      html += '<button type="button" class="plan-pick" data-pick-plan="' + b.id + '" aria-pressed="' + (state.plan === b.id ? 'true' : 'false') + '">' + (state.plan === b.id ? 'Selected plan' : 'Use this plan') + '</button>';
+      html += '<ul class="b-items">';
+      for (var j = 0; j < PLAN_ITEMS.length; j++) {
+        var it = PLAN_ITEMS[j];
+        var on = !!st0.enabled[it.key];
+        var opt = st0.options[it.key];
+        html += '<li class="b-item' + (on ? '' : ' is-off') + '" data-item="' + it.key + '"' + (it.gocityOnly ? ' data-gocity-only hidden' : '') + '>';
+        html += '<div class="bi-top">';
+        html += '<label class="bi-check"><input type="checkbox" data-role="include"' + (on ? ' checked' : '') + '><span class="bi-name"><span class="bi-ico" aria-hidden="true">' + it.icon + '</span>' + escHtml(it.label) + ' <em>· ' + escHtml(it.partner) + '</em></span></label>';
+        for (var l = 0; l < it.links.length; l++) {
+          var lk = it.links[l];
+          html += '<button type="button" class="bi-open" data-partner="' + lk.partner + '" data-deeplink="' + escHtml(lk.url) + '" aria-label="' + escHtml(lk.aria) + '">' + escHtml(lk.label) + '</button>';
+          html += '<span class="paid-tag" title="Affiliate link">Affiliate link</span>';
+        }
+        html += '</div>';
+        html += '<span class="bi-pick" data-pick hidden></span>';
+        html += '<div class="bi-bottom">';
+        if (it.options && it.options.length) {
+          html += '<span class="bi-opt" role="group" aria-label="' + escHtml(it.label) + ' option">';
+          for (var o = 0; o < it.options.length; o++) {
+            var op = it.options[o];
+            html += '<button type="button" class="bi-opt-btn' + (op.value === opt ? ' is-on' : '') + '" data-opt="' + op.value + '" aria-pressed="' + (op.value === opt ? 'true' : 'false') + '"' + (on ? '' : ' disabled') + '>' + escHtml(op.label) + '</button>';
+          }
+          html += '</span>';
+        }
+        html += '<span class="bi-cost' + (it.noTotal ? ' is-live' : '') + ' notranslate" translate="no" data-cost>—</span>';
+        html += '</div>';
+        html += '</li>';
+      }
+      html += '</ul>';
+      html += '<div class="b-foot">';
+      html += '<a class="b-guide" data-guide href="cities/tokyo.html">Full Tokyo Guide →</a>';
+      html += '<p class="b-excl" data-excl></p>';
+      html += '</div>';
+      html += '</article>';
+    }
+    planGrid.innerHTML = html;
+  }
+
+  if (planGrid) {
+    planGrid.addEventListener("change", function (ev) {
+      var t = ev.target;
+      if (!t || t.getAttribute("data-role") !== "include") return;
+      var li = closestEl(t, "b-item");
+      var card = closestEl(t, "plan-card");
+      if (!li || !card) return;
+      planState[card.getAttribute("data-plan")].enabled[li.getAttribute("data-item")] = !!t.checked;
+      updatePlans();
+    });
+    planGrid.addEventListener("click", function (ev) {
+      var pickBtn = closestEl(ev.target, "plan-pick");
+      if (pickBtn) {
+        var pid = pickBtn.getAttribute("data-pick-plan");
+        if (pid === "budget" || pid === "mid" || pid === "luxury") {
+          state.plan = pid;
+          applyPlanSelection();
+          syncUrl();
+        }
+        return;
+      }
+      var opener = closestEl(ev.target, "bi-open");
+      if (opener) {
+        var dl = opener.getAttribute("data-deeplink");
+        if (dl) {
+          var win = window.open(dl, "_blank", "noopener,noreferrer");
+          if (win) { try { win.opener = null; } catch (err) {} }
+        }
+        return;
+      }
+      var btn = closestEl(ev.target, "bi-opt-btn");
+      if (!btn || btn.disabled) return;
+      var li = closestEl(btn, "b-item");
+      var card = closestEl(btn, "plan-card");
+      if (!li || !card) return;
+      planState[card.getAttribute("data-plan")].options[li.getAttribute("data-item")] = btn.getAttribute("data-opt");
+      updatePlans();
+    });
+  }
+
+  function applyPlanSelection() {
+    if (!planGrid) return;
+    var cards = planGrid.querySelectorAll(".plan-card");
+    for (var i = 0; i < cards.length; i++) {
+      var on = cards[i].getAttribute("data-plan") === state.plan;
+      cards[i].classList.toggle("is-selected", on);
+      var btn = cards[i].querySelector(".plan-pick");
+      if (btn) {
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.textContent = on ? "Selected plan" : "Use this plan";
+      }
+    }
+  }
+
+  // ------------------------------------------------------------------ //
+  // URL fragment state: #v=1&from=HAN&to=TYO&depart=…&return=…&adults=2
+  //   &children=0&infants=0&trip=roundtrip&plan=mid&currency=USD
+  // Stored in the URL fragment (not sent to the server) and in localStorage
+  // as the most recent plan. Canonical stays https://tripallone.com/plan.html.
+  // ------------------------------------------------------------------ //
+  var STORE_PLAN = "tripv9_recent_plan_v1";
+  function currentCurrency() {
+    if (window.TripFX && window.TripFX.getCurrency) { try { return window.TripFX.getCurrency(); } catch (e) {} }
+    try { return localStorage.getItem("tripfx_cur_v1") || "USD"; } catch (e) { return "USD"; }
+  }
+  function destCode() {
+    var slug = destSelect ? destSelect.value : "tokyo";
+    var m = CITY_DEEP[slug];
+    return m && m.air ? m.air : "OTHER";
+  }
+  function buildFragment() {
+    return "#v=1" +
+      "&from=" + encodeURIComponent(originSelect ? originSelect.value : "") +
+      "&to=" + encodeURIComponent(destCode()) +
+      "&depart=" + encodeURIComponent(checkinInput ? checkinInput.value : "") +
+      "&return=" + encodeURIComponent(checkoutInput ? checkoutInput.value : "") +
+      "&adults=" + travelerState.adults +
+      "&children=" + travelerState.children +
+      "&infants=" + travelerState.infants +
+      "&trip=" + encodeURIComponent(getTripType()) +
+      "&plan=" + encodeURIComponent(state.plan) +
+      "&currency=" + encodeURIComponent(currentCurrency());
+  }
+  function syncUrl() {
+    var frag = buildFragment();
+    if (window.history && history.replaceState) {
+      try { history.replaceState(null, "", location.pathname + location.search + frag); } catch (err) {}
+    }
+    try { localStorage.setItem(STORE_PLAN, frag); } catch (err) {}
+  }
+  function parsePairs(s) {
+    var out = {};
+    var parts = String(s || "").split("&");
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      var eq = parts[i].indexOf("=");
+      if (eq === -1) continue;
+      try { out[decodeURIComponent(parts[i].slice(0, eq))] = decodeURIComponent(parts[i].slice(eq + 1).replace(/\+/g, " ")); } catch (err) {}
+    }
+    return out;
+  }
+  function hasSelectOption(sel, val) {
+    if (!sel) return false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === val) return true;
+    return false;
+  }
+  function applyParams(p) {
+    if (!p) return null;
+    if (p.from !== undefined && hasSelectOption(originSelect, p.from)) originSelect.value = p.from;
+    var slug = null;
+    if (p.to !== undefined) {
+      var to = String(p.to).toUpperCase();
+      slug = AIR_TO_SLUG[to] || (to === "OTHER" ? "other" : null);
+    }
+    if (!slug && p.city && hasSelectOption(destSelect, p.city)) slug = p.city;
+    if (slug && hasSelectOption(destSelect, slug)) destSelect.value = slug;
+    if (p.depart && parseDateInput(p.depart) && checkinInput) checkinInput.value = p.depart;
+    else if (p["in"] && parseDateInput(p["in"]) && checkinInput) checkinInput.value = p["in"];
+    if (p["return"] && parseDateInput(p["return"]) && checkoutInput) checkoutInput.value = p["return"];
+    else if (p.out && parseDateInput(p.out) && checkoutInput) checkoutInput.value = p.out;
+    if (p.trip === "roundtrip" || p.trip === "oneway") setTripType(p.trip);
+    if (p.adults !== undefined || p.children !== undefined || p.infants !== undefined) {
+      travelerState = sanitizeTravelers({
+        adults: p.adults !== undefined ? p.adults : travelerState.adults,
+        children: p.children !== undefined ? p.children : travelerState.children,
+        infants: p.infants !== undefined ? p.infants : travelerState.infants
+      });
+    } else if (p.guests !== undefined) {
+      travelerState = sanitizeTravelers({ adults: p.guests, children: 0, infants: 0 });
+    }
+    if (p.plan === "budget" || p.plan === "mid" || p.plan === "luxury") state.plan = p.plan;
+    return p.currency || null;
+  }
+  function loadState() {
+    var raw = String(location.hash || "");
+    var wantCur = null;
+    if (raw.indexOf("#v=1") === 0) {
+      wantCur = applyParams(parsePairs(raw.slice(1)));
+    } else if (raw && raw !== "#budget") {
+      // unparsed anchor → ignore
+    }
+    if (!wantCur) {
+      var qs = String(location.search || "").replace(/^\?/, "");
+      if (qs) {
+        var qp = parsePairs(qs);
+        if (qp.from !== undefined || qp.city !== undefined || qp["in"] !== undefined || qp.out !== undefined || qp.guests !== undefined || qp.adults !== undefined) {
+          wantCur = applyParams(qp);
+        }
+      }
+    }
+    if (!wantCur) {
+      var saved = null;
+      try { saved = localStorage.getItem(STORE_PLAN); } catch (e) {}
+      if (saved && saved.indexOf("#v=1") === 0) wantCur = applyParams(parsePairs(saved.slice(1)));
+    }
+    return wantCur;
+  }
+
+  function updatePlans() {
+    if (!planGrid) return;
+    var slug = destSelect ? destSelect.value : "tokyo";
+    var city = BUNDLE_CITIES[slug] || null;
+    var nights = syncTripDates();
+    var pax = travelerState;
+    var base = getBase(slug);
+    var guestLabel = travelersSummary(pax);
+    var days = nights + 1;
+    var tripType = getTripType();
+    var originOpt = originSelect && originSelect.options[originSelect.selectedIndex];
+    var originLabel = originOpt && originOpt.value ? originOpt.textContent : "Any origin";
+    var ctx = {
+      origin: originSelect ? originSelect.value : "HAN",
+      trip: tripType, slug: slug,
+      ci: checkinInput ? checkinInput.value : "",
+      co: checkoutInput ? checkoutInput.value : "",
+      guests: travelerTotal(pax), adults: pax.adults, children: pax.children, infants: pax.infants
+    };
+    if (datesBlock) datesBlock.classList.toggle("is-oneway", tripType === "oneway");
+    if (checkoutLabelEl) checkoutLabelEl.textContent = tripType === "oneway" ? "Stay check-out" : "Check-out";
+    if (checkoutNoteEl) {
+      checkoutNoteEl.hidden = tripType !== "oneway";
+      checkoutNoteEl.textContent = "One-way — no return flight date · this is your stay check-out";
+    }
+    var stayNights = nightsBetween(ctx.ci, ctx.co);
+    if (planKlook) {
+      if (stayNights > KLOOK_MAX_NIGHTS) {
+        planKlook.hidden = false;
+        planKlook.textContent = "Klook Hotels accepts stays up to " + KLOOK_MAX_NIGHTS + " nights — its link pre-fills " + ctx.ci + " → " + addDays(ctx.ci, KLOOK_MAX_NIGHTS) + " (the first " + KLOOK_MAX_NIGHTS + " nights). Split a longer stay or change the dates on Klook.";
+      } else {
+        planKlook.hidden = true;
+        planKlook.textContent = "";
+      }
+    }
+    var summaryCity = city ? city.name : "Other destination";
+    var isGocityCity = !!(city && GOCITY_CITIES[slug]);
+    var india = !!(city && INDIA_AIRALO_CITIES[slug]);
+
+    var summary = summaryCity + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + guestLabel +
+      " · From " + originLabel + " · " + (tripType === "oneway" ? "One-way" : "Round-trip");
+    if (tripSummary) tripSummary.textContent = summary;
+    if (planSub) planSub.textContent = summary + " — pick a plan, then customize any item inside.";
+    if (planIndia) planIndia.hidden = !india;
+    if (planAssumed) {
+      if (base.assumed) {
+        planAssumed.hidden = false;
+        planAssumed.innerHTML = "No preset for " + escHtml(summaryCity) + " yet — this plan uses a general long-stay planning assumption (stay " + amtSpan(base.hotelMin, "round") + "–" + amtSpan(base.hotelMax, "round") + "/night, " + amtSpan(base.daily, "round") + "/person/day). Check current prices before booking.";
+      } else {
+        planAssumed.hidden = true;
+        planAssumed.textContent = "";
+      }
+    }
+    if (topKiwi) {
+      topKiwi.setAttribute("href", kiwiLink(ctx));
+      topKiwi.setAttribute("data-deeplink", kiwiLink(ctx));
+    }
+
+    var cards = planGrid.querySelectorAll(".plan-card");
+    for (var c = 0; c < cards.length; c++) {
+      var card = cards[c];
+      var b = PLANS[c];
+      var st = planState[b.id];
+      var total = 0, included = 0;
+      var items = card.querySelectorAll(".b-item");
+      for (var i = 0; i < items.length; i++) {
+        var li = items[i];
+        var key = li.getAttribute("data-item");
+        var it = null;
+        for (var m = 0; m < PLAN_ITEMS.length; m++) if (PLAN_ITEMS[m].key === key) it = PLAN_ITEMS[m];
+        if (!it) continue;
+        var visible = !it.gocityOnly || isGocityCity;
+        li.hidden = !visible;
+        var on = visible && !!st.enabled[key];
+        li.classList.toggle("is-off", !on);
+        var chk = li.querySelector('input[data-role="include"]');
+        if (chk) chk.checked = !!st.enabled[key];
+        var optBtns = li.querySelectorAll(".bi-opt-btn");
+        for (var k = 0; k < optBtns.length; k++) {
+          var isOn = optBtns[k].getAttribute("data-opt") === st.options[key];
+          optBtns[k].classList.toggle("is-on", isOn);
+          optBtns[k].setAttribute("aria-pressed", isOn ? "true" : "false");
+          optBtns[k].disabled = !on;
+        }
+        var noTotal = !!it.noTotal;
+        var cost = on && !noTotal ? itemCost(b, key, st.options[key], base, nights, pax) : 0;
+        var costEl = li.querySelector("[data-cost]");
+        if (costEl) {
+          if (!on) { costEl.textContent = "Not included"; costEl.removeAttribute("data-usd"); }
+          else if (noTotal) { costEl.textContent = "Live fare on Kiwi.com — not included in total"; costEl.removeAttribute("data-usd"); }
+          else { costEl.textContent = usd(cost); costEl.setAttribute("data-usd", String(cost)); }
+        }
+        if (on) { total += cost; included += 1; }
+        var itemLks = itemLinks(key, b.id, slug, ctx);
+        var openBtns = li.querySelectorAll(".bi-open");
+        for (var a = 0; a < openBtns.length; a++) {
+          var l2 = itemLks[a];
+          if (!l2) continue;
+          openBtns[a].setAttribute("data-deeplink", l2.url);
+          openBtns[a].setAttribute("data-partner", l2.partner);
+          openBtns[a].setAttribute("aria-label", l2.aria);
+          openBtns[a].textContent = l2.label;
+        }
+        var pickEl = li.querySelector("[data-pick]");
+        var pick = pickFor(b.id, slug, key);
+        if (pickEl) {
+          if (pick) {
+            pickEl.hidden = false;
+            pickEl.innerHTML = escHtml(pick.name) + " <em>· " + escHtml(pick.note) + "</em><span class=\"cur\">" + escHtml(CURATED_LABEL) + "</span>";
+          } else {
+            pickEl.hidden = true;
+            pickEl.textContent = "";
+          }
+        }
+      }
+      var totalEl = card.querySelector("[data-total]");
+      if (totalEl) { totalEl.textContent = usd(total); totalEl.setAttribute("data-usd", String(total)); }
+      var subEl = card.querySelector("[data-total-sub]");
+      if (subEl) subEl.textContent = guestLabel + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + included + " of " + (isGocityCity ? 7 : 6) + " items included";
+      var guide = card.querySelector("[data-guide]");
+      if (guide) {
+        if (city) {
+          guide.hidden = false;
+          guide.href = "cities/" + city.slug + ".html";
+          guide.textContent = "Full " + city.name + " Guide →";
+        } else {
+          guide.hidden = true;
+        }
+      }
+      var excl = card.querySelector("[data-excl]");
+      if (excl) excl.innerHTML = "Excl. flights, meals &amp; local transport — typical estimate " + amtSpan(base.daily, "round") + "/person/day (" + days + " days).";
+    }
+    syncUrl();
+  }
+
+  // ------------------------------------------------------------------ //
+  // Refine your budget — Trip budget calculator (absorbs the v8 calculator)
+  // ------------------------------------------------------------------ //
+  var currentPreset = "tokyo";
+  function num(id, fallback, min, max) {
+    var el = document.getElementById(id);
+    if (!el) return fallback;
+    var v = parseFloat(el.value);
+    if (!isFinite(v)) return fallback;
+    if (typeof min === "number" && v < min) v = min;
+    if (typeof max === "number" && v > max) v = max;
+    return v;
+  }
+  function setVal(id, v) { var el = document.getElementById(id); if (el) el.value = v; }
+  function markPresetButton(key) {
+    var btns = document.querySelectorAll(".preset");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-city") === key;
+      btns[i].classList.toggle("active", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function setPresetInfo(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    setHtml("presetInfo",
+      escHtml(p.name) + " · Typical hotel: " + amtSpan(p.hotelMin, "round") + "–" + amtSpan(p.hotelMax, "round") +
+      " / night (typical estimate) · Suggested trip: " + p.days + " days" +
+      " · Daily spending: " + amtSpan(p.daily, "round") + " / person");
+  }
+  function setPresetInfoNull(slug) {
+    var city = BUNDLE_CITIES[slug];
+    setHtml("presetInfo", escHtml(city ? city.name : "Other destination") +
+      " · No preset published yet — enter your own hotel and daily spending numbers (typical estimate, not a quote).");
+  }
+  function syncCalcFromTrip() {
+    var nights = nightsBetween(checkinInput ? checkinInput.value : "", checkoutInput ? checkoutInput.value : "");
+    if (nights > 0) setVal("calcNights", nights);
+    setVal("calcTravelers", chargeablePax(travelerState));
+    var slug = destSelect ? destSelect.value : "tokyo";
+    var key = CITY_PRESET[slug] || null;
+    if (key && PRESETS[key]) {
+      currentPreset = key;
+      setVal("hotelPerNight", PRESETS[key].hotel);
+      setVal("dailySpend", PRESETS[key].daily);
+      markPresetButton(key);
+      setPresetInfo(key);
+    } else {
+      currentPreset = null;
+      markPresetButton(null);
+      setPresetInfoNull(slug);
+    }
+    calculate();
+  }
+  function calculate() {
+    var nights = Math.max(1, Math.round(num("calcNights", 5, 1, 365)));
+    var travelers = num("calcTravelers", 2, 1, 10);
+    var rooms = Math.max(1, Math.round(num("calcRooms", 1, 1, 10)));
+    var hotel = num("hotelPerNight", 190, 0, 5000);
+    var daily = num("dailySpend", 90, 0, 2000);
+    var fx = num("fxFeePct", 3, 0, 10);
+    var alt = num("altFeePct", 0.6, 0, 5);
+    var insDay = num("insPerDay", 1.75, 0, 20);
+
+    var days = nights + 1;
+    var hotelCost = nights * rooms * hotel;
+    var dailyCost = days * travelers * daily;
+    var tripSpend = hotelCost + dailyCost;
+    var fxCost = tripSpend * fx / 100;
+    var altCost = tripSpend * alt / 100;
+    var savings = Math.max(0, fxCost - altCost);
+    var insurance = days * travelers * insDay;
+    var total = tripSpend + altCost + insurance;
+
+    setMoney("outTripSpend", tripSpend);
+    setText("outTripSpendNote", nights + (nights === 1 ? " night" : " nights") + " × " + rooms + (rooms === 1 ? " room" : " rooms") + " + " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + (travelers === 1 ? " traveler" : " travelers"));
+    setMoney("outFxCost", fxCost);
+    setHtml("outFxNote", pct(fx) + " of " + amtSpan(tripSpend, "exact"));
+    setMoney("outAltCost", altCost);
+    setText("outAltNote", pct(alt) + " assumed card fee");
+    setMoney("outSavings", savings);
+    setText("outSavingsNote", "Difference between the two fee assumptions");
+    setMoney("outInsurance", insurance);
+    setHtml("outInsNote", days + (days === 1 ? " day" : " days") + " × " + travelers + (travelers === 1 ? " traveler" : " travelers") + " × " + amtSpan(insDay, "exact") + "/day");
+    setMoney("outTotal", total);
+    setText("outTotalNote", "Trip spend + alternative card fee + insurance");
+
+    var breakdown = document.getElementById("breakdown");
+    if (breakdown) {
+      breakdown.innerHTML =
+        "<li>Hotel: " + nights + " " + (nights === 1 ? "night" : "nights") + " × " + rooms + " " + (rooms === 1 ? "room" : "rooms") + " × " + amtSpan(hotel, "exact") + " = " + amtSpan(hotelCost, "exact") + "</li>" +
+        "<li>Daily spending: " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + " " + (travelers === 1 ? "traveler" : "travelers") + " × " + amtSpan(daily, "exact") + " = " + amtSpan(dailyCost, "exact") + "</li>" +
+        "<li>Trip spend estimate: " + amtSpan(tripSpend, "exact") + "</li>" +
+        "<li>Typical card FX fee: " + amtSpan(tripSpend, "exact") + " × " + pct(fx) + " = " + amtSpan(fxCost, "exact") + "</li>" +
+        "<li>Alternative card fee: " + amtSpan(tripSpend, "exact") + " × " + pct(alt) + " = " + amtSpan(altCost, "exact") + " (saving " + amtSpan(savings, "exact") + ")</li>" +
+        "<li>Insurance: " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + " " + (travelers === 1 ? "traveler" : "travelers") + " × " + amtSpan(insDay, "exact") + " = " + amtSpan(insurance, "exact") + "</li>";
+    }
+  }
+
+  var presetButtons = document.querySelectorAll(".preset");
+  for (var pb = 0; pb < presetButtons.length; pb++) {
+    presetButtons[pb].addEventListener("click", function () {
+      var key = this.getAttribute("data-city");
+      var p = PRESETS[key];
+      if (!p) return;
+      currentPreset = key;
+      setVal("hotelPerNight", p.hotel);
+      setVal("dailySpend", p.daily);
+      setVal("calcNights", p.nights);
+      markPresetButton(key);
+      setPresetInfo(key);
+      calculate();
+    });
+  }
+  var calcInputs = document.querySelectorAll("#refineBox input");
+  for (var ci2 = 0; ci2 < calcInputs.length; ci2++) {
+    calcInputs[ci2].addEventListener("input", calculate);
+    calcInputs[ci2].addEventListener("change", calculate);
+  }
+
+  // ------------------------------------------------------------------ //
+  // Events
+  // ------------------------------------------------------------------ //
+  function updateTrip() {
+    updatePlans();
+  }
+  if (searchForm) {
+    searchForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      syncTripDates();
+      renderTravelers();
+      updateTrip();
+      syncCalcFromTrip();
+      var plans = document.getElementById("plans");
+      if (plans) plans.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  if (destSelect) destSelect.addEventListener("change", function () { updateTrip(); syncCalcFromTrip(); });
+  if (originSelect) originSelect.addEventListener("change", updateTrip);
+  for (var tr = 0; tr < tripRadios.length; tr++) tripRadios[tr].addEventListener("change", function () {
+    setTripType(getTripType());
+    updateTrip();
+  });
+  if (checkinInput) checkinInput.addEventListener("change", function () { updateTrip(); syncCalcFromTrip(); });
+  if (checkoutInput) checkoutInput.addEventListener("change", function () { updateTrip(); syncCalcFromTrip(); });
+
+  if (guestToggle) guestToggle.addEventListener("click", function () { setGuestPanel(guestPanel ? guestPanel.hidden : false); });
+  if (guestDoneBtn) guestDoneBtn.addEventListener("click", function () { setGuestPanel(false); if (guestToggle) guestToggle.focus(); });
+  if (guestPanel) guestPanel.addEventListener("click", function (ev) {
+    var btn = closestEl(ev.target, "gp-btn");
+    if (!btn || btn.disabled) return;
+    var grp = btn.getAttribute("data-step");
+    var delta = parseInt(btn.getAttribute("data-delta"), 10) || 0;
+    if (!TRAVELER_LIMITS[grp] || !delta) return;
+    travelerState[grp] = travelerState[grp] + delta;
+    renderTravelers();
+    updateTrip();
+    syncCalcFromTrip();
+  });
+  document.addEventListener("click", function (ev) {
+    if (!guestPanel || guestPanel.hidden) return;
+    if (guestPanel.contains(ev.target) || (guestToggle && guestToggle.contains(ev.target))) return;
+    setGuestPanel(false);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape" || !guestPanel || guestPanel.hidden) return;
+    setGuestPanel(false);
+    if (guestToggle) guestToggle.focus();
+  });
+
+  function setSearchOpen(open) {
+    if (!searchWidget) return;
+    searchWidget.hidden = !open;
+    if (editSearchBtn) editSearchBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (editSearchBtn) editSearchBtn.addEventListener("click", function () { setSearchOpen(searchWidget ? searchWidget.hidden : false); });
+  setSearchOpen(window.matchMedia ? window.matchMedia("(min-width: 960px)").matches : true);
+
+  // Copy trip link
+  var copyTimer = null;
+  function showCopyStatus(ok) {
+    if (!copyStatusEl) return;
+    copyStatusEl.textContent = ok ? "Copied!" : "Copy failed — copy the address bar link instead";
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { copyStatusEl.textContent = ""; }, 2400);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  if (copyTripBtn) {
+    copyTripBtn.addEventListener("click", function () {
+      copyText(location.origin + location.pathname + buildFragment()).then(showCopyStatus);
+    });
+  }
+
+  document.addEventListener("tripfx:change", function () {
+    updatePlans();
+    if (currentPreset) setPresetInfo(currentPreset);
+    calculate();
+  });
+
+  // ------------------------------------------------------------------ //
+  // Init
+  // ------------------------------------------------------------------ //
+  var initialHash = String(location.hash || "");
+  var wantCurrency = loadState();
+  renderTravelers();
+  buildPlans();
+  updateTrip();
+  syncCalcFromTrip();
+
+  // Opening plan.html#budget (e.g. from the old /#calculator anchor) expands the calculator.
+  if (initialHash === "#budget" && refineBox) {
+    refineBox.open = true;
+    try { refineBox.scrollIntoView(); } catch (e) {}
+  }
+
+  // Same-page hash changes (e.g. pasting another plan.html#v=1… link, back/forward)
+  window.addEventListener("hashchange", function () {
+    var h = String(location.hash || "");
+    if (h.indexOf("#v=1") !== 0) return;
+    if (h === buildFragment()) return;
+    var cur = applyParams(parsePairs(h.slice(1)));
+    renderTravelers();
+    applyPlanSelection();
+    updateTrip();
+    syncCalcFromTrip();
+    if (cur) {
+      wantCurrency = cur;
+      applyFragmentCurrency();
+    }
+  });
+
+  // Apply the currency carried in the fragment once TripFX has initialised.
+  function applyFragmentCurrency() {
+    if (!wantCurrency || !window.TripFX || !window.TripFX.currencies) return;
+    var ok = false;
+    for (var i = 0; i < window.TripFX.currencies.length; i++) if (window.TripFX.currencies[i].code === wantCurrency) ok = true;
+    if (ok && window.TripFX.getCurrency() !== wantCurrency) window.TripFX.setCurrency(wantCurrency);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyFragmentCurrency);
+  } else {
+    applyFragmentCurrency();
+  }
+  window.addEventListener("load", applyFragmentCurrency);
+})();
+
+</script>
+</body>
+</html>
