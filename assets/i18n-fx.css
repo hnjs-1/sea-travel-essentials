@@ -96,8 +96,8 @@ body > .skiptranslate{display:none!important;}
   .hdr-tools{gap:5px;}
   .tfx-btn{font-size:.72rem;padding:6px 9px;min-height:32px;gap:4px;}
   .tfx-btn .tfx-caret{font-size:.58rem;}
-  .tfx-menu{width:232px;max-height:min(66vh,400px);}
-  .tfx-menu.tfx-menu-lang{width:220px;}
+  .tfx-menu{width:252px;max-width:calc(100vw - 24px);max-height:min(66vh,400px);}
+  .tfx-menu.tfx-menu-lang{width:240px;}
   .tfx-opt{font-size:.82rem;padding:8px 9px;}
   .tfx-search{font-size:16px;padding:8px 9px;} /* 16px stops iOS zoom on focus */
   .topbar-side{gap:6px 8px;}
@@ -112,6 +112,6 @@ body > .skiptranslate{display:none!important;}
 @media (max-width:400px){
   .tfx-btn{font-size:.69rem;padding:6px 8px;}
   .tfx-opt-sym{min-width:28px;}
-  .tfx-menu{width:216px;}
-  .tfx-menu.tfx-menu-lang{width:206px;}
+  .tfx-menu{width:238px;}
+  .tfx-menu.tfx-menu-lang{width:226px;}
 }
