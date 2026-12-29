@@ -58,8 +58,6 @@
   .crumbs .sep{margin:0 6px;color:#9CA3AF;}
   .eyebrow{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:4px 12px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
   .hero h1{margin:13px 0 10px;font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.12;letter-spacing:-.015em;text-shadow:0 2px 20px rgba(0,0,0,.3);}
-  .hero-disclosure{display:inline-block;background:rgba(255,241,242,.10);border:1px solid rgba(254,205,211,.35);border-radius:10px;padding:6px 10px;font-size:.78rem;color:#FFF1F2;max-width:80ch;margin:0 0 10px;}
-  .hero-disclosure strong{color:#FECDD3;}
   .hero .lead{margin:0;max-width:72ch;color:#E5E7EB;font-size:.95rem;}
 
   /* Hero bar: chips + quick nav on paper */
@@ -95,6 +93,8 @@
   .card .partner{font-size:.8rem;color:var(--muted);margin:0 0 10px;}
   .card p{margin:0 0 10px;font-size:.9rem;}
   .card .suits{margin:0 0 12px;font-size:.94rem;font-weight:600;color:var(--ink);}
+  .card .city-note{margin:0 0 14px;font-size:.92rem;color:var(--ink);line-height:1.55;}
+  .compare-all{margin:12px 0 0;padding:10px 14px;background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:12px;font-size:.88rem;}
   .card ul{margin:0 0 12px;padding-left:18px;font-size:.86rem;color:var(--muted);}
   .card li{margin-bottom:4px;}
   .card .actions{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;}
@@ -108,9 +108,6 @@
   .btn:hover,.btn:focus{background:var(--accent-hover);border-color:var(--accent-hover);}
   .paid-note{display:block;font-size:.72rem;color:var(--muted);margin-top:6px;}
   .policy-note{margin:0 0 10px;font-size:.8rem;color:var(--neutral);background:var(--neutral-bg);border:1px solid var(--neutral-line);border-radius:10px;padding:8px 10px;line-height:1.45;}
-  .soon{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--muted);background:#eef1f2;border:1px dashed #b8c4c9;border-radius:999px;padding:9px 14px;min-height:42px;}
-  .soon .dot{font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;background:#e0e6e8;border-radius:999px;padding:2px 8px;color:#4a5961;}
-  .card.is-soon{border-style:dashed;box-shadow:none;}
   .availability{margin:12px 0 0;font-size:.84rem;color:var(--neutral);background:var(--neutral-bg);border:1px solid var(--neutral-line);border-radius:12px;padding:9px 12px;}
   .callout{background:var(--neutral-bg);border:1px solid var(--neutral-line);border-radius:16px;padding:16px 18px;margin:14px 0;}
   .callout table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0;}
@@ -136,6 +133,8 @@
   .hub-links a:hover,.hub-links a:focus{background:#FCE7EA;}
   footer{background:#111827;color:#D1D5DB;padding:30px 0 38px;font-size:.82rem;margin-top:30px;}
   .foot-brand{font-family:var(--serif);font-size:1.2rem;color:#fff;font-weight:700;margin:0 0 12px;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.84rem;font-weight:700;}
+  .foot-links a{color:#fff;text-decoration:underline;text-underline-offset:2px;}
   .foot-title{color:#fff;font-size:1.02rem;font-weight:700;margin:0 0 8px;font-family:var(--serif);}
   footer p{margin:0 0 10px;}
   footer .fine{color:#9CA3AF;font-size:.76rem;}
@@ -176,7 +175,6 @@
       </nav>
       <span class="eyebrow">Paris · France · High-ticket short trip</span>
       <h1>Paris Arrival &amp; Travel Essentials: What to Book Before You Go</h1>
-      <p class="hero-disclosure"><strong>Disclosure:</strong> This site contains affiliate links. We may earn a commission if you make a purchase through these links.</p>
       <p class="lead">Paris is one of the most booked cities in the world — and the place where small booking mistakes cost the most. This page compares arrival transport from Charles de Gaulle and Orly, eSIM data, travel insurance, and museum tickets versus city passes, all with current prices to check before you commit.</p>
     </div>
   </div>
@@ -234,25 +232,14 @@
           <span class="tag">Airport Pickup</span>
           <h3>Airport pickup &amp; transfers</h3>
           <p class="partner">Partner: Welcome Pickups</p>
-          <p class="suits">Suits travelers who prefer a pre-arranged airport transfer; go local instead if public transport or licensed taxis better suit your budget. Check current price.</p>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Book a private airport pickup or city transfer in advance — Welcome Pickups lists 374 destinations worldwide (per welcomepickups.com), including major cities in Europe, Asia and beyond. Useful after a long flight.</p>
-              <ul>
-              <li>Price agreed before you land — compare with taxi and rail options</li>
-              <li>Check meet-and-greet, waiting time and cancellation terms</li>
-              <li>Confirm the pickup point (terminal, exit, hotel) before booking</li>
-              </ul>
-            </div>
-          </details>
+          <p class="city-note">CDG (RER B) and Orly (Orlyval and Orlybus) both have rail links — a private transfer removes the Metro stairs and ticket machines when you have heavy bags or a late landing.</p>
           <div class="actions">
             <a class="btn" href="https://tpx.lt/uKSuD7Lr" data-partner="welcomepickups" target="_blank" rel="sponsored noopener noreferrer">See Welcome Pickups →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check vehicle, luggage &amp; cancellation terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
       </div>
-      <p class="note-line">→ <a href="../index.html#compare">Compare Paris travel essentials on the hub</a></p>
+      <p class="note-line compare-all">→ <a href="../index.html#compare">Compare all partners, key terms and trade-offs on the hub</a></p>
     </section>
 
     <section class="city-section" id="esim" aria-labelledby="esim-title">
@@ -275,21 +262,10 @@
           <span class="tag">eSIM Data</span>
           <h3>Travel data in one tap</h3>
           <p class="partner">Partner: Airalo</p>
-          <p class="suits">Suits travelers who want convenient mobile data on arrival; go local instead if you need a local phone number or more data for an extended stay. Check current price.</p>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Digital eSIM plans for Japan, Singapore, the UK, Europe, the US, Vietnam, Thailand and much of the world. Install before you fly if your phone is unlocked and eSIM-compatible.</p>
-              <ul>
-              <li>Compare data amount, validity days and speed caps</li>
-              <li>Check hotspot support and whether you need a local number</li>
-              <li>Skip the airport SIM counter queue if the eSIM is installed before you fly</li>
-              </ul>
-            </div>
-          </details>
+          <p class="city-note">A Europe regional eSIM covers France and most neighbours; a France-only plan can be cheaper if Paris is your only stop — check every country on your route is listed.</p>
           <div class="actions">
             <a class="btn" href="https://airalo.tpx.lt/7rplJBSG" data-partner="airalo" target="_blank" rel="sponsored noopener noreferrer">See Airalo eSIMs →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check phone compatibility &amp; current plans</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
       </div>
@@ -316,22 +292,10 @@
           <span class="tag">Travel Insurance</span>
           <h3>Travel medical insurance</h3>
           <p class="partner">Partner: SafetyWing (Nomad Insurance)</p>
-          <p class="suits">Suits travelers seeking flexible travel medical coverage; consider local health insurance instead if you need routine care or long-term residency coverage. Check current price and policy terms.</p>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Subscription-style travel medical insurance bought for a set period — aimed at long-term travelers and digital nomads. Renewal and eligibility depend on the current plan terms.</p>
-              <p class="policy-note" role="note">Open to most nationalities including residents of India (exceptions: under 14 days old or age 70+); coverage starts after leaving your home country. Claims for incidents or symptoms within the first 72 hours of purchase may require supporting documentation confirming when they began. Check policy terms.</p>
-              <ul>
-              <li>Compare medical &amp; evacuation limits and exclusions</li>
-              <li>Check the live premium for your age and dates</li>
-              <li>Read the current policy wording and renewal terms before you buy</li>
-              </ul>
-            </div>
-          </details>
+          <p class="city-note">Schengen visa applicants need travel medical insurance that meets the official minimum rules — check those, then compare evacuation limits, exclusions and how claims are filed.</p>
           <div class="actions">
             <a class="btn" href="https://safetywing.com/nomad-insurance?referenceID=26668066&amp;utm_source=26668066&amp;utm_medium=Ambassador" data-partner="safetywing" target="_blank" rel="sponsored noopener noreferrer">See SafetyWing →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check current policy terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
       </div>
@@ -358,63 +322,30 @@
           <span class="tag">Attraction Tickets</span>
           <h3>Attraction &amp; museum tickets</h3>
           <p class="partner">Partner: Tiqets</p>
-          <p class="suits">Suits travelers who prefer advance attraction bookings; book directly instead if the attraction offers better pricing or more flexible entry conditions. Check current price.</p>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Timed-entry tickets for attractions, museums and tours in cities worldwide — compare single tickets, skip-the-line entry and combo deals for Paris, London, New York, Tokyo and more.</p>
-              <ul>
-              <li>Compare the attraction's own price with reseller prices</li>
-              <li>Check whether a time slot, date change or refund is allowed</li>
-              <li>Look for combo tickets only if you will really visit both</li>
-              </ul>
-            </div>
-          </details>
+          <p class="city-note">Book timed-entry slots for the Louvre, Musée d'Orsay, the Eiffel Tower summit, Versailles and Sainte-Chapelle before they sell out on busy dates.</p>
           <div class="actions">
             <a class="btn" href="https://tiqets.tpx.lt/Yuhv0Ihx" data-partner="tiqets" target="_blank" rel="sponsored noopener noreferrer">See Tiqets →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check entry rules &amp; cancellation terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
         <article class="card" data-partner="gocity">
           <span class="tag">City Passes</span>
           <h3>Multi-attraction city passes</h3>
           <p class="partner">Partner: Go City</p>
-          <p class="suits">Suits travelers who plan to visit several paid attractions; add up the individual ticket prices you would actually use before you buy. Check current price.</p>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>One digital pass for many sights and tours — Go City lists 24 destinations including New York, London, Paris, Singapore, Sydney and Dubai. Works best when you plan to visit several paid attractions.</p>
-              <ul>
-              <li>Add up the individual ticket prices you would actually use</li>
-              <li>Check pass types (all-inclusive vs. pick-your-attractions)</li>
-              <li>Some popular attractions need a reservation — book slots early</li>
-              </ul>
-            </div>
-          </details>
+          <p class="city-note">Go City lists Paris — a multi-attraction pass can pay off if you plan several paid sights in a few days; add up the individual tickets you would use first.</p>
           <div class="actions">
             <a class="btn" href="https://gocity.tpx.lt/H7WqlrEd" data-partner="gocity" target="_blank" rel="sponsored noopener noreferrer">See Go City passes →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check the destination list &amp; pass terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
         <article class="card" data-partner="klook">
           <span class="tag">Tours & Experiences</span>
           <h3>Tours, tickets &amp; experiences</h3>
           <p class="partner">Partner: Klook</p>
-          <p class="suits">Suits travelers who prefer advance bookings; go local instead if direct operators offer better value or more flexible arrangements. Check current price.</p>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Klook for tours, attraction tickets, transfers, day trips and travel experiences across Asia and beyond.</p>
-              <ul>
-              <li>Compare total price incl. fees before booking</li>
-              <li>Check cancellation terms and whether a voucher is instant</li>
-              <li>Prices and availability change — always confirm on the provider's site</li>
-              </ul>
-            </div>
-          </details>
+          <p class="city-note">Klook covers Paris tours and day trips such as Versailles — compare the total price including fees and the cancellation and date-change rules.</p>
           <div class="actions">
             <a class="btn" href="https://www.klook.com/?aid=150630" data-partner="klook" target="_blank" rel="sponsored noopener noreferrer">See Klook →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check current terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
       </div>
@@ -445,56 +376,11 @@
         </table>
         <p class="fine">Typical estimate values from the hub's public hotel-rate survey range (2025–26) and general travel budgets — not live prices. Check current price for your dates before booking.</p>
       </div>
-      <div class="cards">
-        <article class="card is-soon" data-partner="wise">
-          <span class="tag">Money Transfer</span>
-          <h3>Spend &amp; send with fewer fees</h3>
-          <p class="partner">Partner: Wise · link coming soon</p>
-          <p class="suits">Multi-currency account and international transfers at the mid-market rate with an upfront fee.</p>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Multi-currency account and international transfers at the mid-market rate with an upfront fee. Useful for funding a trip without stacking bank fees.</p>
-              <ul>
-              <li>Compare your bank's foreign transaction fee (often around 3%)</li>
-              <li>At ATMs and card machines, pay in the local currency — not your home currency</li>
-              <li>Availability depends on where you live and your eligibility</li>
-              </ul>
-            </div>
-          </details>
-          <div class="actions">
-            <span class="soon" aria-label="Wise link coming soon"><span class="dot">Coming soon</span> Wise link not open yet</span>
-            <span class="paid-note">No tracking link is active for Wise yet — this space will be linked when it opens</span>
-          </div>
-        </article>
-        <article class="card is-soon" data-partner="agoda">
-          <span class="tag">Hotels &amp; Stays</span>
-          <h3>Hotels &amp; stays</h3>
-          <p class="partner">Partner: Agoda · expanding partner — use Klook Hotels live now</p>
-          <p class="suits">Hotels and stays across Asia and beyond — compare the total price including taxes and fees.</p>
-          <details class="terms">
-            <summary>Key terms &amp; notes</summary>
-            <div class="terms-body">
-              <p>Agoda for hotels and stays across Asia and beyond. Compare total price including taxes and fees before booking.</p>
-              <ul>
-              <li>Compare the total price incl. taxes &amp; fees before booking</li>
-              <li>Check the cancellation policy and pay-at-hotel vs. prepay rules</li>
-              <li>Hotel prices swing by season — check current rates on the provider's site</li>
-              </ul>
-            </div>
-          </details>
-          <div class="actions">
-            <span class="soon" aria-label="Agoda link coming soon"><span class="dot">Coming soon</span> Agoda link not open yet</span>
-            <span class="paid-note">Expanding partner — use Klook Hotels live now. No tracking link is active for Agoda yet — this space will be linked when it opens</span>
-          </div>
-        </article>
-      </div>
       <p class="note-line">→ <a href="../index.html#calculator">Open the Trip Cost &amp; Fee Saver calculator with the Paris preset</a></p>
     </section>
 
     <section class="other-guides" id="other-guides" aria-label="Other destination guides">
       <p class="block-title">Explore other destination guides</p>
-      <p class="block-sub">Two tracks: high-ticket short trips and long-stay / digital nomad bases. Every guide follows the same compare-first structure.</p>
       <div class="guide-group">
         <h3>Track 1 · High-ticket short trips</h3>
         <div class="guides">
@@ -524,14 +410,11 @@
 
     <section class="hub-box" id="hub" aria-label="Back to TripAllOne">
       <p class="block-title">Back to TripAllOne</p>
-      <p class="block-sub">The hub compares every partner on one page and includes the trip cost &amp; fee saver calculator with destination presets.</p>
       <div class="hub-links">
         <a href="../index.html">Hub home</a>
         <a href="../index.html#compare">Compare all partners</a>
         <a href="../index.html#calculator">Trip cost &amp; fee saver calculator</a>
-        <a href="../index.html#destinations">Destination estimates</a>
         <a href="../index.html#checklist">6-step pre-departure checklist</a>
-        <a href="../index.html#disclaimer">Disclaimer</a>
       </div>
     </section>
 
@@ -546,6 +429,7 @@
     <p><strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you sign up or make a purchase through them, we may earn a commission at no extra cost to you. All paid links are marked on the page. This never changes the price you pay.</p>
     <p class="fine">Always verify current terms, fees, exchange rates and policy wording on the provider's official website before acting. Hotel ranges, daily spend and calculator results shown here are typical estimate values, not live quotes — check current price before booking. Written for English-speaking international travelers. Last updated: December 2026. <a href="../index.html">Back to TripAllOne</a>.</p>
     <p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Eiffel_Tower_sunset_skyline_(Unsplash).jpg" target="_blank" rel="noopener">Eiffel Tower sunset skyline</a> by Pedro Kümmel, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> — cropped &amp; resized; via Wikimedia Commons.</p>
+    <p class="foot-links"><a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy</a></p>
     <p class="fine">© 2026 TripAllOne</p>
   </div>
 </footer>

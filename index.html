@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://tripallone.com/assets/images/hero.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="800">
-<meta property="og:image:alt" content="Turquoise lagoon between limestone cliffs in Bacuit Bay, El Nido, Palawan, Philippines">
+<meta property="og:image:alt" content="The Matterhorn reflected in Stellisee at sunset, Switzerland">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TripAllOne — One Search. Your Whole Trip.">
 <meta name="twitter:description" content="Flights, stays, eSIM, insurance, transfers &amp; tours — honest tradeoffs, zero hype.">
@@ -92,8 +92,6 @@
   .search-cta{flex:1;appearance:none;-webkit-appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:1rem;font-weight:800;letter-spacing:.01em;border-radius:14px;padding:0 24px;min-height:54px;cursor:pointer;white-space:nowrap;transition:background .15s ease,transform .15s ease;}
   .search-cta:hover,.search-cta:focus-visible{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px);}
   .search-cta:focus-visible{outline:2px solid #fff;outline-offset:2px;}
-  .search-disclosure{margin:10px 2px 0;font-size:.72rem;color:#E5E7EB;line-height:1.4;}
-  .search-disclosure strong{color:#FECDD3;}
 
   /* ---------- Ready-made Trip Bundles (3 mannequin sets) ---------- */
   .bundles{padding:36px 0 4px;scroll-margin-top:12px;}
@@ -150,6 +148,7 @@
   .bi-opt-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
   .bi-opt-btn:disabled{opacity:.45;cursor:not-allowed;}
   .bi-cost{font-size:.74rem;font-weight:800;color:var(--ink);white-space:nowrap;}
+  .bi-cost.is-live{white-space:normal;font-weight:700;color:var(--brand-dark);font-size:.7rem;line-height:1.3;}
   .b-item.is-off .bi-cost{font-weight:600;color:var(--muted);}
   .b-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px;}
   .b-guide{font-size:.84rem;font-weight:800;color:var(--brand-dark);text-decoration:none;}
@@ -210,7 +209,6 @@
   .tradeoff.watch .t-ico{background:#F3F4F6;color:#475569;border:1px solid #DDE1E6;}
   .tradeoff .t-label{font-weight:700;color:var(--ink);white-space:nowrap;}
   .tradeoff .t-text{color:#374151;}
-  .suits-full{margin:0 0 10px;font-size:.82rem;color:var(--muted);}
   details.terms{margin:0 0 16px;border-top:1px solid var(--line);padding-top:12px;}
   details.terms summary{cursor:pointer;font-size:.82rem;font-weight:700;color:var(--brand-dark);list-style:none;display:flex;align-items:center;gap:7px;}
   details.terms summary::-webkit-details-marker{display:none;}
@@ -221,7 +219,9 @@
   .card ul{margin:0 0 12px;padding-left:18px;font-size:.86rem;color:var(--muted);}
   .card li{margin-bottom:4px;}
   .card .actions{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;}
-  .paid-note{display:block;font-size:.72rem;color:var(--muted);margin-top:6px;}
+  .paid-note{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:2px 8px;margin-top:6px;}
+  .paid-tag{display:inline-flex;align-items:center;font-size:.56rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:1px 7px;white-space:nowrap;}
+  .b-item.is-off .paid-tag{display:none;}
   .policy-note{margin:0 0 10px;font-size:.8rem;color:var(--neutral);background:var(--neutral-bg);border:1px solid var(--neutral-line);border-radius:10px;padding:8px 10px;line-height:1.45;}
   .availability{margin:0 0 10px;font-size:.82rem;color:var(--neutral);background:var(--neutral-bg);border:1px solid var(--neutral-line);border-radius:10px;padding:8px 10px;}
   .soon{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--muted);background:#eef1f2;border:1px dashed #b8c4c9;border-radius:999px;padding:9px 14px;min-height:42px;}
@@ -274,6 +274,8 @@
   footer .fine{color:#9CA3AF;font-size:.76rem;}
   footer strong{color:#FECDD3;}
   .foot-brand{font-family:var(--serif);font-size:1.28rem;color:#fff;font-weight:700;margin:0 0 14px;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.84rem;font-weight:700;}
+  .foot-links a{color:#fff;text-decoration:underline;text-underline-offset:2px;}
   .credits{margin:16px 0 0;border-top:1px solid rgba(255,255,255,.14);padding-top:13px;}
   .credits summary{cursor:pointer;color:#E5E7EB;font-weight:700;font-size:.8rem;list-style:none;display:flex;align-items:center;gap:7px;}
   .credits summary::-webkit-details-marker{display:none;}
@@ -326,7 +328,7 @@
 </div>
 
 <header class="hero" id="top">
-  <img class="hero-bg" src="assets/images/hero.jpg" alt="Turquoise lagoon between limestone cliffs in Bacuit Bay, El Nido, Palawan, Philippines" width="1600" height="800" fetchpriority="high">
+  <img class="hero-bg" src="assets/images/hero.jpg" alt="The Matterhorn reflected in Stellisee at sunset, Switzerland" width="1600" height="800" fetchpriority="high">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div class="topbar">
@@ -363,7 +365,7 @@
             <option value="LON">London (LON)</option>
             <option value="PAR">Paris (PAR)</option>
             <option value="NYC">New York (NYC)</option>
-            <option value="ICN">Seoul (ICN)</option>
+            <option value="LAX">Los Angeles (LAX)</option>
             <option value="">Any — choose on partner</option>
           </select>
         </div>
@@ -429,7 +431,6 @@
         </div>
       </form>
     </section>
-    <p class="search-disclosure"><strong>Affiliate disclosure:</strong> Some links in the trip bundles are paid affiliate links — we may earn a commission at no extra cost to you.</p>
   </div>
 </header>
 
@@ -454,7 +455,7 @@
         <span class="share-status" id="copyStatus" role="status" aria-live="polite"></span>
       </div>
       <div class="bundle-grid" id="bundleGrid"></div>
-      <p class="bundles-note">Every set is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. All <strong>Open</strong> buttons are paid/affiliate links. Go City passes are offered only for Singapore, Paris, London &amp; New York.</p>
+      <p class="bundles-note">Every set is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flights are priced live on Kiwi.com and are not included in the estimated total. Paid links are tagged. Go City passes are offered only for Singapore, Paris, London &amp; New York.</p>
     </div>
   </section>
 
@@ -638,7 +639,6 @@
           <details class="terms">
             <summary>Key terms &amp; notes</summary>
             <div class="terms-body">
-              <p class="suits-full">Suits travelers seeking flexible travel medical coverage; consider local health insurance instead if you need routine care or long-term residency coverage. Check current price and policy terms.</p>
               <p>Subscription-style travel medical insurance bought for a set period — aimed at long-term travelers and digital nomads. Renewal and eligibility depend on the current plan terms.</p>
               <p class="policy-note" role="note">Open to most nationalities including residents of India (exceptions: under 14 days old or age 70+); coverage starts after leaving your home country. Claims for incidents or symptoms within the first 72 hours of purchase may require supporting documentation confirming when they began. Check policy terms.</p>
               <ul>
@@ -650,7 +650,7 @@
           </details>
           <div class="actions">
             <a class="btn" href="https://safetywing.com/nomad-insurance?referenceID=26668066&amp;utm_source=26668066&amp;utm_medium=Ambassador" data-partner="safetywing" target="_blank" rel="sponsored noopener noreferrer">See SafetyWing →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check current policy terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
 
@@ -666,7 +666,6 @@
           <details class="terms">
             <summary>Key terms &amp; notes</summary>
             <div class="terms-body">
-              <p class="suits-full">Suits travelers who want convenient mobile data on arrival; go local instead if you need a local phone number or more data for an extended stay. Check current price.</p>
               <p>Digital eSIM plans for Japan, Singapore, the UK, Europe, the US, Vietnam, Thailand and much of the world. Install before you fly if your phone is unlocked and eSIM-compatible.</p>
               <p class="availability" role="note">Availability note for travelers departing from India: confirm app/web purchase availability from your location before departure, or compare local airport SIM / Indian carrier roaming options.</p>
               <ul>
@@ -678,7 +677,7 @@
           </details>
           <div class="actions">
             <a class="btn" href="https://airalo.tpx.lt/7rplJBSG" data-partner="airalo" target="_blank" rel="sponsored noopener noreferrer">See Airalo eSIMs →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check phone compatibility &amp; current plans</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
 
@@ -694,7 +693,6 @@
           <details class="terms">
             <summary>Key terms &amp; notes</summary>
             <div class="terms-body">
-              <p class="suits-full">Suits travelers who prefer a pre-arranged airport transfer; go local instead if public transport or licensed taxis better suit your budget. Check current price.</p>
               <p>Book a private airport pickup or city transfer in advance — Welcome Pickups lists 374 destinations worldwide (per welcomepickups.com), including major cities in Europe, Asia and beyond. Useful after a long flight.</p>
               <ul>
                 <li>Price agreed before you land — compare with taxi and rail options</li>
@@ -705,7 +703,7 @@
           </details>
           <div class="actions">
             <a class="btn" href="https://tpx.lt/uKSuD7Lr" data-partner="welcomepickups" target="_blank" rel="sponsored noopener noreferrer">See Welcome Pickups →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check vehicle, luggage &amp; cancellation terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
 
@@ -721,7 +719,6 @@
           <details class="terms">
             <summary>Key terms &amp; notes</summary>
             <div class="terms-body">
-              <p class="suits-full">Suits travelers who prefer advance attraction bookings; book directly instead if the attraction offers better pricing or more flexible entry conditions. Check current price.</p>
               <p>Timed-entry tickets for attractions, museums and tours in cities worldwide — compare single tickets, skip-the-line entry and combo deals for Paris, London, New York, Tokyo and more.</p>
               <ul>
                 <li>Compare the attraction's own price with reseller prices</li>
@@ -732,7 +729,7 @@
           </details>
           <div class="actions">
             <a class="btn" href="https://tiqets.tpx.lt/Yuhv0Ihx" data-partner="tiqets" target="_blank" rel="sponsored noopener noreferrer">See Tiqets →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check entry rules &amp; cancellation terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
 
@@ -748,7 +745,6 @@
           <details class="terms">
             <summary>Key terms &amp; notes</summary>
             <div class="terms-body">
-              <p class="suits-full">Suits travelers who plan to visit several paid attractions; add up the individual ticket prices you would actually use before you buy. Check current price.</p>
               <p>One digital pass for many sights and tours — Go City lists 24 destinations including New York, London, Paris, Singapore, Sydney and Dubai. Works best when you plan to visit several paid attractions.</p>
               <ul>
                 <li>Add up the individual ticket prices you would actually use</li>
@@ -760,7 +756,7 @@
           </details>
           <div class="actions">
             <a class="btn" href="https://gocity.tpx.lt/H7WqlrEd" data-partner="gocity" target="_blank" rel="sponsored noopener noreferrer">See Go City passes →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check the destination list &amp; pass terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
 
@@ -776,7 +772,6 @@
           <details class="terms">
             <summary>Key terms &amp; notes</summary>
             <div class="terms-body">
-              <p class="suits-full">Suits travelers who prefer advance bookings; go local instead if direct operators offer better value or more flexible arrangements. Check current price.</p>
               <p>Klook for tours, attraction tickets, transfers, day trips and travel experiences across Asia and beyond.</p>
               <ul>
                 <li>Compare total price incl. fees before booking</li>
@@ -787,7 +782,7 @@
           </details>
           <div class="actions">
             <a class="btn" href="https://www.klook.com/?aid=150630" data-partner="klook" target="_blank" rel="sponsored noopener noreferrer">See Klook →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check current terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
 
@@ -803,7 +798,6 @@
           <details class="terms">
             <summary>Key terms &amp; notes</summary>
             <div class="terms-body">
-              <p class="suits-full">Suits travelers who want to compare fares across many airlines in one search and book in one place; check baggage fees and self-transfer rules (separate tickets) and compare the total against the airline's own site before booking. Check current price.</p>
               <p>Multi-airline flight search across many carriers in one place.</p>
               <p class="policy-note" role="note">Check current price and airline fare rules. 30-day cookie on desktop &amp; mobile web (in-app bookings excluded from partner credit).</p>
               <ul>
@@ -815,7 +809,7 @@
           </details>
           <div class="actions">
             <a class="btn" href="https://tp.media/click?shmarker=831025&amp;promo_id=3673&amp;source_type=link&amp;type=click&amp;campaign_id=111" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer">See Kiwi.com flights →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check airline fare rules, baggage fees &amp; self-transfer terms</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
 
@@ -831,7 +825,6 @@
           <details class="terms">
             <summary>Key terms &amp; notes</summary>
             <div class="terms-body">
-              <p class="suits-full">Suits travelers who want to book hotels and stays in Asia alongside tours and activities in one place; compare the total price including taxes and fees with other booking sites and check the hotel's own cancellation policy before booking. Check current price.</p>
               <p>Hotels and stays in Asia and beyond, booked alongside Klook's tours and activities.</p>
               <p class="policy-note" role="note">Check current price, taxes, and cancellation policy. 7-day cookie applies to hotel bookings (standard 30 days on other categories).</p>
               <ul>
@@ -843,7 +836,7 @@
           </details>
           <div class="actions">
             <a class="btn" href="https://affiliate.klook.com/redirect?aid=150630&amp;aff_adid=1715597&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2F" data-partner="klookhotels" target="_blank" rel="sponsored noopener noreferrer">See Klook Hotels →</a>
-            <span class="paid-note">Paid/affiliate link · we may earn a commission · check current price, taxes &amp; cancellation policy</span>
+            <span class="paid-note">Paid/affiliate link</span>
           </div>
         </article>
 
@@ -1065,7 +1058,7 @@
     <details class="credits">
       <summary>Photo credits</summary>
       <ul>
-        <li>Hero — <a href="https://commons.wikimedia.org/wiki/File:Island_lagoon_in_Bacuit_Bay,_El_Nido,_Palawan,_Philippines.jpg">Island lagoon in Bacuit Bay, El Nido, Palawan</a> by Vyacheslav Argenberg, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li>Hero — <a href="https://commons.wikimedia.org/wiki/File:043_Matterhorn_reflecting_in_Stellisee_at_sunset_Photo_by_Giles_Laurent.jpg">Matterhorn reflecting in Stellisee at sunset</a> by Giles Laurent, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (same source photo as Switzerland)</li>
         <li>Tokyo — <a href="https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg">Minato City, Tokyo</a> by David Kernan, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
         <li>Singapore — <a href="https://commons.wikimedia.org/wiki/File:2016_Singapur,_Downtown_Core,_Marina_Bay_Sands_i_ArtScience_Museum_(10).jpg">Marina Bay Sands &amp; ArtScience Museum</a> by Marcin Konsek, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         <li>Paris — <a href="https://commons.wikimedia.org/wiki/File:Eiffel_Tower_sunset_skyline_(Unsplash).jpg">Eiffel Tower sunset skyline</a> by Pedro Kümmel, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
@@ -1084,6 +1077,7 @@
       </ul>
       <p class="fine">All photos are from Wikimedia Commons under the licenses listed; images were cropped, resized and compressed for this site. CC BY / CC BY-SA photos remain under their original licenses.</p>
     </details>
+    <p class="foot-links"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></p>
     <p class="fine">© 2026 TripAllOne</p>
   </div>
 </footer>
@@ -1364,7 +1358,8 @@
   // All 6 trip items (+ Go City only where a pass is sold). Every Open button is a real affiliate link.
   var BUNDLE_ITEMS = [
     { key: "flights", icon: "✈️", label: "Flights", partner: "Kiwi.com",
-      options: [{ value: "economy", label: "Economy" }, { value: "flex", label: "Flexible" }],
+      noTotal: true,
+      options: [],
       links: [{ label: "Open", url: "https://tp.media/click?shmarker=831025&promo_id=3673&source_type=link&type=click&campaign_id=111", partner: "kiwi", aria: "Open Kiwi.com flights" }] },
     { key: "stays", icon: "🏨", label: "Stays", partner: "Klook Hotels",
       options: [{ value: "room", label: "Room only" }, { value: "breakfast", label: "+ Breakfast" }],
@@ -1392,19 +1387,19 @@
 
   var BUNDLES = [
     { id: "value", name: "Smart Value", tag: "Budget all-in-one", popular: false,
-      blurb: "Budget stay with breakfast, economy flights, eSIM, essential insurance and light extras — the whole trip at a low price.",
-      hotelKey: "hotelMin", flight: 140, breakfast: 5,
-      defaults: { flights: "economy", stays: "breakfast", esim: "esim", insurance: "essential", pickup: "transit", tours: "standard", gocity: "2day" },
+      blurb: "Budget stay with breakfast, eSIM, essential insurance and light extras — the whole trip at a low price, with flights searched live on Kiwi.com.",
+      hotelKey: "hotelMin", breakfast: 5,
+      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "transit", tours: "standard", gocity: "2day" },
       enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: false } },
     { id: "comfort", name: "Balanced Comfort", tag: "Mid-range all-in-one", popular: true,
-      blurb: "Mid-range boutique stay, flights, eSIM, insurance, private pickup and a top tour — the balanced pick for most trips.",
-      hotelKey: "hotel", flight: 240, breakfast: 10,
-      defaults: { flights: "economy", stays: "breakfast", esim: "esim", insurance: "essential", pickup: "private", tours: "plus", gocity: "2day" },
+      blurb: "Mid-range boutique stay, eSIM, insurance, private pickup and a top tour — the balanced pick for most trips, with flights searched live on Kiwi.com.",
+      hotelKey: "hotel", breakfast: 10,
+      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "private", tours: "plus", gocity: "2day" },
       enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: false } },
     { id: "luxury", name: "Luxury Escape", tag: "Upscale all-in-one", popular: false,
-      blurb: "Upscale hotel or resort, flights, eSIM, insurance, private pickup, tours and a city pass where one is sold.",
-      hotelKey: "hotelMax", flight: 480, breakfast: 18,
-      defaults: { flights: "economy", stays: "breakfast", esim: "esim", insurance: "plus", pickup: "private", tours: "plus", gocity: "2day" },
+      blurb: "Upscale hotel or resort, eSIM, insurance, private pickup, tours and a city pass where one is sold — flights searched live on Kiwi.com.",
+      hotelKey: "hotelMax", breakfast: 18,
+      defaults: { stays: "breakfast", esim: "esim", insurance: "plus", pickup: "private", tours: "plus", gocity: "2day" },
       enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: true } }
   ];
 
@@ -1498,7 +1493,7 @@
   // Each item's typical estimate — derived from the city base preset × nights × travelers × option.
   function itemCost(bundle, itemKey, option, base, nights, guests) {
     var days = nights + 1;
-    if (itemKey === "flights") return bundle.flight * guests * (option === "flex" ? 1.25 : 1);
+    if (itemKey === "flights") return 0; // flights are priced live on Kiwi.com and excluded from the estimated total
     if (itemKey === "stays") {
       var stay = base[bundle.hotelKey] * nights;
       if (option === "breakfast") stay += bundle.breakfast * guests * nights;
@@ -1524,7 +1519,7 @@
       html += '<h3>' + escHtml(b.name) + '</h3>';
       html += '<p class="b-blurb">' + escHtml(b.blurb) + '</p>';
       html += '<div class="b-total">';
-      html += '<span class="b-total-label">Estimated All-in-One Bundle Total</span>';
+      html += '<span class="b-total-label">Estimated bundle total (excl. flights)</span>';
       html += '<span class="b-total-value" data-total>—</span>';
       html += '<span class="b-total-note">Typical estimate · not a live quote</span>';
       html += '<span class="b-total-sub" data-total-sub></span>';
@@ -1540,17 +1535,20 @@
         for (var l = 0; l < it.links.length; l++) {
           var lk = it.links[l];
           html += '<button type="button" class="bi-open" data-partner="' + lk.partner + '" data-deeplink="' + escHtml(lk.url) + '" aria-label="' + escHtml(lk.aria) + '">' + escHtml(lk.label) + '</button>';
+          html += '<span class="paid-tag" title="Paid/affiliate link">Paid link</span>';
         }
         html += '</div>';
         html += '<span class="bi-pick" data-pick hidden></span>';
         html += '<div class="bi-bottom">';
-        html += '<span class="bi-opt" role="group" aria-label="' + escHtml(it.label) + ' option">';
-        for (var o = 0; o < it.options.length; o++) {
-          var op = it.options[o];
-          html += '<button type="button" class="bi-opt-btn' + (op.value === opt ? ' is-on' : '') + '" data-opt="' + op.value + '" aria-pressed="' + (op.value === opt ? 'true' : 'false') + '"' + (on ? '' : ' disabled') + '>' + escHtml(op.label) + '</button>';
+        if (it.options && it.options.length) {
+          html += '<span class="bi-opt" role="group" aria-label="' + escHtml(it.label) + ' option">';
+          for (var o = 0; o < it.options.length; o++) {
+            var op = it.options[o];
+            html += '<button type="button" class="bi-opt-btn' + (op.value === opt ? ' is-on' : '') + '" data-opt="' + op.value + '" aria-pressed="' + (op.value === opt ? 'true' : 'false') + '"' + (on ? '' : ' disabled') + '>' + escHtml(op.label) + '</button>';
+          }
+          html += '</span>';
         }
-        html += '</span>';
-        html += '<span class="bi-cost" data-cost>—</span>';
+        html += '<span class="bi-cost' + (it.noTotal ? ' is-live' : '') + '" data-cost>—</span>';
         html += '</div>';
         html += '</li>';
       }
@@ -1816,9 +1814,10 @@
           optBtns[k].setAttribute("aria-pressed", isOn ? "true" : "false");
           optBtns[k].disabled = !on;
         }
-        var cost = on ? itemCost(b, key, st.options[key], base, nights, guests) : 0;
+        var noTotal = !!it.noTotal;
+        var cost = on && !noTotal ? itemCost(b, key, st.options[key], base, nights, guests) : 0;
         var costEl = li.querySelector("[data-cost]");
-        if (costEl) costEl.textContent = on ? usd(cost) : "Not included";
+        if (costEl) costEl.textContent = on ? (noTotal ? "Live fare on Kiwi.com — not included in total" : usd(cost)) : "Not included";
         if (on) { total += cost; included += 1; }
         var itemLks = itemLinks(key, b.id, slug, ctx);
         var openBtns = li.querySelectorAll(".bi-open");
@@ -1857,7 +1856,7 @@
         }
       }
       var excl = card.querySelector("[data-excl]");
-      if (excl) excl.textContent = "Excl. meals & local transport — typical estimate " + usd(base.daily) + "/person/day (" + days + " days).";
+      if (excl) excl.textContent = "Excl. flights, meals & local transport — typical estimate " + usd(base.daily) + "/person/day (" + days + " days).";
     }
     syncUrl();
   }

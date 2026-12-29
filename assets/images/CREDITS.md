@@ -6,7 +6,7 @@ CC BY / CC BY-SA images remain under their original licenses; credit, license li
 
 | File | Title | Author | License | Source |
 |---|---|---|---|---|
-| `hero.jpg` | Island lagoon in Bacuit Bay, El Nido, Palawan | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Island_lagoon_in_Bacuit_Bay,_El_Nido,_Palawan,_Philippines.jpg) |
+| `hero.jpg` | Matterhorn reflecting in Stellisee at sunset (same source photo as `switzerland.jpg`, cropped 2:1 for the hub hero) | Giles Laurent | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:043_Matterhorn_reflecting_in_Stellisee_at_sunset_Photo_by_Giles_Laurent.jpg) |
 | `tokyo.jpg` | Minato City, Tokyo | David Kernan | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg) |
 | `singapore.jpg` | Marina Bay Sands & ArtScience Museum | Marcin Konsek | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2016_Singapur,_Downtown_Core,_Marina_Bay_Sands_i_ArtScience_Museum_(10).jpg) |
 | `paris.jpg` | Eiffel Tower sunset skyline | Pedro Kümmel | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eiffel_Tower_sunset_skyline_(Unsplash).jpg) |
