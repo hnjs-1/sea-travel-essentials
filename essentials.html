@@ -822,6 +822,23 @@ var ESS_CITY_DEEP = {"tokyo": {"name": "Tokyo", "airalo": "https://airalo.tpx.lt
       : DEFAULT_NOTE;
   }
   sel.addEventListener("change", function () { applyCity(sel.value); });
+  // Travelpayouts Drive rewrites Klook anchors on load and can restore its first
+  // (stale) URL when the href changes. Open our data-deeplink directly instead.
+  var grid = document.getElementById("compare");
+  if (grid) {
+    grid.addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== grid) {
+        if (t.tagName === "A" && t.classList.contains("btn") && t.getAttribute("data-deeplink")) {
+          ev.preventDefault();
+          var w = window.open(t.getAttribute("data-deeplink"), "_blank", "noopener,noreferrer");
+          if (w) { try { w.opener = null; } catch (err) {} }
+          return;
+        }
+        t = t.parentElement;
+      }
+    });
+  }
   var qs = String(location.search || "").replace(/^[?]/, "");
   var params = qs ? qs.split("&") : [];
   for (var p = 0; p < params.length; p++) {
