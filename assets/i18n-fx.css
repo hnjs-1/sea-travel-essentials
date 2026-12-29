@@ -1,0 +1,70 @@
+/* TripAllOne v8 — header currency + language switcher (shared by every page)
+   Deep burgundy #9F1239 brand tone, compact on mobile. */
+
+/* ---------- Header tools placement ---------- */
+.topbar-side{display:flex;align-items:center;justify-content:flex-end;gap:8px 10px;flex-wrap:wrap;min-width:0;margin-left:auto;}
+.hdr-tools{display:inline-flex;align-items:center;gap:6px;flex:none;}
+.head-inner .topbar-side{flex:1 1 auto;}
+
+.tfx{position:relative;display:inline-flex;}
+.tfx-btn{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:.78rem;font-weight:800;line-height:1;letter-spacing:.01em;color:#fff;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:7px 11px;min-height:34px;cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap;transition:background .15s ease,border-color .15s ease;}
+.tfx-btn:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.55);}
+.tfx-btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.tfx-btn[aria-expanded="true"]{background:#fff;color:#881337;border-color:#fff;}
+.tfx-btn .tfx-caret{font-size:.62rem;opacity:.85;transform:translateY(-.5px);}
+.tfx-btn .tfx-globe{font-size:.86rem;line-height:1;}
+.tfx-label{display:inline-flex;align-items:center;gap:5px;}
+
+.tfx-menu{position:absolute;right:0;top:calc(100% + 7px);z-index:120;width:236px;max-height:min(68vh,430px);overflow:auto;background:#fff;color:#111827;border:1px solid #e8e1d5;border-radius:16px;box-shadow:0 20px 48px rgba(17,24,39,.26);padding:6px;-webkit-overflow-scrolling:touch;}
+.tfx-menu[hidden]{display:none;}
+.tfx-menu.tfx-menu-lang{width:224px;}
+.tfx-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:8px 10px;font-family:inherit;font-size:.85rem;font-weight:600;color:#111827;cursor:pointer;line-height:1.25;}
+.tfx-opt:hover,.tfx-opt:focus-visible{background:#FFF1F2;color:#881337;outline:none;}
+.tfx-opt[aria-selected="true"]{background:#FFF1F2;color:#881337;font-weight:800;}
+.tfx-opt-main{display:inline-flex;align-items:center;gap:8px;min-width:0;}
+.tfx-opt-sym{display:inline-block;min-width:30px;font-weight:800;color:#9F1239;font-size:.82rem;}
+.tfx-opt[aria-selected="true"] .tfx-opt-sym{color:#881337;}
+.tfx-opt-code{font-size:.7rem;color:#6b7280;font-weight:800;letter-spacing:.04em;flex:none;}
+.tfx-opt[aria-selected="true"] .tfx-opt-code{color:#9F1239;}
+.tfx-opt-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tfx-note{margin:6px 4px 4px;padding:8px 4px 3px;border-top:1px solid #e8e1d5;font-size:.66rem;line-height:1.4;color:#6b7280;font-weight:500;}
+
+/* ---------- Amounts protected from machine translation ---------- */
+.fx-amt,.fx-unit{white-space:nowrap;}
+
+/* ---------- Google Translate: hide widget, banner and body push-down ---------- */
+#google_translate_element,
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-te-menu-frame{display:none!important;visibility:hidden!important;}
+html{top:0!important;margin-top:0!important;}
+body{top:0!important;margin-top:0!important;position:static!important;}
+body > .skiptranslate{display:none!important;}
+.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-l4eHX-hSRGPd{display:none!important;}
+
+/* ---------- Mobile ---------- */
+@media (max-width:720px){
+  .hdr-tools{gap:5px;}
+  .tfx-btn{font-size:.72rem;padding:6px 9px;min-height:32px;gap:4px;}
+  .tfx-btn .tfx-caret{font-size:.58rem;}
+  .tfx-menu{width:208px;}
+  .tfx-menu.tfx-menu-lang{width:196px;}
+  .tfx-opt{font-size:.82rem;padding:8px 9px;}
+  .topbar-side{gap:6px 8px;}
+}
+@media (max-width:600px){
+  /* Trust pages: keep brand + tools on the first row, nav wraps underneath */
+  .trust-head .head-inner > .topbar-side{display:contents;}
+  .trust-head .head-inner > .brand{order:1;}
+  .trust-head .head-inner > .topbar-side > .hdr-tools{order:2;margin-left:auto;}
+  .trust-head .head-inner > .topbar-side > .trust-nav{order:3;flex:1 1 100%;justify-content:flex-start;}
+}
+@media (max-width:400px){
+  .tfx-btn{font-size:.69rem;padding:6px 8px;}
+  .tfx-opt-sym{min-width:26px;}
+}

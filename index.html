@@ -22,6 +22,8 @@
 <meta name="twitter:description" content="Flights, stays, eSIM, insurance, transfers &amp; tours — honest tradeoffs, zero hype.">
 <meta name="twitter:image" content="https://tripallone.com/assets/images/hero.jpg">
 <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="stylesheet" href="assets/i18n-fx.css">
+<script src="assets/i18n-fx.js" defer></script>
 <style>
   :root{
     --ink:#111827; --muted:#5b6470; --paper:#faf9f6; --card:#ffffff; --line:#e8e1d5;
@@ -393,12 +395,15 @@
   <div class="wrap hero-inner">
     <div class="topbar">
       <a class="brand" href="#top"><img class="brand-mark" src="assets/logo/logo-mark.png" alt="TripAllOne" width="32" height="32"> TripAllOne</a>
-      <nav class="topnav" aria-label="Page sections">
-        <a href="#compare">Compare</a>
-        <a href="#calculator">Calculator</a>
-        <a href="#city-guides">City Guides</a>
-        <a href="#checklist">Checklist</a>
-      </nav>
+      <div class="topbar-side">
+        <nav class="topnav" aria-label="Page sections">
+          <a href="#compare">Compare</a>
+          <a href="#calculator">Calculator</a>
+          <a href="#city-guides">City Guides</a>
+          <a href="#checklist">Checklist</a>
+        </nav>
+        <div class="hdr-tools" data-trip-tools></div>
+      </div>
     </div>
     <div class="hero-copy">
       <span class="eyebrow">All-in-One Trip Kit</span>
@@ -414,6 +419,7 @@
           <label for="originSelect">From</label>
           <select id="originSelect" name="from">
             <option value="HAN" selected>Hanoi (HAN)</option>
+            <option value="ICN">Seoul (ICN)</option>
             <option value="SGN">Ho Chi Minh City (SGN)</option>
             <option value="BKK">Bangkok (BKK)</option>
             <option value="SIN">Singapore (SIN)</option>
@@ -538,7 +544,7 @@
 <main>
 
   <!-- 3 Ready-Made "Mannequin" All-in-One Bundles: live-rendered for the selected city, dates & travelers -->
-  <section class="bundles" id="bundles" aria-labelledby="bundles-title">
+  <section class="bundles" id="bundles" data-tfx-skip aria-labelledby="bundles-title">
     <div class="wrap">
       <div class="bundles-head">
         <div>
@@ -946,7 +952,7 @@
   </section>
 
   <!-- Calculator -->
-  <section class="section-pad" id="calculator" aria-labelledby="calculator-title">
+  <section class="section-pad" id="calculator" data-tfx-skip aria-labelledby="calculator-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="calculator-title">Trip Cost &amp; Fee Saver calculator</h2>
@@ -1010,32 +1016,32 @@
         <div class="results" aria-live="polite">
           <div class="result highlight">
             <span class="label">Trip spend estimate (hotel + daily)</span>
-            <span class="value" id="outTripSpend">$1,770</span>
+            <span class="value notranslate" translate="no" id="outTripSpend">$1,770</span>
             <span class="sub" id="outTripSpendNote">6 nights hotel + 7 days × 1 traveler</span>
           </div>
           <div class="result">
             <span class="label">Typical card FX fee on trip spend</span>
-            <span class="value" id="outFxCost">$53</span>
+            <span class="value notranslate" translate="no" id="outFxCost">$53</span>
             <span class="sub" id="outFxNote">3% of $1,770</span>
           </div>
           <div class="result">
             <span class="label">Wise-style conversion cost</span>
-            <span class="value" id="outWiseCost">$10.62</span>
+            <span class="value notranslate" translate="no" id="outWiseCost">$10.62</span>
             <span class="sub" id="outWiseNote">0.6% assumed conversion fee</span>
           </div>
           <div class="result highlight">
             <span class="label">Estimated FX savings</span>
-            <span class="value" id="outSavings">$42.48</span>
+            <span class="value notranslate" translate="no" id="outSavings">$42.48</span>
             <span class="sub">Difference between the two fee assumptions</span>
           </div>
           <div class="result">
             <span class="label">Travel insurance estimate</span>
-            <span class="value" id="outInsurance">$12.25</span>
+            <span class="value notranslate" translate="no" id="outInsurance">$12.25</span>
             <span class="sub" id="outInsNote">7 days × 1 traveler × $1.75/day</span>
           </div>
           <div class="result">
             <span class="label">Total to budget (incl. insurance)</span>
-            <span class="value" id="outTotal">$1,793</span>
+            <span class="value notranslate" translate="no" id="outTotal">$1,793</span>
             <span class="sub">Trip spend + Wise-style fee + insurance</span>
           </div>
         </div>
@@ -1211,6 +1217,7 @@
   }
 
   function money(v) {
+    if (window.TripFX) { try { return window.TripFX.fmt(v, "exact"); } catch (err) {} }
     var n = Math.round(v * 100) / 100;
     try {
       return new Intl.NumberFormat("en-US", {
@@ -1233,18 +1240,33 @@
     if (el) el.textContent = text;
   }
 
+  function setMoney(id, v) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = money(v);
+    el.setAttribute("data-usd", String(Math.round(v * 100) / 100));
+  }
+
+  function setHtml(id, html) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  }
+
   function setPresetInfo(key) {
     var p = PRESETS[key];
     if (!p) return;
-    setText("presetInfo",
-      p.name + " · Typical hotel: $" + p.hotelMin.toLocaleString("en-US") + "–$" + p.hotelMax.toLocaleString("en-US") +
+    setHtml("presetInfo",
+      escHtml(p.name) + " · Typical hotel: " + amtSpan(p.hotelMin, "round") + "–" + amtSpan(p.hotelMax, "round") +
       " / night (typical estimate) · Suggested trip: " + p.days + " days" +
-      " · Daily spend estimate: $" + p.daily + " / person");
+      " · Daily spend estimate: " + amtSpan(p.daily, "round") + " / person");
   }
+
+  var currentPreset = "tokyo";
 
   function applyPreset(key) {
     var p = PRESETS[key];
     if (!p) return;
+    currentPreset = key;
     var daysEl = document.getElementById("tripDays");
     var hotelEl = document.getElementById("hotelPerNight");
     var dailyEl = document.getElementById("dailySpend");
@@ -1274,26 +1296,26 @@
     var insurance = days * travelers * insDay;
     var total = tripSpend + wiseCost + insurance;
 
-    setText("outTripSpend", money(tripSpend));
+    setMoney("outTripSpend", tripSpend);
     setText("outTripSpendNote", nights + (nights === 1 ? " night" : " nights") + " hotel + " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + (travelers === 1 ? " traveler" : " travelers"));
-    setText("outFxCost", money(fxCost));
-    setText("outFxNote", pct(fx) + " of " + money(tripSpend));
-    setText("outWiseCost", money(wiseCost));
+    setMoney("outFxCost", fxCost);
+    setHtml("outFxNote", pct(fx) + " of " + amtSpan(tripSpend, "exact"));
+    setMoney("outWiseCost", wiseCost);
     setText("outWiseNote", pct(wise) + " assumed conversion fee");
-    setText("outSavings", money(savings));
-    setText("outInsurance", money(insurance));
-    setText("outInsNote", days + (days === 1 ? " day" : " days") + " × " + travelers + (travelers === 1 ? " traveler" : " travelers") + " × " + money(insDay) + "/day");
-    setText("outTotal", money(total));
+    setMoney("outSavings", savings);
+    setMoney("outInsurance", insurance);
+    setHtml("outInsNote", days + (days === 1 ? " day" : " days") + " × " + travelers + (travelers === 1 ? " traveler" : " travelers") + " × " + amtSpan(insDay, "exact") + "/day");
+    setMoney("outTotal", total);
 
     var breakdown = document.getElementById("breakdown");
     if (breakdown) {
       breakdown.innerHTML =
-        "<li>Hotel: " + nights + " " + (nights === 1 ? "night" : "nights") + " × " + money(hotel) + " = " + money(hotelCost) + "</li>" +
-        "<li>Daily spend: " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + " " + (travelers === 1 ? "traveler" : "travelers") + " × " + money(daily) + " = " + money(dailyCost) + "</li>" +
-        "<li>Trip spend estimate: " + money(tripSpend) + "</li>" +
-        "<li>Typical card FX fee: " + money(tripSpend) + " × " + pct(fx) + " = " + money(fxCost) + "</li>" +
-        "<li>Wise-style conversion cost: " + money(tripSpend) + " × " + pct(wise) + " = " + money(wiseCost) + " (saving " + money(savings) + ")</li>" +
-        "<li>Insurance: " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + " " + (travelers === 1 ? "traveler" : "travelers") + " × " + money(insDay) + " = " + money(insurance) + "</li>";
+        "<li>Hotel: " + nights + " " + (nights === 1 ? "night" : "nights") + " × " + amtSpan(hotel, "exact") + " = " + amtSpan(hotelCost, "exact") + "</li>" +
+        "<li>Daily spend: " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + " " + (travelers === 1 ? "traveler" : "travelers") + " × " + amtSpan(daily, "exact") + " = " + amtSpan(dailyCost, "exact") + "</li>" +
+        "<li>Trip spend estimate: " + amtSpan(tripSpend, "exact") + "</li>" +
+        "<li>Typical card FX fee: " + amtSpan(tripSpend, "exact") + " × " + pct(fx) + " = " + amtSpan(fxCost, "exact") + "</li>" +
+        "<li>Wise-style conversion cost: " + amtSpan(tripSpend, "exact") + " × " + pct(wise) + " = " + amtSpan(wiseCost, "exact") + " (saving " + amtSpan(savings, "exact") + ")</li>" +
+        "<li>Insurance: " + days + " " + (days === 1 ? "day" : "days") + " × " + travelers + " " + (travelers === 1 ? "traveler" : "travelers") + " × " + amtSpan(insDay, "exact") + " = " + amtSpan(insurance, "exact") + "</li>";
     }
   }
 
@@ -1631,8 +1653,13 @@
     return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function usd(v) {
+    if (window.TripFX) { try { return window.TripFX.fmt(v, "round"); } catch (err) {} }
     var n = Math.round(v);
     try { return "$" + n.toLocaleString("en-US"); } catch (err) { return "$" + n; }
+  }
+  function amtSpan(v, mode) {
+    var txt = mode === "round" ? usd(v) : money(v);
+    return '<span class="notranslate" translate="no" data-usd="' + v + '">' + txt + "</span>";
   }
   function isoDate(d) {
     var m = d.getMonth() + 1, day = d.getDate();
@@ -1718,7 +1745,7 @@
       html += '<p class="b-blurb">' + escHtml(b.blurb) + '</p>';
       html += '<div class="b-total">';
       html += '<span class="b-total-label">Estimated bundle total (excl. flights)</span>';
-      html += '<span class="b-total-value" data-total>—</span>';
+      html += '<span class="b-total-value notranslate" translate="no" data-total>—</span>';
       html += '<span class="b-total-note">Typical estimate · not a live quote</span>';
       html += '<span class="b-total-sub" data-total-sub></span>';
       html += '</div>';
@@ -1746,7 +1773,7 @@
           }
           html += '</span>';
         }
-        html += '<span class="bi-cost' + (it.noTotal ? ' is-live' : '') + '" data-cost>—</span>';
+        html += '<span class="bi-cost' + (it.noTotal ? ' is-live' : '') + ' notranslate" translate="no" data-cost>—</span>';
         html += '</div>';
         html += '</li>';
       }
@@ -2002,7 +2029,7 @@
     if (bundlesAssumed) {
       if (base.assumed) {
         bundlesAssumed.hidden = false;
-        bundlesAssumed.textContent = "No calculator preset for " + summaryCity + " yet — this set uses a general long-stay planning assumption (stay " + usd(base.hotelMin) + "–" + usd(base.hotelMax) + "/night, " + usd(base.daily) + "/person/day). Check current prices before booking.";
+        bundlesAssumed.innerHTML = "No calculator preset for " + escHtml(summaryCity) + " yet — this set uses a general long-stay planning assumption (stay " + amtSpan(base.hotelMin, "round") + "–" + amtSpan(base.hotelMax, "round") + "/night, " + amtSpan(base.daily, "round") + "/person/day). Check current prices before booking.";
       } else {
         bundlesAssumed.hidden = true;
         bundlesAssumed.textContent = "";
@@ -2038,7 +2065,11 @@
         var noTotal = !!it.noTotal;
         var cost = on && !noTotal ? itemCost(b, key, st.options[key], base, nights, pax) : 0;
         var costEl = li.querySelector("[data-cost]");
-        if (costEl) costEl.textContent = on ? (noTotal ? "Live fare on Kiwi.com — not included in total" : usd(cost)) : "Not included";
+        if (costEl) {
+          if (!on) { costEl.textContent = "Not included"; costEl.removeAttribute("data-usd"); }
+          else if (noTotal) { costEl.textContent = "Live fare on Kiwi.com — not included in total"; costEl.removeAttribute("data-usd"); }
+          else { costEl.textContent = usd(cost); costEl.setAttribute("data-usd", String(cost)); }
+        }
         if (on) { total += cost; included += 1; }
         var itemLks = itemLinks(key, b.id, slug, ctx);
         var openBtns = li.querySelectorAll(".bi-open");
@@ -2063,7 +2094,7 @@
         }
       }
       var totalEl = card.querySelector("[data-total]");
-      if (totalEl) totalEl.textContent = usd(total);
+      if (totalEl) { totalEl.textContent = usd(total); totalEl.setAttribute("data-usd", String(total)); }
       var subEl = card.querySelector("[data-total-sub]");
       if (subEl) subEl.textContent = guestLabel + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + included + " of " + (isGocityCity ? 7 : 6) + " items included";
       var guide = card.querySelector("[data-guide]");
@@ -2077,7 +2108,7 @@
         }
       }
       var excl = card.querySelector("[data-excl]");
-      if (excl) excl.textContent = "Excl. flights, meals & local transport — typical estimate " + usd(base.daily) + "/person/day (" + days + " days).";
+      if (excl) excl.innerHTML = "Excl. flights, meals &amp; local transport — typical estimate " + amtSpan(base.daily, "round") + "/person/day (" + days + " days).";
     }
     syncUrl();
   }
@@ -2169,6 +2200,12 @@
       copyText(tripShareUrl()).then(showCopyStatus);
     });
   }
+
+  document.addEventListener("tripfx:change", function () {
+    setPresetInfo(currentPreset);
+    calculate();
+    updateBundles();
+  });
 
   loadFromUrl();
   renderTravelers();
