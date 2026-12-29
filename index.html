@@ -1408,9 +1408,11 @@
     for (var i = 0; i < BUNDLES.length; i++) {
       var b = BUNDLES[i];
       bundleState[b.id] = { enabled: {}, options: {} };
-      for (var k in b.defaults) {
-        bundleState[b.id].options[k] = b.defaults[k];
+      for (var k in b.enabled) {
         bundleState[b.id].enabled[k] = !!b.enabled[k];
+      }
+      for (var k2 in b.defaults) {
+        bundleState[b.id].options[k2] = b.defaults[k2];
       }
     }
   })();
