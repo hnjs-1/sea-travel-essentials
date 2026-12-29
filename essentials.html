@@ -699,7 +699,7 @@
             </div>
           </details>
           <div class="actions">
-            <a class="btn" href="https://affiliate.klook.com/redirect?aid=150630&amp;aff_adid=1715597&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fexperiences%2F" data-partner="klook" target="_blank" rel="sponsored noopener noreferrer">Check Klook →</a>
+            <button type="button" class="btn" data-partner="klook" data-deeplink="https://affiliate.klook.com/redirect?aid=150630&amp;aff_adid=1715597&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fexperiences%2F">Check Klook →</button>
             <span class="paid-note">Affiliate link</span>
           </div>
         </article>
@@ -751,7 +751,7 @@
             </div>
           </details>
           <div class="actions">
-            <a class="btn" href="https://affiliate.klook.com/redirect?aid=150630&amp;aff_adid=1715597&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2F" data-partner="klookhotels" target="_blank" rel="sponsored noopener noreferrer">Check Klook Hotels →</a>
+            <button type="button" class="btn" data-partner="klookhotels" data-deeplink="https://affiliate.klook.com/redirect?aid=150630&amp;aff_adid=1715597&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2F">Check Klook Hotels →</button>
             <span class="paid-note">Affiliate link</span>
           </div>
         </article>
@@ -800,10 +800,10 @@ var ESS_CITY_DEEP = {"tokyo": {"name": "Tokyo", "airalo": "https://airalo.tpx.lt
   var PIDS = ["airalo", "welcomepickups", "tiqets", "gocity", "klook", "kiwi", "klookhotels"];
   var DEFAULT_NOTE = "Pick a destination to update every partner button on this page to that city's own page.";
   var defaults = {};
-  function linkFor(pid) { return document.querySelector("#partner-" + pid + " .actions a.btn"); }
+  function linkFor(pid) { return document.querySelector("#partner-" + pid + " .actions .btn"); }
   for (var i = 0; i < PIDS.length; i++) {
     var a0 = linkFor(PIDS[i]);
-    if (a0) defaults[PIDS[i]] = a0.getAttribute("href");
+    if (a0) defaults[PIDS[i]] = a0.getAttribute("data-deeplink") || a0.getAttribute("href");
   }
   function applyCity(slug) {
     var d = slug && ESS_CITY_DEEP[slug];
@@ -813,8 +813,8 @@ var ESS_CITY_DEEP = {"tokyo": {"name": "Tokyo", "airalo": "https://airalo.tpx.lt
       if (!a) continue;
       var url = d ? d[pid] : defaults[pid];
       if (url) {
-        a.setAttribute("href", url);
         a.setAttribute("data-deeplink", url);
+        if (a.tagName === "A") a.setAttribute("href", url);
       }
     }
     if (note) note.textContent = d
@@ -823,13 +823,14 @@ var ESS_CITY_DEEP = {"tokyo": {"name": "Tokyo", "airalo": "https://airalo.tpx.lt
   }
   sel.addEventListener("change", function () { applyCity(sel.value); });
   // Travelpayouts Drive rewrites Klook anchors on load and can restore its first
-  // (stale) URL when the href changes. Open our data-deeplink directly instead.
+  // (stale) URL when the href changes, so every partner CTA opens our data-deeplink
+  // directly; the two Klook CTAs are buttons so Drive never touches them.
   var grid = document.getElementById("compare");
   if (grid) {
     grid.addEventListener("click", function (ev) {
       var t = ev.target;
       while (t && t !== grid) {
-        if (t.tagName === "A" && t.classList.contains("btn") && t.getAttribute("data-deeplink")) {
+        if ((t.tagName === "A" || t.tagName === "BUTTON") && t.classList.contains("btn") && t.getAttribute("data-deeplink")) {
           ev.preventDefault();
           var w = window.open(t.getAttribute("data-deeplink"), "_blank", "noopener,noreferrer");
           if (w) { try { w.opener = null; } catch (err) {} }
