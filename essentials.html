@@ -182,6 +182,10 @@
   .bi-pick em{font-style:normal;font-weight:600;color:var(--muted);}
   .bi-pick .cur{display:inline-block;margin-left:4px;font-weight:700;color:var(--accent-hover);}
   .bi-pick[hidden]{display:none;}
+  .bi-note{display:block;margin:4px 0 0;font-size:.68rem;line-height:1.35;color:var(--muted);}
+  .bi-note[hidden]{display:none;}
+  .bi-open[hidden]{display:none;}
+  .paid-tag[hidden]{display:none;}
   .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 2px;}
   .share-btn{appearance:none;-webkit-appearance:none;font:inherit;font-size:.78rem;font-weight:800;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:9px 15px;min-height:40px;cursor:pointer;white-space:nowrap;}
   .share-btn:hover,.share-btn:focus-visible{background:#FCE7EA;}
@@ -451,6 +455,11 @@
   .toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;}
   .toc a{display:inline-block;text-decoration:none;color:var(--accent-hover);font-size:.82rem;font-weight:700;background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:8px 13px;}
   .toc a:hover,.toc a:focus{background:#FCE7EA;}
+  .city-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 0;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);}
+  .city-picker label{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .city-picker select{font:inherit;font-size:.95rem;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;min-width:220px;max-width:100%;}
+  .city-picker select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .city-picker-note{flex:1 1 100%;margin:0;font-size:.8rem;color:var(--muted);}
   .ess-note{margin:14px 0 0;font-size:.86rem;color:var(--muted);}
   .ess-section{padding:34px 0 6px;}
   .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
@@ -494,6 +503,32 @@
       <span class="eyebrow-line">Travel essentials · Before you go</span>
       <h1>Travel essentials</h1>
       <p class="lead">Compare the bookings that shape a trip — travel insurance, eSIMs, airport transfers, attraction tickets, city passes, tours &amp; experiences, flights and hotels — and see the honest trade-offs before you book.</p>
+      <div class="city-picker" id="cityPicker">
+        <label for="essCitySelect">Destination</label>
+        <select id="essCitySelect" name="city" aria-describedby="essCityNote">
+          <option value="">Choose a destination…</option>
+          <optgroup label="Short trips">
+              <option value="tokyo">Tokyo</option>
+              <option value="singapore">Singapore</option>
+              <option value="paris">Paris</option>
+              <option value="london">London</option>
+              <option value="switzerland">Switzerland</option>
+              <option value="maldives">Maldives</option>
+              <option value="new-york">New York</option>
+          </optgroup>
+          <optgroup label="Long stays">
+              <option value="chiang-mai">Chiang Mai</option>
+              <option value="bali">Bali</option>
+              <option value="da-nang">Da Nang</option>
+              <option value="lisbon">Lisbon</option>
+              <option value="mexico-city">Mexico City</option>
+              <option value="taipei">Taipei</option>
+              <option value="medellin">Medellín</option>
+              <option value="bangkok">Bangkok</option>
+          </optgroup>
+        </select>
+        <p class="city-picker-note" id="essCityNote" role="status" aria-live="polite">Pick a destination to update every partner button on this page to that city's own page.</p>
+      </div>
       <ul class="toc" aria-label="Before you go">
       <li><a href="#checklist">Before you go · Pre-trip checklist</a></li>
       <li><a href="#partner-safetywing">Travel insurance</a></li>
@@ -664,7 +699,7 @@
             </div>
           </details>
           <div class="actions">
-            <a class="btn" href="https://www.klook.com/?aid=150630" data-partner="klook" target="_blank" rel="sponsored noopener noreferrer">Check Klook →</a>
+            <a class="btn" href="https://affiliate.klook.com/redirect?aid=150630&amp;aff_adid=1715597&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fexperiences%2F" data-partner="klook" target="_blank" rel="sponsored noopener noreferrer">Check Klook →</a>
             <span class="paid-note">Affiliate link</span>
           </div>
         </article>
@@ -690,7 +725,7 @@
             </div>
           </details>
           <div class="actions">
-            <a class="btn" href="https://tp.media/click?shmarker=831025&amp;promo_id=3673&amp;source_type=link&amp;type=click&amp;campaign_id=111" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer">Check Kiwi.com flights →</a>
+            <a class="btn" href="https://c111.travelpayouts.com/click?shmarker=831025&amp;promo_id=3791&amp;source_type=customlink&amp;type=click&amp;custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Flang%3Den" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer">Check Kiwi.com flights →</a>
             <span class="paid-note">Affiliate link</span>
           </div>
         </article>
@@ -754,5 +789,51 @@
     <p class="fine">© 2026 TripAllOne</p>
   </div>
 </footer>
+
+<script>
+var ESS_CITY_DEEP = {"tokyo": {"name": "Tokyo", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Fjapan-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Ftokyo%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Ftokyo-attractions-c72181%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc28-tokyo%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DTYO%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D28%26stype%3Dcity%26svalue%3D28%26title%3DTokyo"}, "singapore": {"name": "Singapore", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Fsingapore-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fsingapore%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fsingapore-attractions-c78125%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd?u=https%3A%2F%2Fgocity.com%2Fen%2Fsingapore", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc6-singapore%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DSIN%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D6%26stype%3Dcity%26svalue%3D6%26title%3DSingapore"}, "paris": {"name": "Paris", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Ffrance-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fparis%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fthings-to-do-in-paris-c66746%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd?u=https%3A%2F%2Fgocity.com%2Fen%2Fparis", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc107-paris%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DPAR%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D107%26stype%3Dcity%26svalue%3D107%26title%3DParis"}, "london": {"name": "London", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Funited-kingdom-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Flondon%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Flondon-attractions-c67458%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd?u=https%3A%2F%2Fgocity.com%2Fen%2Flondon", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc106-london%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DLON%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D106%26stype%3Dcity%26svalue%3D106%26title%3DLondon"}, "switzerland": {"name": "Switzerland", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Fswitzerland-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fzurich%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fzurich-attractions-c20%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc138-zurich%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DZRH%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D138%26stype%3Dcity%26svalue%3D138%26title%3DZurich"}, "maldives": {"name": "Maldives", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Fmaldives-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fmale%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc527-male%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DMLE%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fstype%3Ddistrict%26svalue%3D1091%26override%3DMaldives%26title%3DMaldives"}, "new-york": {"name": "New York", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Funited-states-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fnew-york%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fnew-york-attractions-c260932%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd?u=https%3A%2F%2Fgocity.com%2Fen%2Fnew-york", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc93-new-york%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DNYC%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D93%26stype%3Dcity%26svalue%3D93%26title%3DNew%2520York"}, "chiang-mai": {"name": "Chiang Mai", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Fthailand-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fchiang-mai%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fchiang-mai-attractions-c78479%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc5-chiang-mai%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DCNX%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D703137%26stype%3Dcity%26svalue%3D703137%26title%3DChiang%2520Mai"}, "bali": {"name": "Bali", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Findonesia-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fbali%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbali-attractions-c267738%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc8-bali%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DDPS%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fstype%3Dprovince%26svalue%3D8%26override%3DBali%252C%2520Indonesia%26title%3DBali"}, "da-nang": {"name": "Da Nang", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Fvietnam-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fda-nang%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fda-nang-attractions-c82698%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc74-da-nang%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DDAD%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D74%26stype%3Dcity%26svalue%3D74%26title%3DDa%2520Nang"}, "lisbon": {"name": "Lisbon", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Fportugal-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Flisbon%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Flisbon-attractions-c76528%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc308-lisbon%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DLIS%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D308%26stype%3Dcity%26svalue%3D308%26title%3DLisbon"}, "mexico-city": {"name": "Mexico City", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Fmexico-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fmexico-city%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fmexico-city-attractions-c74040%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc5238-mexico-city%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DMEX%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D5238%26stype%3Dcity%26svalue%3D5238%26title%3DMexico%2520City"}, "taipei": {"name": "Taipei", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Ftaiwan-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Ftaipei%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Ftaipei-attractions-c79181%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc19-taipei%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DTPE%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D19%26stype%3Dcity%26svalue%3D19%26title%3DTaipei"}, "medellin": {"name": "Medellín", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Fcolombia-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fmedellin%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fsearch%2Fresult%2F%3Fquery%3Dmedellin", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DMDE%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D45040%26stype%3Dcity%26svalue%3D45040%26title%3DMedellin"}, "bangkok": {"name": "Bangkok", "airalo": "https://airalo.tpx.lt/7rplJBSG?u=https%3A%2F%2Fwww.airalo.com%2Fthailand-esim", "welcomepickups": "https://tpx.lt/uKSuD7Lr?u=https%3A%2F%2Fwww.welcomepickups.com%2Fbangkok%2F", "tiqets": "https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbangkok-attractions-c78586%2F", "gocity": "https://gocity.tpx.lt/H7WqlrEd", "klook": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fdestination%2Fc4-bangkok%2F1001-tours%2F", "kiwi": "https://c111.travelpayouts.com/click?shmarker=831025&promo_id=3791&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Fto%3DBKK%26lang%3Den", "klookhotels": "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fsearchresult%2F%3Fcity_id%3D4%26stype%3Dcity%26svalue%3D4%26title%3DBangkok"}};
+(function () {
+  "use strict";
+  var sel = document.getElementById("essCitySelect");
+  var note = document.getElementById("essCityNote");
+  if (!sel) return;
+  var PIDS = ["airalo", "welcomepickups", "tiqets", "gocity", "klook", "kiwi", "klookhotels"];
+  var DEFAULT_NOTE = "Pick a destination to update every partner button on this page to that city's own page.";
+  var defaults = {};
+  function linkFor(pid) { return document.querySelector("#partner-" + pid + " .actions a.btn"); }
+  for (var i = 0; i < PIDS.length; i++) {
+    var a0 = linkFor(PIDS[i]);
+    if (a0) defaults[PIDS[i]] = a0.getAttribute("href");
+  }
+  function applyCity(slug) {
+    var d = slug && ESS_CITY_DEEP[slug];
+    for (var i = 0; i < PIDS.length; i++) {
+      var pid = PIDS[i];
+      var a = linkFor(pid);
+      if (!a) continue;
+      var url = d ? d[pid] : defaults[pid];
+      if (url) {
+        a.setAttribute("href", url);
+        a.setAttribute("data-deeplink", url);
+      }
+    }
+    if (note) note.textContent = d
+      ? "Showing city links for " + d.name + " — every partner button below opens " + d.name + "'s own page."
+      : DEFAULT_NOTE;
+  }
+  sel.addEventListener("change", function () { applyCity(sel.value); });
+  var qs = String(location.search || "").replace(/^[?]/, "");
+  var params = qs ? qs.split("&") : [];
+  for (var p = 0; p < params.length; p++) {
+    var kv = params[p].split("=");
+    if (kv[0] !== "city" || !kv[1]) continue;
+    var cslug = "";
+    try { cslug = decodeURIComponent(kv[1]); } catch (err) {}
+    var known = false;
+    for (var oi = 0; oi < sel.options.length; oi++) if (sel.options[oi].value === cslug) known = true;
+    if (known) { sel.value = cslug; applyCity(cslug); }
+  }
+})();
+</script>
 </body>
 </html>
