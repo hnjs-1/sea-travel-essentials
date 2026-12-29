@@ -1,12 +1,15 @@
-/* TripAllOne v8 — shared header currency (FX) + language switcher.
+/* TripAllOne v8.1 — shared header currency (FX) + language switcher.
  *
- * - Currency: 16 currencies, live mid-market rates from open.er-api.com
- *   (fallback: api.frankfurter.dev / jsDelivr currency-api / built-in table),
- *   cached in localStorage for 12 hours. Original USD values are kept in
- *   data-usd, so USD -> INR -> JPY -> USD never drifts from rounding.
- * - Language: 12 languages through the Google Translate Website Element,
- *   driven by the googtrans cookie and our own compact dropdown. The stock
- *   Google widget / banner are hidden with CSS + a body-top guard.
+ * - Currency: 63 currencies (16 popular pinned + A–Z), live mid-market rates
+ *   from open.er-api.com (fallback: api.frankfurter.dev / jsDelivr currency-api
+ *   / built-in offline table), cached in localStorage for 12 hours. Original
+ *   USD values are kept in data-usd, so USD -> INR -> JPY -> USD never drifts.
+ *   Each dropdown has an instant search box (code / symbol / name).
+ * - Language: 43 languages (12 popular pinned + A–Z by English name), through
+ *   the Google Translate Website Element, driven by the googtrans cookie and
+ *   our own compact dropdown with an instant search filter. RTL languages
+ *   (Arabic, Hebrew, Persian) flip the document direction and keep prices,
+ *   codes and the header tools LTR-isolated.
  * - Amounts, brand names, IATA codes and data units are wrapped in
  *   notranslate spans so machine translation cannot break them.
  */
@@ -18,49 +21,149 @@
   var STORE_LANG = "tripfx_lang_v1";
   var CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 
+  // 16 popular currencies first (pinned at the top of the dropdown), then the
+  // rest of the Agoda-level roster, alphabetical by ISO code.
   var CURRENCIES = [
-    { code: "USD", sym: "$",   name: "US Dollar",        space: false },
-    { code: "KRW", sym: "₩",   name: "Korean Won",       space: false },
-    { code: "INR", sym: "₹",   name: "Indian Rupee",     space: false },
-    { code: "AUD", sym: "A$",  name: "Australian Dollar", space: false },
-    { code: "GBP", sym: "£",   name: "British Pound",    space: false },
-    { code: "EUR", sym: "€",   name: "Euro",             space: false },
-    { code: "JPY", sym: "¥",   name: "Japanese Yen",     space: false },
-    { code: "SGD", sym: "S$",  name: "Singapore Dollar", space: false },
-    { code: "VND", sym: "₫",   name: "Vietnamese Dong",  space: false },
-    { code: "THB", sym: "฿",   name: "Thai Baht",        space: false },
-    { code: "TWD", sym: "NT$", name: "New Taiwan Dollar", space: false },
-    { code: "IDR", sym: "Rp",  name: "Indonesian Rupiah", space: true },
-    { code: "CAD", sym: "C$",  name: "Canadian Dollar",  space: false },
-    { code: "MXN", sym: "MX$", name: "Mexican Peso",     space: false },
-    { code: "CHF", sym: "CHF", name: "Swiss Franc",      space: true },
-    { code: "KZT", sym: "₸",   name: "Kazakhstani Tenge", space: false }
-  ];
-  var ZERO_DEC = { KRW: 1, JPY: 1, VND: 1, IDR: 1, TWD: 1, KZT: 1 };
+    { code: "USD", sym: "$",   name: "US Dollar",           space: false },
+    { code: "KRW", sym: "₩",   name: "South Korean Won",    space: false },
+    { code: "INR", sym: "₹",   name: "Indian Rupee",        space: false },
+    { code: "AUD", sym: "A$",  name: "Australian Dollar",   space: false },
+    { code: "GBP", sym: "£",   name: "British Pound",       space: false },
+    { code: "EUR", sym: "€",   name: "Euro",                space: false },
+    { code: "JPY", sym: "¥",   name: "Japanese Yen",        space: false },
+    { code: "SGD", sym: "S$",  name: "Singapore Dollar",    space: false },
+    { code: "VND", sym: "₫",   name: "Vietnamese Dong",     space: false },
+    { code: "THB", sym: "฿",   name: "Thai Baht",           space: false },
+    { code: "TWD", sym: "NT$", name: "New Taiwan Dollar",   space: false },
+    { code: "IDR", sym: "Rp",  name: "Indonesian Rupiah",   space: true },
+    { code: "CAD", sym: "C$",  name: "Canadian Dollar",     space: false },
+    { code: "MXN", sym: "MX$", name: "Mexican Peso",        space: false },
+    { code: "CHF", sym: "CHF", name: "Swiss Franc",         space: true },
+    { code: "KZT", sym: "₸",   name: "Kazakhstani Tenge",   space: false },
 
+    { code: "AED", sym: "AED", name: "UAE Dirham",          space: true },
+    { code: "ARS", sym: "AR$", name: "Argentine Peso",      space: false },
+    { code: "BDT", sym: "৳",   name: "Bangladeshi Taka",    space: false },
+    { code: "BGN", sym: "лв",  name: "Bulgarian Lev",       space: true },
+    { code: "BHD", sym: "BD",  name: "Bahraini Dinar",      space: true },
+    { code: "BRL", sym: "R$",  name: "Brazilian Real",      space: false },
+    { code: "CLP", sym: "CL$", name: "Chilean Peso",        space: false },
+    { code: "CNY", sym: "CN¥", name: "Chinese Yuan",        space: false },
+    { code: "COP", sym: "CO$", name: "Colombian Peso",      space: false },
+    { code: "CZK", sym: "Kč",  name: "Czech Koruna",        space: true },
+    { code: "DKK", sym: "kr",  name: "Danish Krone",        space: true },
+    { code: "EGP", sym: "E£",  name: "Egyptian Pound",      space: false },
+    { code: "FJD", sym: "FJ$", name: "Fijian Dollar",       space: false },
+    { code: "GEL", sym: "₾",   name: "Georgian Lari",       space: false },
+    { code: "HKD", sym: "HK$", name: "Hong Kong Dollar",    space: false },
+    { code: "HUF", sym: "Ft",  name: "Hungarian Forint",    space: true },
+    { code: "ILS", sym: "₪",   name: "Israeli New Shekel",  space: false },
+    { code: "ISK", sym: "kr",  name: "Icelandic Króna",     space: true },
+    { code: "KES", sym: "KSh", name: "Kenyan Shilling",     space: true },
+    { code: "KHR", sym: "៛",   name: "Cambodian Riel",      space: false },
+    { code: "KWD", sym: "KD",  name: "Kuwaiti Dinar",       space: true },
+    { code: "LAK", sym: "₭",   name: "Lao Kip",             space: false },
+    { code: "LKR", sym: "Rs",  name: "Sri Lankan Rupee",    space: true },
+    { code: "MAD", sym: "MAD", name: "Moroccan Dirham",     space: true },
+    { code: "MMK", sym: "K",   name: "Myanmar Kyat",        space: true },
+    { code: "MNT", sym: "₮",   name: "Mongolian Tögrög",    space: false },
+    { code: "MOP", sym: "MOP$", name: "Macanese Pataca",    space: false },
+    { code: "MYR", sym: "RM",  name: "Malaysian Ringgit",   space: false },
+    { code: "NGN", sym: "₦",   name: "Nigerian Naira",      space: false },
+    { code: "NOK", sym: "kr",  name: "Norwegian Krone",     space: true },
+    { code: "NPR", sym: "रू",  name: "Nepalese Rupee",      space: true },
+    { code: "NZD", sym: "NZ$", name: "New Zealand Dollar",  space: false },
+    { code: "OMR", sym: "OMR", name: "Omani Rial",          space: true },
+    { code: "PEN", sym: "S/",  name: "Peruvian Sol",        space: true },
+    { code: "PHP", sym: "₱",   name: "Philippine Peso",     space: false },
+    { code: "PKR", sym: "₨",   name: "Pakistani Rupee",     space: false },
+    { code: "PLN", sym: "zł",  name: "Polish Złoty",        space: true },
+    { code: "PYG", sym: "₲",   name: "Paraguayan Guaraní",  space: false },
+    { code: "QAR", sym: "QAR", name: "Qatari Riyal",        space: true },
+    { code: "RON", sym: "lei", name: "Romanian Leu",        space: true },
+    { code: "RUB", sym: "₽",   name: "Russian Ruble",       space: false },
+    { code: "SAR", sym: "SAR", name: "Saudi Riyal",         space: true },
+    { code: "SEK", sym: "kr",  name: "Swedish Krona",       space: true },
+    { code: "TRY", sym: "₺",   name: "Turkish Lira",        space: false },
+    { code: "UAH", sym: "₴",   name: "Ukrainian Hryvnia",   space: false },
+    { code: "UZS", sym: "so'm", name: "Uzbekistani Sum",    space: true },
+    { code: "ZAR", sym: "R",   name: "South African Rand",  space: true }
+  ];
+  var POPULAR_CUR = ["USD", "KRW", "INR", "AUD", "GBP", "EUR", "JPY", "SGD", "VND", "THB", "TWD", "IDR", "CAD", "MXN", "CHF", "KZT"];
+  var ZERO_DEC = { KRW: 1, JPY: 1, VND: 1, IDR: 1, CLP: 1, KZT: 1, UZS: 1, KHR: 1, LAK: 1, MMK: 1, ISK: 1, HUF: 1, PYG: 1 };
+  var THREE_DEC = { KWD: 1, BHD: 1, OMR: 1 };
+
+  // 12 popular languages pinned at the top; the rest sorted A–Z by English name.
+  // `gt` = Google Translate code when it differs (Hebrew is "iw" there).
   var LANGS = [
-    { code: "en",    short: "EN",    name: "English" },
-    { code: "ko",    short: "KO",    name: "한국어" },
-    { code: "hi",    short: "HI",    name: "हिन्दी" },
-    { code: "ja",    short: "JA",    name: "日本語" },
-    { code: "zh-CN", short: "ZH-CN", name: "简体中文" },
-    { code: "zh-TW", short: "ZH-TW", name: "繁體中文" },
-    { code: "vi",    short: "VI",    name: "Tiếng Việt" },
-    { code: "th",    short: "TH",    name: "ไทย" },
-    { code: "es",    short: "ES",    name: "Español" },
-    { code: "fr",    short: "FR",    name: "Français" },
-    { code: "de",    short: "DE",    name: "Deutsch" },
-    { code: "ru",    short: "RU",    name: "Русский" }
-  ];
-  var GT_LANGS = "en,ko,hi,ja,zh-CN,zh-TW,vi,th,es,fr,de,ru";
+    { code: "en",    short: "EN",    native: "English",        en: "English" },
+    { code: "ko",    short: "KO",    native: "한국어",          en: "Korean" },
+    { code: "hi",    short: "HI",    native: "हिन्दी",          en: "Hindi" },
+    { code: "ja",    short: "JA",    native: "日本語",          en: "Japanese" },
+    { code: "zh-CN", short: "ZH-CN", native: "简体中文",        en: "Chinese (Simplified)", alias: "mandarin" },
+    { code: "zh-TW", short: "ZH-TW", native: "繁體中文",        en: "Chinese (Traditional)" },
+    { code: "vi",    short: "VI",    native: "Tiếng Việt",     en: "Vietnamese" },
+    { code: "th",    short: "TH",    native: "ไทย",            en: "Thai" },
+    { code: "es",    short: "ES",    native: "Español",        en: "Spanish" },
+    { code: "fr",    short: "FR",    native: "Français",       en: "French" },
+    { code: "de",    short: "DE",    native: "Deutsch",        en: "German" },
+    { code: "ru",    short: "RU",    native: "Русский",        en: "Russian" },
 
-  // Built-in offline fallback (per 1 USD), snapshot 2026-12-29 (open.er-api.com).
+    { code: "ar",    short: "AR",    native: "العربية",        en: "Arabic", rtl: true },
+    { code: "bn",    short: "BN",    native: "বাংলা",          en: "Bengali" },
+    { code: "bg",    short: "BG",    native: "Български",      en: "Bulgarian" },
+    { code: "ca",    short: "CA",    native: "Català",         en: "Catalan" },
+    { code: "hr",    short: "HR",    native: "Hrvatski",       en: "Croatian" },
+    { code: "cs",    short: "CS",    native: "Čeština",        en: "Czech" },
+    { code: "da",    short: "DA",    native: "Dansk",          en: "Danish" },
+    { code: "nl",    short: "NL",    native: "Nederlands",     en: "Dutch" },
+    { code: "et",    short: "ET",    native: "Eesti",          en: "Estonian" },
+    { code: "tl",    short: "TL",    native: "Filipino",       en: "Filipino", alias: "tagalog" },
+    { code: "fi",    short: "FI",    native: "Suomi",          en: "Finnish" },
+    { code: "el",    short: "EL",    native: "Ελληνικά",       en: "Greek" },
+    { code: "he",    short: "HE",    native: "עברית",          en: "Hebrew", gt: "iw", rtl: true },
+    { code: "hu",    short: "HU",    native: "Magyar",         en: "Hungarian" },
+    { code: "id",    short: "ID",    native: "Bahasa Indonesia", en: "Indonesian" },
+    { code: "it",    short: "IT",    native: "Italiano",       en: "Italian" },
+    { code: "lv",    short: "LV",    native: "Latviešu",       en: "Latvian" },
+    { code: "lt",    short: "LT",    native: "Lietuvių",       en: "Lithuanian" },
+    { code: "ms",    short: "MS",    native: "Bahasa Melayu",  en: "Malay" },
+    { code: "no",    short: "NO",    native: "Norsk",          en: "Norwegian" },
+    { code: "fa",    short: "FA",    native: "فارسی",          en: "Persian", alias: "farsi", rtl: true },
+    { code: "pl",    short: "PL",    native: "Polski",         en: "Polish" },
+    { code: "pt",    short: "PT",    native: "Português",      en: "Portuguese" },
+    { code: "ro",    short: "RO",    native: "Română",         en: "Romanian" },
+    { code: "sr",    short: "SR",    native: "Српски",         en: "Serbian" },
+    { code: "sk",    short: "SK",    native: "Slovenčina",     en: "Slovak" },
+    { code: "sl",    short: "SL",    native: "Slovenščina",    en: "Slovenian" },
+    { code: "sv",    short: "SV",    native: "Svenska",        en: "Swedish" },
+    { code: "ta",    short: "TA",    native: "தமிழ்",          en: "Tamil" },
+    { code: "tr",    short: "TR",    native: "Türkçe",         en: "Turkish" },
+    { code: "uk",    short: "UK",    native: "Українська",     en: "Ukrainian" }
+  ];
+  var POPULAR_LANG = ["en", "ko", "hi", "ja", "zh-CN", "zh-TW", "vi", "th", "es", "fr", "de", "ru"];
+  var GT_LANGS = LANGS.map(function (l) { return l.gt || l.code; }).join(",");
+
+  // Built-in offline fallback (per 1 USD), snapshot 2026-12-29 00:02 UTC (open.er-api.com).
   var FALLBACK_RATES = {
-    USD: 1, KRW: 1338.60, INR: 93.53, AUD: 1.53696, GBP: 0.78283, EUR: 0.93644,
-    JPY: 162.57, SGD: 1.30113, VND: 25973.52, THB: 34.05, TWD: 33.11,
-    IDR: 18461.91, CAD: 1.43526, MXN: 19.90662, CHF: 0.86483, KZT: 455.24
+    USD: 1, KRW: 1338.60, INR: 93.5254, AUD: 1.53696,
+    GBP: 0.782833, EUR: 0.936437, JPY: 162.574, SGD: 1.30113,
+    VND: 25973.52, THB: 34.0499, TWD: 33.1122, IDR: 18461.91,
+    CAD: 1.43526, MXN: 19.9066, CHF: 0.864828, KZT: 455.244,
+    HKD: 7.83833, MYR: 4.16761, PHP: 64.3532, NZD: 1.8597,
+    CNY: 6.69161, MOP: 8.07347, AED: 3.6725, SAR: 3.75,
+    QAR: 3.64, KWD: 0.312253, BHD: 0.376, OMR: 0.384497,
+    ILS: 3.32081, TRY: 51.6562, PLN: 4.15502, CZK: 22.9622,
+    HUF: 342.574, RON: 5.00878, BGN: 1.83154, DKK: 7.00124,
+    NOK: 9.94713, SEK: 10.514, ISK: 127.062, UAH: 44.9688,
+    RUB: 82.0811, BRL: 5.66683, ARS: 1630.00, CLP: 1015.04,
+    COP: 3408.46, PEN: 3.49554, ZAR: 17.8425, EGP: 53.8818,
+    MAD: 10.2638, NGN: 1396.69, KES: 130.136, PKR: 276.677,
+    BDT: 125.409, LKR: 333.517, NPR: 149.654, MMK: 2100.55,
+    KHR: 4080.00, LAK: 22497.15, UZS: 12045.51, GEL: 2.5882,
+    MNT: 3615.82, FJD: 2.32117, PYG: 6197.66
   };
-  var FALLBACK_STAMP = "2026-12-29T00:00:00Z";
+  var FALLBACK_STAMP = "2026-12-29T00:02:31Z";
 
   function byCode(list, code) {
     for (var i = 0; i < list.length; i++) if (list[i].code === code) return list[i];
@@ -68,6 +171,20 @@
   }
   function currencyByCode(code) { return byCode(CURRENCIES, code); }
   function langByCode(code) { return byCode(LANGS, code); }
+
+  function orderList(list, popular) {
+    var pop = [], rest = [];
+    for (var i = 0; i < list.length; i++) {
+      if (popular.indexOf(list[i].code) !== -1) pop.push(list[i]);
+      else rest.push(list[i]);
+    }
+    pop.sort(function (a, b) { return popular.indexOf(a.code) - popular.indexOf(b.code); });
+    return { popular: pop, rest: rest };
+  }
+  var CUR_ORDER = orderList(CURRENCIES, POPULAR_CUR);
+  CUR_ORDER.rest.sort(function (a, b) { return a.code < b.code ? -1 : (a.code > b.code ? 1 : 0); });
+  var LANG_ORDER = orderList(LANGS, POPULAR_LANG);
+  LANG_ORDER.rest.sort(function (a, b) { return a.en < b.en ? -1 : (a.en > b.en ? 1 : 0); });
 
   var state = {
     cur: "USD",
@@ -138,7 +255,10 @@
     var rate = state.rates[code];
     if (!rate || !isFinite(rate)) rate = FALLBACK_RATES[code] || 1;
     var conv = usd * rate;
-    var d = ZERO_DEC[code] ? 0 : (Math.abs(conv) >= 100 ? 0 : 2);
+    var d;
+    if (ZERO_DEC[code]) d = 0;
+    else if (THREE_DEC[code]) d = Math.abs(conv) >= 100 ? 2 : 3;
+    else d = Math.abs(conv) >= 100 ? 0 : 2;
     var num;
     try {
       num = new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(conv);
@@ -362,7 +482,10 @@
     for (var i = 0; i < nodes.length; i++) convertTextNode(nodes[i]);
   }
 
-  var PROTECT_RE = /(TripAllOne|Kiwi\.com|Klook Hotels|Klook|Airalo|SafetyWing|Welcome Pickups|Go City|Tiqets|Travelpayouts|eSIM|UTC\s?[+\-−]\s?\d{1,2}(?::\d{2})?|\b\d{1,4}\s?(?:GB|MB)\b|\b[45]G\b|\bLTE\b|\b(?:USD|KRW|INR|AUD|GBP|EUR|JPY|SGD|VND|THB|TWD|IDR|CAD|MXN|CHF|KZT|ICN|HAN|SGN|BKK|SIN|KUL|DEL|BOM|SYD|MEL|TYO|LON|PAR|NYC|LAX|CNX|DAD|DPS|ZRH|MLE|LIS|MEX|TPE|MDE)\b)/g;
+  var PROTECT_RE = new RegExp(
+    "(TripAllOne|Kiwi\\.com|Klook Hotels|Klook|Airalo|SafetyWing|Welcome Pickups|Go City|Tiqets|Travelpayouts|eSIM|UTC\\s?[+\\-−]\\s?\\d{1,2}(?::\\d{2})?|\\b\\d{1,4}\\s?(?:GB|MB)\\b|\\b[45]G\\b|\\bLTE\\b|\\b(?:" +
+      CURRENCIES.map(function (c) { return c.code; }).join("|") +
+      "|ICN|HAN|SGN|BKK|SIN|KUL|DEL|BOM|SYD|MEL|TYO|LON|PAR|NYC|LAX|CNX|DAD|DPS|ZRH|MLE|LIS|MEX|TPE|MDE)\\b)", "g");
   var PROTECT_SKIP_SEL = "script,style,noscript,textarea,svg,canvas,iframe,select,code,pre,.notranslate,[translate=\"no\"],#google_translate_element";
 
   function protectBrands() {
@@ -449,6 +572,36 @@
   function escHtml(t) {
     return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
+  function norm(s) {
+    s = String(s == null ? "" : s).toLowerCase();
+    try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+    return s.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  }
+  function langLabel(l) {
+    return l.native === l.en ? l.en : l.native + " · " + l.en;
+  }
+  function curSearch(c) {
+    return norm([c.code, c.name, c.sym].join(" "));
+  }
+  function langSearch(l) {
+    return norm([l.code, l.short, l.native, l.en, l.gt || "", l.alias || ""].join(" "));
+  }
+
+  function curOptionHtml(c) {
+    return '<button type="button" class="tfx-opt" role="option" aria-selected="false" data-tfx-kind="cur" data-val="' + escHtml(c.code) + '" data-search="' + escHtml(curSearch(c)) + '">' +
+      '<span class="tfx-opt-main notranslate" translate="no"><span class="tfx-opt-sym">' + escHtml(c.sym) + '</span><span class="tfx-opt-name">' + escHtml(c.name) + '</span></span>' +
+      '<span class="tfx-opt-code notranslate" translate="no">' + escHtml(c.code) + '</span></button>';
+  }
+  function langOptionHtml(l) {
+    return '<button type="button" class="tfx-opt" role="option" aria-selected="false" data-tfx-kind="lang" data-val="' + escHtml(l.code) + '" data-search="' + escHtml(langSearch(l)) + '">' +
+      '<span class="tfx-opt-name notranslate" translate="no" dir="auto">' + escHtml(langLabel(l)) + '</span>' +
+      '<span class="tfx-opt-code notranslate" translate="no">' + escHtml(l.short) + '</span></button>';
+  }
+  function groupHtml(key, title, list, fn) {
+    var s = "";
+    for (var i = 0; i < list.length; i++) s += fn(list[i]);
+    return '<div class="tfx-group" data-tfx-group="' + key + '"><p class="tfx-sec">' + escHtml(title) + '</p>' + s + '</div>';
+  }
 
   function buildTools() {
     var host = document.querySelector("[data-trip-tools]");
@@ -460,27 +613,22 @@
       host.setAttribute("data-trip-tools", "");
       target.appendChild(host);
     }
-    var curHtml = "";
-    for (var i = 0; i < CURRENCIES.length; i++) {
-      var c = CURRENCIES[i];
-      curHtml += '<button type="button" class="tfx-opt" role="option" aria-selected="false" data-tfx-kind="cur" data-val="' + escHtml(c.code) + '">' +
-        '<span class="tfx-opt-main notranslate" translate="no"><span class="tfx-opt-sym">' + escHtml(c.sym) + '</span><span class="tfx-opt-name">' + escHtml(c.name) + '</span></span>' +
-        '<span class="tfx-opt-code notranslate" translate="no">' + escHtml(c.code) + '</span></button>';
-    }
-    var langHtml = "";
-    for (var j = 0; j < LANGS.length; j++) {
-      var l = LANGS[j];
-      langHtml += '<button type="button" class="tfx-opt" role="option" aria-selected="false" data-tfx-kind="lang" data-val="' + escHtml(l.code) + '">' +
-        '<span class="tfx-opt-name notranslate" translate="no">' + escHtml(l.name) + '</span>' +
-        '<span class="tfx-opt-code notranslate" translate="no">' + escHtml(l.short) + '</span></button>';
-    }
+    var curHtml =
+      groupHtml("popular", "Popular", CUR_ORDER.popular, curOptionHtml) +
+      groupHtml("all", "All currencies · A–Z", CUR_ORDER.rest, curOptionHtml);
+    var langHtml =
+      groupHtml("popular", "Popular", LANG_ORDER.popular, langOptionHtml) +
+      groupHtml("all", "All languages · A–Z", LANG_ORDER.rest, langOptionHtml);
+
     host.innerHTML =
       '<div class="tfx" data-tfx="cur">' +
         '<button type="button" class="tfx-btn notranslate" translate="no" data-tfx-btn="cur" aria-haspopup="listbox" aria-expanded="false" aria-controls="tfxCurMenu" aria-label="Display currency">' +
           '<span class="tfx-label" data-tfx-cur-label></span><span class="tfx-caret" aria-hidden="true">▾</span>' +
         '</button>' +
         '<div class="tfx-menu" id="tfxCurMenu" role="listbox" aria-label="Select currency" hidden>' +
-          curHtml +
+          '<div class="tfx-search-wrap"><input type="search" class="tfx-search notranslate" translate="no" data-tfx-search="cur" placeholder="Search currency…" aria-label="Search currency" autocomplete="off" autocapitalize="off" spellcheck="false"></div>' +
+          '<div class="tfx-list" data-tfx-list="cur">' + curHtml +
+          '<p class="tfx-empty" data-tfx-empty="cur" hidden>No match — try a code (HKD) or a name (Won).</p></div>' +
           '<p class="tfx-note" data-tfx-note="cur"></p>' +
         '</div>' +
       '</div>' +
@@ -489,10 +637,19 @@
           '<span class="tfx-label"><span class="tfx-globe" aria-hidden="true">🌐</span><span data-tfx-lang-label></span></span><span class="tfx-caret" aria-hidden="true">▾</span>' +
         '</button>' +
         '<div class="tfx-menu tfx-menu-lang" id="tfxLangMenu" role="listbox" aria-label="Select language" hidden>' +
-          langHtml +
+          '<div class="tfx-search-wrap"><input type="search" class="tfx-search notranslate" translate="no" data-tfx-search="lang" placeholder="Search language…" aria-label="Search language" autocomplete="off" autocapitalize="off" spellcheck="false"></div>' +
+          '<div class="tfx-list" data-tfx-list="lang">' + langHtml +
+          '<p class="tfx-empty" data-tfx-empty="lang" hidden>No match — try “Arabic” or “KO”.</p></div>' +
           '<p class="tfx-note">Machine translation by Google Translate. Brand names, codes and prices stay as shown. Choose EN for the original English.</p>' +
         '</div>' +
       '</div>';
+
+    host.addEventListener("input", function (ev) {
+      var t = ev.target;
+      if (t && t.getAttribute && t.getAttribute("data-tfx-search")) {
+        filterMenu(t.getAttribute("data-tfx-search"), t.value);
+      }
+    });
 
     host.addEventListener("click", function (ev) {
       var t = ev.target;
@@ -502,7 +659,14 @@
           var menu = document.getElementById(kind === "cur" ? "tfxCurMenu" : "tfxLangMenu");
           var open = menu && menu.hidden;
           closeMenus();
-          if (open) { menu.hidden = false; t.setAttribute("aria-expanded", "true"); }
+          if (open) {
+            menu.hidden = false;
+            t.setAttribute("aria-expanded", "true");
+            var inp = menu.querySelector(".tfx-search");
+            if (inp && window.matchMedia && window.matchMedia("(min-width: 721px)").matches) {
+              setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} } }, 20);
+            }
+          }
           return;
         }
         if (t.classList && t.classList.contains("tfx-opt")) {
@@ -516,11 +680,18 @@
         t = t.parentNode;
       }
     });
+
     host.addEventListener("keydown", function (ev) {
-      if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
       var menu = ev.target.closest ? ev.target.closest(".tfx-menu") : null;
       if (!menu) return;
-      var opts = menu.querySelectorAll(".tfx-opt");
+      var isSearch = ev.target.getAttribute && ev.target.getAttribute("data-tfx-search");
+      if (isSearch && ev.key === "Enter") {
+        var first = visibleOpts(menu)[0];
+        if (first) { ev.preventDefault(); first.focus(); }
+        return;
+      }
+      if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
+      var opts = visibleOpts(menu);
       if (!opts.length) return;
       ev.preventDefault();
       var idx = Array.prototype.indexOf.call(opts, document.activeElement);
@@ -530,11 +701,53 @@
     });
   }
 
+  function visibleOpts(menu) {
+    var all = menu.querySelectorAll(".tfx-opt");
+    var out = [];
+    for (var i = 0; i < all.length; i++) if (all[i].style.display !== "none") out.push(all[i]);
+    return out;
+  }
+
+  function filterMenu(kind, query) {
+    var menu = document.getElementById(kind === "cur" ? "tfxCurMenu" : "tfxLangMenu");
+    if (!menu) return 0;
+    var qn = norm(query);
+    var tokens = qn ? qn.split(" ") : [];
+    var groups = menu.querySelectorAll(".tfx-group");
+    var total = 0;
+    for (var g = 0; g < groups.length; g++) {
+      var opts = groups[g].querySelectorAll(".tfx-opt");
+      var vis = 0;
+      for (var i = 0; i < opts.length; i++) {
+        var hay = opts[i].getAttribute("data-search") || "";
+        var show = true;
+        for (var k = 0; k < tokens.length; k++) {
+          if (hay.indexOf(tokens[k]) === -1) { show = false; break; }
+        }
+        opts[i].style.display = show ? "" : "none";
+        if (show) vis++;
+      }
+      groups[g].style.display = vis ? "" : "none";
+      total += vis;
+    }
+    var empty = menu.querySelector(".tfx-empty");
+    if (empty) empty.hidden = total > 0;
+    return total;
+  }
+
+  function resetSearch() {
+    var inputs = document.querySelectorAll(".tfx-search");
+    for (var i = 0; i < inputs.length; i++) inputs[i].value = "";
+    filterMenu("cur", "");
+    filterMenu("lang", "");
+  }
+
   function closeMenus() {
     var menus = document.querySelectorAll(".tfx-menu");
     for (var i = 0; i < menus.length; i++) menus[i].hidden = true;
     var btns = document.querySelectorAll(".tfx-btn[data-tfx-btn]");
     for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-expanded", "false");
+    resetSearch();
   }
 
   // ------------------------------------------------------------ currency set
@@ -576,13 +789,29 @@
     return m ? decodeURIComponent(m[1]) : "";
   }
 
+  function gtCode(code) {
+    var l = langByCode(code);
+    return (l && l.gt) ? l.gt : code;
+  }
+
+  function applyDirection() {
+    var l = langByCode(state.lang) || LANGS[0];
+    var rtl = !!l.rtl;
+    try {
+      var h = document.documentElement;
+      h.setAttribute("lang", l.code);
+      h.setAttribute("dir", rtl ? "rtl" : "ltr");
+      if (rtl) h.classList.add("tfx-rtl"); else h.classList.remove("tfx-rtl");
+    } catch (e) {}
+  }
+
   function setLang(code) {
     if (!langByCode(code)) return;
     var prev = state.lang;
     state.lang = code;
     lsSet(STORE_LANG, code);
     clearGoogtrans();
-    if (code !== "en") writeGoogtrans(code);
+    if (code !== "en") writeGoogtrans(gtCode(code));
     if (code === prev && code === "en") return;
     try { location.reload(); } catch (e) {}
   }
@@ -676,6 +905,7 @@
 
   // -------------------------------------------------------------- public API
   window.TripFX = {
+    version: "8.1",
     fmt: fmt,
     currencies: CURRENCIES,
     languages: LANGS,
@@ -684,7 +914,9 @@
     getRates: function () { return state.rates; },
     getSource: function () { return state.src; },
     setCurrency: setCurrency,
-    setLanguage: setLang
+    setLanguage: setLang,
+    searchCurrency: function (q) { return filterMenu("cur", q); },
+    searchLanguage: function (q) { return filterMenu("lang", q); }
   };
 
   // -------------------------------------------------------------------- init
@@ -698,13 +930,13 @@
     buildTools();
     wrapAmounts();
     wrapProtected();
+    applyDirection();
     applyCurrency();
     updateLabels();
 
     if (state.lang !== "en") {
-      var want = "/en/" + state.lang;
-      if (readGoogtrans() !== want) { clearGoogtrans(); writeGoogtrans(state.lang); }
-      document.documentElement.setAttribute("lang", state.lang);
+      var want = "/en/" + gtCode(state.lang);
+      if (readGoogtrans() !== want) { clearGoogtrans(); writeGoogtrans(gtCode(state.lang)); }
       loadGoogleTranslate();
     } else if (readGoogtrans()) {
       clearGoogtrans();

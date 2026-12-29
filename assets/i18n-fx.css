@@ -1,5 +1,7 @@
-/* TripAllOne v8 — header currency + language switcher (shared by every page)
-   Deep burgundy #9F1239 brand tone, compact on mobile. */
+/* TripAllOne v8.1 — header currency + language switcher (shared by every page)
+   Deep burgundy #9F1239 brand tone, compact on mobile.
+   63 currencies / 43 languages with an instant search filter in each menu,
+   scrollable list, and RTL-safe header + price handling. */
 
 /* ---------- Header tools placement ---------- */
 .topbar-side{display:flex;align-items:center;justify-content:flex-end;gap:8px 10px;flex-wrap:wrap;min-width:0;margin-left:auto;}
@@ -15,22 +17,64 @@
 .tfx-btn .tfx-globe{font-size:.86rem;line-height:1;}
 .tfx-label{display:inline-flex;align-items:center;gap:5px;}
 
-.tfx-menu{position:absolute;right:0;top:calc(100% + 7px);z-index:120;width:236px;max-height:min(68vh,430px);overflow:auto;background:#fff;color:#111827;border:1px solid #e8e1d5;border-radius:16px;box-shadow:0 20px 48px rgba(17,24,39,.26);padding:6px;-webkit-overflow-scrolling:touch;}
+/* ---------- Dropdown panel: fixed search + note, scrollable list ---------- */
+.tfx-menu{position:absolute;right:0;top:calc(100% + 7px);z-index:120;width:256px;max-height:min(72vh,460px);display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#111827;border:1px solid #e8e1d5;border-radius:16px;box-shadow:0 20px 48px rgba(17,24,39,.26);padding:6px;-webkit-overflow-scrolling:touch;}
 .tfx-menu[hidden]{display:none;}
-.tfx-menu.tfx-menu-lang{width:224px;}
-.tfx-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:8px 10px;font-family:inherit;font-size:.85rem;font-weight:600;color:#111827;cursor:pointer;line-height:1.25;}
+.tfx-menu.tfx-menu-lang{width:238px;}
+.tfx-search-wrap{flex:none;padding:2px 2px 7px;background:#fff;border-bottom:1px solid #f0eadf;margin-bottom:2px;}
+.tfx-search{display:block;width:100%;box-sizing:border-box;font-family:inherit;font-size:.82rem;font-weight:600;line-height:1.2;padding:8px 10px;border:1px solid #e8e1d5;border-radius:10px;background:#FAF7F2;color:#111827;outline:none;-webkit-appearance:none;appearance:none;}
+.tfx-search::placeholder{color:#8a8175;font-weight:500;}
+.tfx-search:focus{border-color:#9F1239;background:#fff;box-shadow:0 0 0 2px rgba(159,18,57,.14);}
+.tfx-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 2px;}
+.tfx-sec{margin:8px 8px 3px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9F1239;}
+.tfx-group[hidden]{display:none;}
+.tfx-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:7px 9px;font-family:inherit;font-size:.85rem;font-weight:600;color:#111827;cursor:pointer;line-height:1.25;}
 .tfx-opt:hover,.tfx-opt:focus-visible{background:#FFF1F2;color:#881337;outline:none;}
 .tfx-opt[aria-selected="true"]{background:#FFF1F2;color:#881337;font-weight:800;}
 .tfx-opt-main{display:inline-flex;align-items:center;gap:8px;min-width:0;}
-.tfx-opt-sym{display:inline-block;min-width:30px;font-weight:800;color:#9F1239;font-size:.82rem;}
+.tfx-opt-sym{display:inline-block;min-width:34px;font-weight:800;color:#9F1239;font-size:.82rem;}
 .tfx-opt[aria-selected="true"] .tfx-opt-sym{color:#881337;}
-.tfx-opt-code{font-size:.7rem;color:#6b7280;font-weight:800;letter-spacing:.04em;flex:none;}
+.tfx-opt-code{font-size:.68rem;color:#6b7280;font-weight:800;letter-spacing:.04em;flex:none;}
 .tfx-opt[aria-selected="true"] .tfx-opt-code{color:#9F1239;}
 .tfx-opt-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.tfx-note{margin:6px 4px 4px;padding:8px 4px 3px;border-top:1px solid #e8e1d5;font-size:.66rem;line-height:1.4;color:#6b7280;font-weight:500;}
+.tfx-empty{margin:16px 8px;font-size:.8rem;line-height:1.4;color:#6b7280;text-align:center;font-weight:500;}
+.tfx-empty[hidden]{display:none;}
+.tfx-note{flex:none;margin:4px 4px 2px;padding:8px 4px 3px;border-top:1px solid #e8e1d5;font-size:.66rem;line-height:1.4;color:#6b7280;font-weight:500;}
 
 /* ---------- Amounts protected from machine translation ---------- */
 .fx-amt,.fx-unit{white-space:nowrap;}
+
+/* ---------- RTL safety (Arabic / Hebrew / Persian) ----------
+   Page text flows RTL, but prices, codes, the header row and the search bar
+   keep LTR geometry so the layout never breaks. */
+html[dir="rtl"] .topbar,
+html[dir="rtl"] .head-inner,
+html[dir="rtl"] .topbar-side,
+html[dir="rtl"] .hdr-tools,
+html[dir="rtl"] .topnav,
+html[dir="rtl"] .trust-nav,
+html[dir="rtl"] .search-widget,
+html[dir="rtl"] .search-form,
+html[dir="rtl"] .tfx-btn,
+html[dir="rtl"] .tfx-menu,
+html.translated-rtl .topbar,
+html.translated-rtl .head-inner,
+html.translated-rtl .hdr-tools,
+html.translated-rtl .search-widget,
+html.translated-rtl .search-form{direction:ltr;}
+html[dir="rtl"] .fx-amt,
+html[dir="rtl"] .fx-unit,
+html[dir="rtl"] .tfx-opt-sym,
+html[dir="rtl"] .tfx-opt-code,
+html[dir="rtl"] .tfx-label,
+html[dir="rtl"] .tfx-search,
+html[dir="rtl"] code,
+html.translated-rtl .fx-amt,
+html.translated-rtl .fx-unit,
+html.translated-rtl .tfx-opt-sym,
+html.translated-rtl .tfx-opt-code{direction:ltr;unicode-bidi:isolate;}
+html[dir="rtl"] .tfx-opt{text-align:left;}
+html[dir="rtl"] .tfx-opt-name{direction:auto;unicode-bidi:isolate;}
 
 /* ---------- Google Translate: hide widget, banner and body push-down ---------- */
 #google_translate_element,
@@ -52,9 +96,10 @@ body > .skiptranslate{display:none!important;}
   .hdr-tools{gap:5px;}
   .tfx-btn{font-size:.72rem;padding:6px 9px;min-height:32px;gap:4px;}
   .tfx-btn .tfx-caret{font-size:.58rem;}
-  .tfx-menu{width:208px;}
-  .tfx-menu.tfx-menu-lang{width:196px;}
+  .tfx-menu{width:232px;max-height:min(66vh,400px);}
+  .tfx-menu.tfx-menu-lang{width:220px;}
   .tfx-opt{font-size:.82rem;padding:8px 9px;}
+  .tfx-search{font-size:16px;padding:8px 9px;} /* 16px stops iOS zoom on focus */
   .topbar-side{gap:6px 8px;}
 }
 @media (max-width:600px){
@@ -66,5 +111,7 @@ body > .skiptranslate{display:none!important;}
 }
 @media (max-width:400px){
   .tfx-btn{font-size:.69rem;padding:6px 8px;}
-  .tfx-opt-sym{min-width:26px;}
+  .tfx-opt-sym{min-width:28px;}
+  .tfx-menu{width:216px;}
+  .tfx-menu.tfx-menu-lang{width:206px;}
 }
