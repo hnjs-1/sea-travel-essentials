@@ -1707,7 +1707,6 @@
         var costEl = li.querySelector("[data-cost]");
         if (costEl) {
           if (!on) { costEl.textContent = "Not included"; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
-          else if (noTotal) { costEl.textContent = "Live fare on Kiwi.com — not included in total"; costEl.removeAttribute("data-usd"); }
           else if (fareMissing) { costEl.textContent = ""; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
           else { costEl.textContent = usd(cost); costEl.classList.remove("is-live"); costEl.setAttribute("data-usd", String(cost)); }
         }
