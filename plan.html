@@ -175,7 +175,7 @@
   .bi-name{min-width:0;}
   .bi-name em{font-style:normal;font-weight:600;color:var(--muted);font-size:.72rem;}
   .bi-ico{font-size:.9rem;line-height:1;margin-right:2px;}
-  .bi-open{flex:none;appearance:none;-webkit-appearance:none;font:inherit;font-family:inherit;cursor:pointer;text-decoration:none;font-size:.68rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;min-height:28px;display:inline-flex;align-items:center;white-space:nowrap;}
+  .bi-open{flex:none;appearance:none;-webkit-appearance:none;font:inherit;font-family:inherit;cursor:pointer;text-decoration:none;font-size:.68rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;min-height:28px;display:inline-block;text-align:center;line-height:1.35;white-space:nowrap;}
   .bi-open:hover,.bi-open:focus{background:var(--accent-hover);border-color:var(--accent-hover);}
   .bi-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   .b-item.is-off .bi-open{display:none;}
@@ -187,6 +187,10 @@
   .bi-note[hidden]{display:none;}
   .bi-open[hidden]{display:none;}
   .paid-tag[hidden]{display:none;}
+  .bi-link{display:inline-flex;align-items:center;gap:4px;max-width:100%;}
+  .bi-link[hidden]{display:none;}
+  .b-item.is-off .bi-link{display:none;}
+  .bi-link .bi-open{flex:0 1 auto;min-width:0;white-space:normal;text-align:center;line-height:1.3;}
   .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 2px;}
   .share-btn{appearance:none;-webkit-appearance:none;font:inherit;font-size:.78rem;font-weight:800;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:9px 15px;min-height:40px;cursor:pointer;white-space:nowrap;}
   .share-btn:hover,.share-btn:focus-visible{background:#FCE7EA;}
@@ -203,6 +207,19 @@
   .bi-cost{font-size:.74rem;font-weight:800;color:var(--ink);white-space:nowrap;}
   .bi-cost.is-live{white-space:normal;font-weight:700;color:var(--brand-dark);font-size:.7rem;line-height:1.3;}
   .b-item.is-off .bi-cost{font-weight:600;color:var(--muted);}
+  .bi-fare{display:block;margin:8px 0 0;padding:8px 9px;border:1px dashed #EAD0D7;border-radius:10px;background:var(--soft);}
+  .bi-fare[hidden]{display:none;}
+  .b-item.is-off .bi-fare{display:none;}
+  .bi-fare-label{display:block;font-size:.68rem;font-weight:800;color:var(--brand-dark);line-height:1.3;}
+  .bi-fare-cur{display:inline-block;margin-left:2px;padding:0 5px;border-radius:6px;background:#fff;border:1px solid var(--line);font-size:.62rem;font-weight:800;color:var(--ink);}
+  .bi-fare-row{display:flex;align-items:center;gap:6px;margin-top:5px;}
+  .bi-fare-input{flex:1;min-width:0;font:inherit;font-size:.9rem;font-weight:700;color:var(--ink);background:#fff;border:1px solid #D8DEE5;border-radius:9px;padding:6px 9px;min-height:36px;}
+  .bi-fare-input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+  .bi-fare-clear{flex:none;appearance:none;-webkit-appearance:none;font:inherit;font-size:.68rem;font-weight:800;color:var(--brand-dark);background:#fff;border:1px solid #EAD0D7;border-radius:999px;padding:5px 10px;min-height:32px;cursor:pointer;}
+  .bi-fare-clear[hidden]{display:none;}
+  .bi-fare-clear:disabled{opacity:.4;cursor:not-allowed;}
+  .bi-fare-clear:hover:not(:disabled),.bi-fare-clear:focus-visible{background:var(--accent-soft);}
+  .bi-fare-note{display:block;margin:5px 0 0;font-size:.64rem;line-height:1.35;color:var(--muted);}
   .b-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px;}
   .b-guide{font-size:.84rem;font-weight:800;color:var(--brand-dark);text-decoration:none;}
   .b-guide:hover{color:var(--accent);text-decoration:underline;}
@@ -416,13 +433,28 @@
   .search-panel{padding:18px 0 0;}
   .search-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:12px 16px;}
   .ss-label{display:block;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .ss-main{min-width:0;}
   .search-summary strong{font-size:.95rem;color:var(--ink);}
+  .ss-trip{display:block;margin-top:3px;font-size:.84rem;font-weight:600;color:var(--muted);line-height:1.4;}
+  .ss-trip .notranslate{font-weight:800;color:var(--brand-dark);}
+  .ss-hint{font-weight:700;color:var(--accent);}
   .search-widget--flat{margin-top:12px;box-shadow:var(--shadow-sm);border:1px solid var(--line);}
   .search-widget--flat[hidden]{display:none;}
   .plans-section{padding:34px 0 6px;}
   .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;}
   .plan-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px 18px 18px;}
-  .plan-card.is-selected{border:2px solid var(--accent);box-shadow:0 14px 34px rgba(159,18,57,.14);}
+  .plan-card.is-selected{border:2px solid var(--accent);box-shadow:0 14px 34px rgba(159,18,57,.14);scroll-margin-top:14px;}
+  .b-selected-badge{position:absolute;top:-11px;right:14px;display:none;align-items:center;gap:4px;background:var(--accent);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 11px;box-shadow:0 4px 12px rgba(159,18,57,.28);white-space:nowrap;}
+  .plan-card.is-selected .b-selected-badge{display:inline-flex;}
+  @keyframes planPulse{
+    0%{box-shadow:0 0 0 0 rgba(159,18,57,.42);background:#FFF7F8;}
+    60%{box-shadow:0 0 0 12px rgba(159,18,57,0);background:#FFF7F8;}
+    100%{box-shadow:0 0 0 0 rgba(159,18,57,0);background:var(--card);}
+  }
+  .plan-card.is-pulse{animation:planPulse 1.5s ease-out 1;}
+  @media (prefers-reduced-motion: reduce){ .plan-card.is-pulse{animation:none;} }
+  .plan-status{margin:0 0 12px;font-size:.82rem;font-weight:700;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:12px;padding:9px 12px;line-height:1.45;}
+  .plan-status strong{font-weight:800;}
   .plan-pick{appearance:none;-webkit-appearance:none;align-self:flex-start;font:inherit;font-size:.72rem;font-weight:800;color:var(--brand-dark);background:#fff;border:1px solid #EAD0D7;border-radius:999px;padding:6px 12px;min-height:32px;margin:0 0 10px;cursor:pointer;}
   .plan-pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
   .plan-pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
@@ -511,7 +543,7 @@
       <span class="eyebrow-line">Trip planner</span>
       <h1>Your trip estimate</h1>
       <p class="lead" id="tripSummary">Tokyo · 5 nights · 2 Adults (12+) · From Hanoi (HAN) · Round-trip</p>
-      <p class="ess-note" role="note">Planning estimate, not a booking — flights, meals and local transport are not included. Check current prices with each partner before you buy.</p>
+      <p class="ess-note" role="note">Planning estimate, not a booking — meals and local transport are not included. Flight fares are not estimated: check live prices for your exact route and dates on the flight link, then enter the fare you find to add it to the total.</p>
       <div class="planner-cta">
         <a class="btn" id="topKiwi" href="#" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer" hidden>Check flights on Kiwi.com →</a>
         <span class="bundles-line" id="topKiwiNote" role="note" hidden>Add your departure city and dates to see live fares</span>
@@ -524,9 +556,10 @@
   <section class="search-panel" aria-label="Trip search">
     <div class="wrap">
       <div class="search-summary">
-        <div>
+        <div class="ss-main">
           <span class="ss-label">Your trip</span>
           <strong>Search conditions — edit any time</strong>
+          <span class="ss-trip" id="ssTrip" aria-live="polite"></span>
         </div>
         <button type="button" class="share-btn" id="editSearchBtn" aria-expanded="true" aria-controls="search">Edit search</button>
       </div>
@@ -668,8 +701,9 @@
       <p class="bundles-line" id="planIndia" role="note" hidden>Departing from India? Confirm Airalo eSIM availability before flying, or switch the eSIM item to Local SIM / compare roaming.</p>
       <p class="bundles-line" id="planAssumed" role="note" hidden></p>
       <p class="bundles-line" id="planKlook" role="note" hidden></p>
+      <p class="plan-status" id="planStatus" role="status" aria-live="polite"><span class="plan-status-lead">Selected:</span> <strong class="notranslate" translate="no" id="planStatusName">Mid-range</strong> <span>— adjust any item below, then book with each partner →</span></p>
       <div class="plan-grid" id="planGrid"></div>
-      <p class="bundles-note">Every plan is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flights are priced live on Kiwi.com and are not included in the estimated total. Affiliate links are tagged. Go City passes are offered only for Singapore, Paris, London &amp; New York. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
+      <p class="bundles-note">Every plan is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flight fares are not estimated: check live prices for your exact route and dates using the flight link, then enter the fare you find in the Flights item to add it to the total. Affiliate links are tagged. City passes are offered only for Singapore, Paris, London &amp; New York. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
     </div>
   </section>
 
@@ -908,7 +942,7 @@
 
   // Seven trip items (+ Go City only where a pass is sold). Every CTA is a real affiliate link.
   var PLAN_ITEMS = [
-    { key: "flights", icon: "✈️", label: "Flights", partner: "Kiwi.com", noTotal: true, options: [],
+    { key: "flights", icon: "✈️", label: "Flights", partner: "Kiwi.com", options: [],
       links: [{ label: "Check flights on Kiwi.com →", url: "", partner: "kiwi", aria: "Check flights on Kiwi.com" }] },
     { key: "stays", icon: "🏨", label: "Hotels", partner: "Klook Hotels",
       options: [{ value: "room", label: "Room only" }, { value: "breakfast", label: "+ Breakfast" }],
@@ -937,17 +971,17 @@
 
   var PLANS = [
     { id: "budget", name: "Budget", tag: "Keep costs low",
-      blurb: "Budget stay, eSIMs, essential insurance and light extras — with flights searched live on Kiwi.com.",
+      blurb: "Low-cost stay, essential insurance and light extras — keep costs low.",
       hotelKey: "hotelMin", breakfast: 5,
       defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "transit", tours: "standard", gocity: "2day" },
       enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: false } },
     { id: "mid", name: "Mid-range", tag: "Balance price and comfort",
-      blurb: "Mid-range stay, eSIMs, insurance, private airport transfer and a top tour — the balanced pick for most trips, with flights searched live on Kiwi.com.",
+      blurb: "Comfortable stay, insurance, private airport transfer and a top tour — the balanced pick for most trips.",
       hotelKey: "hotel", breakfast: 10,
       defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "private", tours: "plus", gocity: "2day" },
       enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: false } },
     { id: "luxury", name: "Luxury", tag: "Upgrade your stay",
-      blurb: "Upscale hotel or resort, eSIMs, insurance, private transfer, tours and a city pass where one is sold — with flights searched live on Kiwi.com.",
+      blurb: "Upscale hotel or resort, insurance, private transfer, tours and a city pass where one is sold.",
       hotelKey: "hotelMax", breakfast: 18,
       defaults: { stays: "breakfast", esim: "esim", insurance: "complete", pickup: "private", tours: "plus", gocity: "2day" },
       enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: true } }
@@ -962,7 +996,8 @@
       for (var k2 in b.defaults) planState[b.id].options[k2] = b.defaults[k2];
     }
   })();
-  var state = { plan: "mid" };
+  var state = { plan: "mid", flightUsd: 0 };
+  var datesUserSet = false;
 
   var searchForm = document.getElementById("tripSearchForm");
   var destSelect = document.getElementById("destSelect");
@@ -984,6 +1019,9 @@
   var planAssumed = document.getElementById("planAssumed");
   var planKlook = document.getElementById("planKlook");
   var tripSummary = document.getElementById("tripSummary");
+  var ssTrip = document.getElementById("ssTrip");
+  var planStatus = document.getElementById("planStatus");
+  var planStatusName = document.getElementById("planStatusName");
   var topKiwi = document.getElementById("topKiwi");
   var topKiwiNote = document.getElementById("topKiwiNote");
   var copyTripBtn = document.getElementById("copyTripLink");
@@ -1088,6 +1126,9 @@
   function pct(v) { return (Math.round(v * 100) / 100) + "%"; }
   function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
   function setHtml(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+  // v9.3: skip DOM writes when the value has not changed, so a Google-Translated DOM is not overwritten.
+  function setTextStable(el, text) { if (!el) return; if (el.__v93 === text) return; el.__v93 = text; el.textContent = text; }
+  function setHtmlStable(el, html) { if (!el) return; if (el.__v93 === html) return; el.__v93 = html; el.innerHTML = html; }
   function setMoney(id, v) {
     var el = document.getElementById(id);
     if (!el) return;
@@ -1153,7 +1194,7 @@
   function itemCost(plan, itemKey, option, base, nights, t) {
     var days = nights + 1;
     var pax = chargeablePax(t);
-    if (itemKey === "flights") return 0;
+    if (itemKey === "flights") return state.flightUsd > 0 ? state.flightUsd * pax : 0;
     if (itemKey === "stays") {
       var stay = base[plan.hotelKey] * nights;
       if (option === "breakfast") stay += plan.breakfast * pax * nights;
@@ -1277,11 +1318,12 @@
       var b = PLANS[i];
       var st0 = planState[b.id];
       html += '<article class="plan-card' + (state.plan === b.id ? ' is-selected' : '') + '" data-plan="' + b.id + '">';
+      html += '<span class="b-selected-badge" data-selected-badge>✓ Selected</span>';
       html += '<span class="b-tag">' + escHtml(b.tag) + '</span>';
-      html += '<h3>' + escHtml(b.name) + '</h3>';
+      html += '<h3 class="notranslate" translate="no">' + escHtml(b.name) + '</h3>';
       html += '<p class="b-blurb">' + escHtml(b.blurb) + '</p>';
       html += '<div class="b-total">';
-      html += '<span class="b-total-label">Estimated total, flights not included</span>';
+      html += '<span class="b-total-label" data-total-label>Estimated total, flights not included</span>';
       html += '<span class="b-total-value notranslate" translate="no" data-total>—</span>';
       html += '<span class="b-total-note">Typical estimate · not a live quote</span>';
       html += '<span class="b-total-sub" data-total-sub></span>';
@@ -1297,8 +1339,10 @@
         html += '<label class="bi-check"><input type="checkbox" data-role="include"' + (on ? ' checked' : '') + '><span class="bi-name"><span class="bi-ico" aria-hidden="true">' + it.icon + '</span>' + escHtml(it.label) + ' <em>· ' + escHtml(it.partner) + '</em></span></label>';
         for (var l = 0; l < it.links.length; l++) {
           var lk = it.links[l];
+          html += '<span class="bi-link"' + (it.key === 'flights' ? ' hidden' : '') + '>';
           html += '<button type="button" class="bi-open" data-partner="' + lk.partner + '" data-deeplink="' + escHtml(lk.url) + '" aria-label="' + escHtml(lk.aria) + '"' + (it.key === 'flights' ? ' hidden' : '') + '>' + escHtml(lk.label) + '</button>';
           html += '<span class="paid-tag" data-paid title="Affiliate link"' + (it.key === 'flights' ? ' hidden' : '') + '>Affiliate link</span>';
+          html += '</span>';
         }
         html += '</div>';
         if (it.key === 'flights') html += '<span class="bi-note" data-kiwi-note hidden>' + escHtml(KIWI_EMPTY_NOTE) + '</span>';
@@ -1308,12 +1352,21 @@
           html += '<span class="bi-opt" role="group" aria-label="' + escHtml(it.label) + ' option">';
           for (var o = 0; o < it.options.length; o++) {
             var op = it.options[o];
-            html += '<button type="button" class="bi-opt-btn' + (op.value === opt ? ' is-on' : '') + '" data-opt="' + op.value + '" aria-pressed="' + (op.value === opt ? 'true' : 'false') + '"' + (on ? '' : ' disabled') + '>' + escHtml(op.label) + '</button>';
+            var optProt = (op.label === "Essential" || op.label === "Complete");
+            html += '<button type="button" class="bi-opt-btn' + (op.value === opt ? ' is-on' : '') + (optProt ? ' notranslate' : '') + '" data-opt="' + op.value + '" aria-pressed="' + (op.value === opt ? 'true' : 'false') + '"' + (optProt ? ' translate="no"' : '') + (on ? '' : ' disabled') + '>' + escHtml(op.label) + '</button>';
           }
           html += '</span>';
         }
-        html += '<span class="bi-cost' + (it.noTotal ? ' is-live' : '') + ' notranslate" translate="no" data-cost>—</span>';
+        html += '<span class="bi-cost' + (it.key === 'flights' ? ' is-live' : '') + ' notranslate" translate="no" data-cost>—</span>';
         html += '</div>';
+        if (it.key === 'flights') {
+          html += '<span class="bi-note bi-fare-hint" data-fare-hint>Flight fare: select route &amp; dates — enter the fare you find below to include it in the total.</span>';
+          html += '<div class="bi-fare" data-fare>';
+          html += '<label class="bi-fare-label" for="fare-' + b.id + '">Your flight fare per person <span class="bi-fare-cur notranslate" translate="no" data-fare-cur>(USD)</span></label>';
+          html += '<div class="bi-fare-row"><input type="number" class="bi-fare-input notranslate" translate="no" id="fare-' + b.id + '" data-fare-input inputmode="decimal" min="0" max="1000000" step="1" placeholder="0" autocomplete="off"><button type="button" class="bi-fare-clear" data-fare-clear disabled>Clear</button></div>';
+          html += '<span class="bi-fare-note">Check the live fare for your route and dates, then enter it here — it is added to all three totals instantly.</span>';
+          html += '</div>';
+        }
         if (it.note) html += '<span class="bi-note" data-item-note>' + escHtml(it.note) + '</span>';
         html += '</li>';
       }
@@ -1337,7 +1390,22 @@
       planState[card.getAttribute("data-plan")].enabled[li.getAttribute("data-item")] = !!t.checked;
       updatePlans();
     });
+    planGrid.addEventListener("input", function (ev) {
+      var t = ev.target;
+      if (!t || !t.hasAttribute || !t.hasAttribute("data-fare-input")) return;
+      var v = parseFloat(String(t.value).replace(/,/g, ""));
+      if (!isFinite(v) || v < 0) v = 0;
+      if (v > 1000000) v = 1000000;
+      state.flightUsd = Math.round((v / fareRate()) * 100) / 100;
+      updatePlans();
+    });
     planGrid.addEventListener("click", function (ev) {
+      var fareClear = closestEl(ev.target, "bi-fare-clear");
+      if (fareClear) {
+        state.flightUsd = 0;
+        updatePlans();
+        return;
+      }
       var pickBtn = closestEl(ev.target, "plan-pick");
       if (pickBtn) {
         var pid = pickBtn.getAttribute("data-pick-plan");
@@ -1345,6 +1413,7 @@
           state.plan = pid;
           applyPlanSelection();
           syncUrl();
+          focusPlanCard(closestEl(pickBtn, "plan-card"));
         }
         return;
       }
@@ -1367,8 +1436,27 @@
     });
   }
 
+  var pulseTimer = null;
+  function focusPlanCard(card) {
+    if (!card) return;
+    if (pulseTimer) clearTimeout(pulseTimer);
+    card.classList.remove("is-pulse");
+    try { void card.offsetWidth; } catch (e) {}
+    card.classList.add("is-pulse");
+    pulseTimer = setTimeout(function () { card.classList.remove("is-pulse"); }, 1600);
+    try {
+      if (card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      try { card.scrollIntoView(); } catch (e2) {}
+    }
+  }
+
   function applyPlanSelection() {
     if (!planGrid) return;
+    var selName = "";
+    for (var p = 0; p < PLANS.length; p++) if (PLANS[p].id === state.plan) selName = PLANS[p].name;
+    if (planStatusName && selName) setTextStable(planStatusName, selName);
+    if (planStatus) planStatus.hidden = false;
     var cards = planGrid.querySelectorAll(".plan-card");
     for (var i = 0; i < cards.length; i++) {
       var on = cards[i].getAttribute("data-plan") === state.plan;
@@ -1376,7 +1464,7 @@
       var btn = cards[i].querySelector(".plan-pick");
       if (btn) {
         btn.setAttribute("aria-pressed", on ? "true" : "false");
-        btn.textContent = on ? "Selected plan" : "Use this plan";
+        setTextStable(btn, on ? "Selected plan" : "Use this plan");
       }
     }
   }
@@ -1391,6 +1479,23 @@
   function currentCurrency() {
     if (window.TripFX && window.TripFX.getCurrency) { try { return window.TripFX.getCurrency(); } catch (e) {} }
     try { return localStorage.getItem("tripfx_cur_v1") || "USD"; } catch (e) { return "USD"; }
+  }
+  // v9.3: user-entered flight fare (stored in USD per person, shown in the display currency).
+  var FARE_ZERO_DEC = { KRW: 1, JPY: 1, VND: 1, IDR: 1, CLP: 1, KZT: 1, UZS: 1, KHR: 1, LAK: 1, MMK: 1, ISK: 1, HUF: 1, PYG: 1 };
+  function fareRate() {
+    var cur = currentCurrency();
+    if (cur === "USD") return 1;
+    if (window.TripFX && window.TripFX.getRates) {
+      try { var r = window.TripFX.getRates()[cur]; if (r > 0 && isFinite(r)) return r; } catch (e) {}
+    }
+    return 1;
+  }
+  function fareInputValue() {
+    if (!(state.flightUsd > 0)) return "";
+    var cur = currentCurrency();
+    var v = state.flightUsd * fareRate();
+    if (FARE_ZERO_DEC[cur] || v >= 10000) return String(Math.round(v));
+    return String(Math.round(v * 100) / 100);
   }
   function destCode() {
     var slug = destSelect ? destSelect.value : "tokyo";
@@ -1408,6 +1513,7 @@
       "&infants=" + travelerState.infants +
       "&trip=" + encodeURIComponent(getTripType()) +
       "&plan=" + encodeURIComponent(state.plan) +
+      (state.flightUsd > 0 ? "&fare=" + encodeURIComponent(String(state.flightUsd)) : "") +
       "&currency=" + encodeURIComponent(currentCurrency());
   }
   function syncUrl() {
@@ -1447,6 +1553,7 @@
     else if (p["in"] && parseDateInput(p["in"]) && checkinInput) checkinInput.value = p["in"];
     if (p["return"] && parseDateInput(p["return"]) && checkoutInput) checkoutInput.value = p["return"];
     else if (p.out && parseDateInput(p.out) && checkoutInput) checkoutInput.value = p.out;
+    if (p.depart || p["in"] || p["return"] || p.out) datesUserSet = true;
     if (p.trip === "roundtrip" || p.trip === "oneway") setTripType(p.trip);
     if (p.adults !== undefined || p.children !== undefined || p.infants !== undefined) {
       travelerState = sanitizeTravelers({
@@ -1458,6 +1565,8 @@
       travelerState = sanitizeTravelers({ adults: p.guests, children: 0, infants: 0 });
     }
     if (p.plan === "budget" || p.plan === "mid" || p.plan === "luxury") state.plan = p.plan;
+    var fv = p.fare !== undefined ? parseFloat(p.fare) : 0;
+    state.flightUsd = (isFinite(fv) && fv > 0 && fv <= 1000000) ? Math.round(fv * 100) / 100 : 0;
     return p.currency || null;
   }
   function loadState() {
@@ -1524,10 +1633,23 @@
     var isGocityCity = !!(city && GOCITY_CITIES[slug]);
     var india = !!(ctx.origin && INDIA_AIRPORTS[String(ctx.origin).toUpperCase()]);
 
-    var summary = summaryCity + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + guestLabel +
-      " · From " + originLabel + " · " + (tripType === "oneway" ? "One-way" : "Round-trip");
-    if (tripSummary) tripSummary.textContent = summary;
-    if (planSub) planSub.textContent = summary + " — pick a plan, then customize any item inside.";
+    var dateRange = (ctx.ci && ctx.co) ? (ctx.ci + " → " + ctx.co) : "Dates not set";
+    var originText = String(originLabel).replace(/\s*\([A-Z]{3}\)\s*$/, "");
+    var originCode = (String(originLabel).match(/\(([A-Z]{3})\)/) || [])[1] || "";
+    var originPartHtml = "From " + escHtml(originText);
+    var sumParts = [
+      escHtml(summaryCity),
+      escHtml(dateRange),
+      nights + (nights === 1 ? " night" : " nights"),
+      escHtml(guestLabel),
+      originPartHtml,
+      (tripType === "oneway" ? "One-way" : "Round-trip")
+    ];
+    var summary = sumParts.join(" · ");
+    setHtmlStable(tripSummary, summary);
+    setHtmlStable(planSub, summary + " — pick a plan, then customize any item inside.");
+    setHtmlStable(ssTrip, summary + (datesUserSet ? "" : ' · <span class="ss-hint">Suggested dates — edit in search</span>'));
+    for (var ps = 0; ps < PLANS.length; ps++) if (PLANS[ps].id === state.plan) setTextStable(planStatusName, PLANS[ps].name);
     if (planIndia) planIndia.hidden = !india;
     var hasCuratedPicks = !!(CURATED_PICKS[slug]);
     if (planAssumed) {
@@ -1578,14 +1700,16 @@
           optBtns[k].disabled = !on;
         }
         var noTotal = !!it.noTotal;
+        var fareMissing = key === "flights" && on && !(state.flightUsd > 0);
         var cost = on && !noTotal ? itemCost(b, key, st.options[key], base, nights, pax) : 0;
         var costEl = li.querySelector("[data-cost]");
         if (costEl) {
-          if (!on) { costEl.textContent = "Not included"; costEl.removeAttribute("data-usd"); }
+          if (!on) { costEl.textContent = "Not included"; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
           else if (noTotal) { costEl.textContent = "Live fare on Kiwi.com — not included in total"; costEl.removeAttribute("data-usd"); }
-          else { costEl.textContent = usd(cost); costEl.setAttribute("data-usd", String(cost)); }
+          else if (fareMissing) { costEl.textContent = ""; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
+          else { costEl.textContent = usd(cost); costEl.classList.remove("is-live"); costEl.setAttribute("data-usd", String(cost)); }
         }
-        if (on) { total += cost; included += 1; }
+        if (on && !fareMissing) { total += cost; included += 1; }
         var itemLks = itemLinks(key, b.id, slug, ctx);
         var openBtns = li.querySelectorAll(".bi-open");
         for (var a = 0; a < openBtns.length; a++) {
@@ -1594,15 +1718,19 @@
           openBtns[a].hidden = !hasLink;
           var paidEl = openBtns[a].nextElementSibling;
           if (paidEl && paidEl.classList && paidEl.classList.contains("paid-tag")) paidEl.hidden = !hasLink;
+          var linkWrap = openBtns[a].parentNode;
+          if (linkWrap && linkWrap.classList && linkWrap.classList.contains("bi-link")) linkWrap.hidden = !hasLink;
           if (!hasLink) continue;
           openBtns[a].setAttribute("data-deeplink", l2.url);
           openBtns[a].setAttribute("data-partner", l2.partner);
           openBtns[a].setAttribute("aria-label", l2.aria);
-          openBtns[a].textContent = l2.label;
+          setTextStable(openBtns[a], l2.label);
         }
         if (key === "flights") {
           var kiwiNoteEl = li.querySelector("[data-kiwi-note]");
           if (kiwiNoteEl) kiwiNoteEl.hidden = !!(itemLks[0] && itemLks[0].url);
+          var fareHintEl = li.querySelector("[data-fare-hint]");
+          if (fareHintEl) fareHintEl.hidden = !fareMissing;
         }
         var pickEl = li.querySelector("[data-pick]");
         var pick = pickFor(b.id, slug, key);
@@ -1617,21 +1745,36 @@
         }
       }
       var totalEl = card.querySelector("[data-total]");
-      if (totalEl) { totalEl.textContent = usd(total); totalEl.setAttribute("data-usd", String(total)); }
+      if (totalEl) { setTextStable(totalEl, usd(total)); totalEl.setAttribute("data-usd", String(total)); }
+      var flightIncluded = !!st.enabled.flights && state.flightUsd > 0;
+      var totalLabelEl = card.querySelector("[data-total-label]");
+      setTextStable(totalLabelEl, flightIncluded ? "Estimated total incl. your flight fare" : "Estimated total, flights not included");
       var subEl = card.querySelector("[data-total-sub]");
-      if (subEl) subEl.textContent = guestLabel + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + included + " of " + (isGocityCity ? 7 : 6) + " items included";
+      setTextStable(subEl, guestLabel + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + included + " of " + (isGocityCity ? 7 : 6) + " items included" + (st.enabled.flights && !(state.flightUsd > 0) ? " · flight fare not added" : ""));
       var guide = card.querySelector("[data-guide]");
       if (guide) {
         if (city) {
           guide.hidden = false;
           guide.href = "cities/" + city.slug + ".html";
-          guide.textContent = "Full " + city.name + " Guide →";
+          setTextStable(guide, "Full " + city.name + " Guide →");
         } else {
           guide.hidden = true;
         }
       }
       var excl = card.querySelector("[data-excl]");
-      if (excl) excl.innerHTML = "Excl. flights, meals &amp; local transport — typical estimate " + amtSpan(base.daily, "round") + "/person/day (" + days + " days).";
+      setHtmlStable(excl, (flightIncluded ? "Excl. meals &amp; local transport" : "Excl. flights, meals &amp; local transport") + " — typical estimate " + amtSpan(base.daily, "round") + "/person/day (" + days + " days).");
+    }
+    var curCode = currentCurrency();
+    var fareInps = planGrid.querySelectorAll("[data-fare-input]");
+    for (var fi = 0; fi < fareInps.length; fi++) {
+      var fInp = fareInps[fi];
+      var fareBox = closestEl(fInp, "bi-fare");
+      var curEl = fareBox ? fareBox.querySelector("[data-fare-cur]") : null;
+      var curChanged = !!(curEl && curEl.textContent !== ("(" + curCode + ")"));
+      if (curChanged && curEl) curEl.textContent = "(" + curCode + ")";
+      if (document.activeElement !== fInp || curChanged) fInp.value = fareInputValue();
+      var clearBtn = fareBox ? fareBox.querySelector("[data-fare-clear]") : null;
+      if (clearBtn) clearBtn.disabled = !(state.flightUsd > 0);
     }
     syncUrl();
   }
@@ -1779,8 +1922,8 @@
     setTripType(getTripType());
     updateTrip();
   });
-  if (checkinInput) checkinInput.addEventListener("change", function () { updateTrip(); syncCalcFromTrip(); });
-  if (checkoutInput) checkoutInput.addEventListener("change", function () { updateTrip(); syncCalcFromTrip(); });
+  if (checkinInput) checkinInput.addEventListener("change", function () { datesUserSet = true; updateTrip(); syncCalcFromTrip(); });
+  if (checkoutInput) checkoutInput.addEventListener("change", function () { datesUserSet = true; updateTrip(); syncCalcFromTrip(); });
 
   if (guestToggle) guestToggle.addEventListener("click", function () { setGuestPanel(guestPanel ? guestPanel.hidden : false); });
   if (guestDoneBtn) guestDoneBtn.addEventListener("click", function () { setGuestPanel(false); if (guestToggle) guestToggle.focus(); });

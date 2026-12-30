@@ -473,7 +473,7 @@
   }
 
   var PROTECT_RE = new RegExp(
-    "(TripAllOne|Kiwi\\.com|Klook Hotels|Klook|Airalo|SafetyWing|Welcome Pickups|Go City|Tiqets|Travelpayouts|eSIM|UTC\\s?[+\\-−]\\s?\\d{1,2}(?::\\d{2})?|\\b\\d{1,4}\\s?(?:GB|MB)\\b|\\b[45]G\\b|\\bLTE\\b|\\b(?:" +
+    "(TripAllOne|Kiwi\\.com|Klook Hotels|Klook|Airalo|SafetyWing|Welcome Pickups|Go City|Tiqets|Travelpayouts|eSIM|\\bComplete\\b|\\bEssential\\b|UTC\\s?[+\\-−]\\s?\\d{1,2}(?::\\d{2})?|\\b\\d{1,4}\\s?(?:GB|MB)\\b|\\b[45]G\\b|\\bLTE\\b|\\b(?:" +
       CURRENCIES.map(function (c) { return c.code; }).join("|") +
       "|ICN|HAN|SGN|BKK|SIN|KUL|DEL|BOM|SYD|MEL|TYO|LON|PAR|NYC|LAX|CNX|DAD|DPS|ZRH|MLE|LIS|MEX|TPE|MDE)\\b)", "g");
   var PROTECT_SKIP_SEL = "script,style,noscript,textarea,svg,canvas,iframe,select,code,pre,.notranslate,[translate=\"no\"],#google_translate_element";
