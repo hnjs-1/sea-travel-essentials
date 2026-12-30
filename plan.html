@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trip planner — Compare Trip Budgets | TripAllOne</title>
-<meta name="description" content="Compare budget, mid-range and luxury trip estimates for your stay and travel extras, customize every item, refine your budget and copy your trip link. Check live flight prices on Kiwi.com.">
+<meta name="description" content="Build a Budget, Mid-range or Luxury trip estimate: customize every item, refine your budget and copy your trip link. Flights are checked live on Kiwi.com.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tripallone.com/plan.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TripAllOne">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Trip planner — Compare Trip Budgets | TripAllOne">
-<meta property="og:description" content="Compare budget, mid-range and luxury trip estimates for your stay and travel extras, customize every item, refine your budget and copy your trip link. Check live flight prices on Kiwi.com.">
+<meta property="og:description" content="Build a Budget, Mid-range or Luxury trip estimate: customize every item, refine your budget and copy your trip link. Flights are checked live on Kiwi.com.">
 <meta property="og:url" content="https://tripallone.com/plan.html">
 <meta property="og:image" content="https://tripallone.com/assets/images/hero.jpg">
 <meta property="og:image:width" content="1600">
@@ -19,8 +19,9 @@
 <meta property="og:image:alt" content="The Matterhorn reflected in Stellisee at sunset, Switzerland">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Trip planner — Compare Trip Budgets | TripAllOne">
-<meta name="twitter:description" content="Compare budget, mid-range and luxury trip estimates for your stay and travel extras, customize every item, refine your budget and copy your trip link. Check live flight prices on Kiwi.com.">
+<meta name="twitter:description" content="Build a Budget, Mid-range or Luxury trip estimate: customize every item, refine your budget and copy your trip link. Flights are checked live on Kiwi.com.">
 <meta name="twitter:image" content="https://tripallone.com/assets/images/hero.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TripAllOne", "item": "https://tripallone.com/"}, {"@type": "ListItem", "position": 2, "name": "Trip planner", "item": "https://tripallone.com/plan.html"}]}</script>
 <link rel="icon" type="image/png" href="assets/logo/favicon.png">
 <link rel="stylesheet" href="assets/i18n-fx.css">
 <script src="assets/i18n-fx.js" defer></script>
@@ -466,6 +467,13 @@
   .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.86rem;box-shadow:var(--shadow-sm);}
   .step b{display:block;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin-bottom:4px;}
 
+  /* Home: FAQ (visible FAQ matches the FAQPage JSON-LD) */
+  .faq-list{display:grid;gap:10px;max-width:860px;}
+  details.faq-item{margin:0;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:0 18px;background:var(--card);}
+  details.faq-item summary{font-size:.95rem;padding:14px 0;}
+  details.faq-item .terms-body{padding:0 0 14px;}
+  details.faq-item .terms-body p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.6;}
+
   @media (max-width:960px){
     .preview-grid,.plan-grid,.dest-grid{grid-template-columns:1fr;}
     .steps{grid-template-columns:1fr 1fr;}
@@ -503,6 +511,7 @@
       <span class="eyebrow-line">Trip planner</span>
       <h1>Your trip estimate</h1>
       <p class="lead" id="tripSummary">Tokyo · 5 nights · 2 Adults (12+) · From Hanoi (HAN) · Round-trip</p>
+      <p class="ess-note" role="note">Planning estimate, not a booking — flights, meals and local transport are not included. Check current prices with each partner before you buy.</p>
       <div class="planner-cta">
         <a class="btn" id="topKiwi" href="#" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer" hidden>Check flights on Kiwi.com →</a>
         <span class="bundles-line" id="topKiwiNote" role="note" hidden>Add your departure city and dates to see live fares</span>

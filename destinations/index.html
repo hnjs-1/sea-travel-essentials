@@ -21,6 +21,7 @@
 <meta name="twitter:title" content="Destinations — 15 City Guides | TripAllOne">
 <meta name="twitter:description" content="Explore 15 TripAllOne destination guides — short trips and long stays — with typical hotel and daily-spend estimates and what to book before you go.">
 <meta name="twitter:image" content="https://tripallone.com/assets/images/hero.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ItemList", "@id": "https://tripallone.com/destinations/#list", "name": "TripAllOne destinations", "numberOfItems": 15, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tokyo", "url": "https://tripallone.com/cities/tokyo.html"}, {"@type": "ListItem", "position": 2, "name": "Singapore", "url": "https://tripallone.com/cities/singapore.html"}, {"@type": "ListItem", "position": 3, "name": "Paris", "url": "https://tripallone.com/cities/paris.html"}, {"@type": "ListItem", "position": 4, "name": "London", "url": "https://tripallone.com/cities/london.html"}, {"@type": "ListItem", "position": 5, "name": "Switzerland", "url": "https://tripallone.com/cities/switzerland.html"}, {"@type": "ListItem", "position": 6, "name": "Maldives", "url": "https://tripallone.com/cities/maldives.html"}, {"@type": "ListItem", "position": 7, "name": "New York", "url": "https://tripallone.com/cities/new-york.html"}, {"@type": "ListItem", "position": 8, "name": "Chiang Mai", "url": "https://tripallone.com/cities/chiang-mai.html"}, {"@type": "ListItem", "position": 9, "name": "Bali", "url": "https://tripallone.com/cities/bali.html"}, {"@type": "ListItem", "position": 10, "name": "Da Nang", "url": "https://tripallone.com/cities/da-nang.html"}, {"@type": "ListItem", "position": 11, "name": "Lisbon", "url": "https://tripallone.com/cities/lisbon.html"}, {"@type": "ListItem", "position": 12, "name": "Mexico City", "url": "https://tripallone.com/cities/mexico-city.html"}, {"@type": "ListItem", "position": 13, "name": "Taipei", "url": "https://tripallone.com/cities/taipei.html"}, {"@type": "ListItem", "position": 14, "name": "Medellín", "url": "https://tripallone.com/cities/medellin.html"}, {"@type": "ListItem", "position": 15, "name": "Bangkok", "url": "https://tripallone.com/cities/bangkok.html"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TripAllOne", "item": "https://tripallone.com/"}, {"@type": "ListItem", "position": 2, "name": "Destinations", "item": "https://tripallone.com/destinations/"}]}]}</script>
 <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
 <link rel="stylesheet" href="../assets/i18n-fx.css">
 <script src="../assets/i18n-fx.js" defer></script>
@@ -465,6 +466,13 @@
   .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
   .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.86rem;box-shadow:var(--shadow-sm);}
   .step b{display:block;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin-bottom:4px;}
+
+  /* Home: FAQ (visible FAQ matches the FAQPage JSON-LD) */
+  .faq-list{display:grid;gap:10px;max-width:860px;}
+  details.faq-item{margin:0;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:0 18px;background:var(--card);}
+  details.faq-item summary{font-size:.95rem;padding:14px 0;}
+  details.faq-item .terms-body{padding:0 0 14px;}
+  details.faq-item .terms-body p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.6;}
 
   @media (max-width:960px){
     .preview-grid,.plan-grid,.dest-grid{grid-template-columns:1fr;}
