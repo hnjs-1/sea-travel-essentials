@@ -222,6 +222,31 @@
   .bi-fare-clear:disabled{opacity:.4;cursor:not-allowed;}
   .bi-fare-clear:hover:not(:disabled),.bi-fare-clear:focus-visible{background:var(--accent-soft);}
   .bi-fare-note{display:block;margin:5px 0 0;font-size:.64rem;line-height:1.35;color:var(--muted);}
+  /* v9.4: recent Aviasales fares (Travelpayouts 48h cache via Cloudflare Worker) */
+  .fare-finder{margin:14px 0 18px;padding:14px 14px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);}
+  .fare-finder[hidden]{display:none;}
+  .ff-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+  .ff-ico{font-size:1rem;line-height:1;}
+  .ff-title{margin:0;font-size:.98rem;font-weight:800;color:var(--ink);}
+  .ff-src-tag{margin-left:auto;padding:3px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:.62rem;font-weight:800;color:var(--muted);white-space:nowrap;}
+  .ff-status{margin:4px 0 0;font-size:.8rem;line-height:1.45;color:var(--muted);}
+  .ff-status[hidden],.ff-list[hidden]{display:none;}
+  .ff-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px;}
+  .ff-offer{padding:10px 11px;border:1px dashed #EAD0D7;border-radius:12px;background:var(--soft);}
+  .ff-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;}
+  .ff-price{font-size:1.12rem;font-weight:800;color:var(--brand-dark);line-height:1.2;}
+  .ff-who{font-size:.8rem;font-weight:700;color:var(--ink);}
+  .ff-when{font-size:.72rem;color:var(--muted);}
+  .ff-src{margin:5px 0 0;font-size:.64rem;line-height:1.4;color:var(--muted);}
+  .ff-act{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .ff-use{appearance:none;-webkit-appearance:none;font:inherit;font-size:.76rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:7px 12px;min-height:36px;cursor:pointer;}
+  .ff-use:hover,.ff-use:focus-visible{background:var(--accent-hover);}
+  .ff-use.is-applied{background:var(--brand-dark);border-color:var(--brand-dark);}
+  .ff-link{font-size:.74rem;font-weight:800;color:var(--brand-dark);text-decoration:underline;padding:6px 2px;min-height:32px;display:inline-flex;align-items:center;}
+  .ff-link .notranslate,.ff-src .notranslate{margin:0 2px;}
+  .ff-act .paid-tag{margin-left:0;}
+  @media (max-width:520px){.ff-src-tag{margin-left:0;}}
+
   .b-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px;}
   .b-guide{font-size:.84rem;font-weight:800;color:var(--brand-dark);text-decoration:none;}
   .b-guide:hover{color:var(--accent);text-decoration:underline;}
@@ -545,10 +570,10 @@
       <span class="eyebrow-line">Trip planner</span>
       <h1>Your trip estimate</h1>
       <p class="lead" id="tripSummary">Tokyo · 5 nights · 2 Adults (12+) · From Hanoi (HAN) · Round-trip</p>
-      <p class="ess-note" role="note">Planning estimate, not a booking — meals and local transport are not included. Flight fares are not estimated: check live prices for your exact route and dates on the flight link, then enter the fare you find to add it to the total.</p>
+      <p class="ess-note" role="note">Planning estimate, not a booking — meals and local transport are not included. Flight fares are not estimated: see recent fares found on Aviasales (48h cache) for your route and dates, or check prices on the flight link, then add the fare you find to the total.</p>
       <div class="planner-cta">
         <a class="btn" id="topKiwi" href="#" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer" hidden>Check flights on Kiwi.com →</a>
-        <span class="bundles-line" id="topKiwiNote" role="note" hidden>Add your departure city and dates to see live fares</span>
+        <span class="bundles-line" id="topKiwiNote" role="note" hidden>Add your departure city and dates to check fares</span>
         <button type="button" class="share-btn" id="copyTripLink">Copy trip link</button>
         <span class="share-status" id="copyStatus" role="status" aria-live="polite"></span>
       </div>
@@ -704,8 +729,17 @@
       <p class="bundles-line" id="planAssumed" role="note" hidden></p>
       <p class="bundles-line" id="planKlook" role="note" hidden></p>
       <p class="plan-status" id="planStatus" role="status" aria-live="polite"><span class="plan-status-lead">Selected:</span> <strong class="notranslate" translate="no" id="planStatusName">Mid-range</strong> <span>— adjust any item below, then book with each partner →</span></p>
+      <section class="fare-finder" id="fareFinder" aria-labelledby="fareFinderTitle" hidden>
+        <div class="ff-head">
+          <span class="ff-ico" aria-hidden="true">✈️</span>
+          <h3 class="ff-title" id="fareFinderTitle">Recent fares for this route</h3>
+          <span class="ff-src-tag notranslate" translate="no">Aviasales · 48h cache</span>
+        </div>
+        <p class="ff-status" id="fareStatus" role="status" aria-live="polite" hidden></p>
+        <ul class="ff-list" id="fareList" hidden></ul>
+      </section>
       <div class="plan-grid" id="planGrid"></div>
-      <p class="bundles-note">Every plan is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flight fares are not estimated: check live prices for your exact route and dates using the flight link, then enter the fare you find in the Flights item to add it to the total. Affiliate links are tagged. City passes are offered only for Singapore, Paris, London &amp; New York. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
+      <p class="bundles-note">Every plan is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flight fares are not estimated: see recent fares found on Aviasales (48h cache) for your route and dates, apply one with “Use this fare →”, or enter the fare you find yourself in the Flights item to add it to the total. Affiliate links are tagged. City passes are offered only for Singapore, Paris, London &amp; New York. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
     </div>
   </section>
 
@@ -743,7 +777,7 @@
             </div>
             <div class="field">
               <label for="hotelPerNight">Hotel per room per night (USD)
-                <span class="hint">Typical estimate — edit it and check live rates</span>
+                <span class="hint">Typical estimate — edit it and check current rates</span>
               </label>
               <input id="hotelPerNight" type="number" inputmode="decimal" min="0" max="5000" step="10" value="190">
             </div>
@@ -823,7 +857,7 @@
     <h2>Disclaimer</h2>
     <p><strong>Not financial, legal, tax, or insurance advice.</strong> This page is provided for general information only and does not take into account your personal circumstances. Insurance, money transfer, eSIM, transfer, ticket and booking products are offered by third parties under their own terms, conditions, eligibility rules and privacy policies. We do not guarantee any product, price, coverage, savings, rate or availability.</p>
     <p><strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you sign up or make a purchase through them, we may earn a commission at no extra cost to you. All paid links are marked on the page. This never changes the price you pay.</p>
-    <p class="fine">Always verify current terms, fees, exchange rates and policy wording on the provider's official website before acting. Hotel ranges, daily spend and calculator results shown here are typical estimate values, not live quotes — check current price before booking. Written for English-speaking international travelers. Last updated: December 2026.</p>
+    <p class="fine">Always verify current terms, fees, exchange rates and policy wording on the provider's official website before acting. Hotel ranges, daily spend and calculator results shown here are typical estimate values, not current quotes — check current price before booking. Written for English-speaking international travelers. Last updated: December 2026.</p>
     <p class="foot-links"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></p>
     <p class="fine">© 2026 TripAllOne</p>
   </div>
@@ -928,7 +962,7 @@
       pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
     }
   };
-  var CURATED_LABEL = "Curated pick · verify live price & availability";
+  var CURATED_LABEL = "Curated pick · verify current price & availability";
   // Cities with curated "zero-search" picks (a city preset line is skipped where picks exist).
   var CURATED_PICKS = { "da-nang": DA_NANG_PICKS };
 
@@ -940,7 +974,7 @@
   var GOCITY_BASE = "https://gocity.tpx.lt/H7WqlrEd";
   var SAFETYWING_URL = "https://safetywing.com/nomad-insurance?referenceID=26668066&utm_source=26668066&utm_medium=Ambassador";
   var KLOOK_MAX_NIGHTS = 28;
-  var KIWI_EMPTY_NOTE = "Add your departure city and dates to see live fares";
+  var KIWI_EMPTY_NOTE = "Add your departure city and dates to check fares";
 
   // Seven trip items (+ Go City only where a pass is sold). Every CTA is a real affiliate link.
   var PLAN_ITEMS = [
@@ -1327,7 +1361,7 @@
       html += '<div class="b-total">';
       html += '<span class="b-total-label" data-total-label>Estimated total, flights not included</span>';
       html += '<span class="b-total-value notranslate" translate="no" data-total>—</span>';
-      html += '<span class="b-total-note">Typical estimate · not a live quote</span>';
+      html += '<span class="b-total-note">Typical estimate · not a current quote</span>';
       html += '<span class="b-total-sub" data-total-sub></span>';
       html += '</div>';
       html += '<button type="button" class="plan-pick" data-pick-plan="' + b.id + '" aria-pressed="' + (state.plan === b.id ? 'true' : 'false') + '">' + (state.plan === b.id ? 'Selected plan' : 'Use this plan') + '</button>';
@@ -1366,7 +1400,7 @@
           html += '<div class="bi-fare" data-fare>';
           html += '<label class="bi-fare-label" for="fare-' + b.id + '">Your flight fare per person <span class="bi-fare-cur notranslate" translate="no" data-fare-cur>(USD)</span></label>';
           html += '<div class="bi-fare-row"><input type="number" class="bi-fare-input notranslate" translate="no" id="fare-' + b.id + '" data-fare-input inputmode="decimal" min="0" max="1000000" step="1" placeholder="0" autocomplete="off"><button type="button" class="bi-fare-clear" data-fare-clear disabled>Clear</button></div>';
-          html += '<span class="bi-fare-note">Check the live fare for your route and dates, then enter it here — it is added to all three totals instantly.</span>';
+          html += '<span class="bi-fare-note">Enter the fare you find, or apply a recent Aviasales fare above — it is added to all three totals instantly.</span>';
           html += '</div>';
         }
         if (it.note) html += '<span class="bi-note" data-item-note>' + escHtml(it.note) + '</span>';
@@ -1503,6 +1537,159 @@
     var slug = destSelect ? destSelect.value : "tokyo";
     var m = CITY_DEEP[slug];
     return m && m.air ? m.air : "OTHER";
+  }
+
+  // ------------------------------------------------------------------ //
+  // v9.4: Recent Aviasales fares — Travelpayouts Data API (48h cache) via Cloudflare Worker
+  //   GET https://api.tripallone.com/flight-price?origin=HAN&destination=TYO
+  //       &depart=YYYY-MM-DD&return=YYYY-MM-DD&one_way=0&currency=USD
+  //   Marked always as "Recent fare found on Aviasales (48h cache) · checked … · final price may change".
+  //   Never labelled as live. "Use this fare →" fills the flight-fare inputs (all 3 tier totals).
+  // ------------------------------------------------------------------ //
+  var FLIGHT_API_URL = "https://api.tripallone.com/flight-price";
+  var fareFinder = document.getElementById("fareFinder");
+  var fareStatusEl = document.getElementById("fareStatus");
+  var fareListEl = document.getElementById("fareList");
+  var fareLookup = { key: "", timer: null, seq: 0, data: null, applied: -1 };
+
+  function flightLookupQuery() {
+    var slug = destSelect ? destSelect.value : "tokyo";
+    var m = CITY_DEEP[slug];
+    var origin = originSelect ? String(originSelect.value || "").toUpperCase() : "";
+    var dest = m && m.air ? String(m.air).toUpperCase() : "";
+    var depart = checkinInput ? checkinInput.value : "";
+    var ret = checkoutInput ? checkoutInput.value : "";
+    var oneWay = getTripType() === "oneway";
+    if (!/^[A-Z]{3}$/.test(origin) || !/^[A-Z]{3}$/.test(dest) || origin === dest) return null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(depart)) return null;
+    if (!oneWay && (!/^\d{4}-\d{2}-\d{2}$/.test(ret) || ret <= depart)) return null;
+    return { origin: origin, destination: dest, depart: depart, ret: oneWay ? "" : ret, oneWay: oneWay };
+  }
+  function fmtFareDate(ymd) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ymd || ""));
+    if (!m) return "";
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    try { return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); } catch (e) { return m[2] + "/" + m[3]; }
+  }
+  function fmtChecked(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try { return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; }
+  }
+  function stopsLabel(n) {
+    n = Math.max(0, Math.round(Number(n) || 0));
+    return n === 0 ? "Nonstop" : n + (n === 1 ? " stop" : " stops");
+  }
+  function setFareStatus(text) {
+    if (!fareStatusEl) return;
+    if (!text) { fareStatusEl.hidden = true; fareStatusEl.textContent = ""; return; }
+    fareStatusEl.hidden = false;
+    setTextStable(fareStatusEl, text);
+  }
+  function clearFareOffers() {
+    if (!fareListEl) return;
+    fareListEl.hidden = true;
+    fareListEl.innerHTML = "";
+  }
+  function hideFareFinder() {
+    fareLookup.key = "";
+    fareLookup.data = null;
+    fareLookup.applied = -1;
+    if (fareFinder) fareFinder.hidden = true;
+    setFareStatus("");
+    clearFareOffers();
+  }
+  function renderFareOffers() {
+    if (!fareFinder || !fareListEl) return;
+    var data = fareLookup.data;
+    if (!data || data.found !== true || !(data.offers && data.offers.length)) { clearFareOffers(); return; }
+    var oneWay = !!(data.query && (data.query.one_way === true || data.query.one_way === 1 || data.query.one_way === "1"));
+    var checked = fmtChecked(data.checkedAt);
+    var html = "";
+    for (var i = 0; i < data.offers.length && i < 3; i++) {
+      var o = data.offers[i];
+      if (!o || !(Number(o.price) > 0)) continue;
+      var who = o.airlineName ? (o.airlineName + (o.airline ? " (" + o.airline + ")" : "")) : (o.airline || "Airline");
+      var stops = stopsLabel(o.transfers);
+      if (!oneWay && o.returnTransfers !== null && o.returnTransfers !== undefined) stops += " out · " + stopsLabel(o.returnTransfers) + " back";
+      var dep = fmtFareDate(o.departureAt || (data.query && data.query.depart));
+      var ret = oneWay ? "" : fmtFareDate(o.returnAt || (data.query && data.query["return"]));
+      var when = dep + (ret ? " → " + ret : "");
+      html += '<li class="ff-offer">';
+      html += '<div class="ff-top"><span class="ff-price notranslate" translate="no" data-usd="' + escHtml(String(o.price)) + '">' + usd(o.price) + '</span>';
+      html += '<span class="ff-who notranslate" translate="no">' + escHtml(who) + '</span>';
+      html += '<span class="ff-when">' + escHtml(stops + (when ? " · " + when : "")) + '</span></div>';
+      html += '<p class="ff-src">Recent fare found on Aviasales (48h cache) · checked <span class="notranslate" translate="no">' + escHtml(checked || "—") + '</span> · final price may change</p>';
+      html += '<div class="ff-act">';
+      var applied = fareLookup.applied === i;
+      html += '<button type="button" class="ff-use' + (applied ? ' is-applied' : '') + '" data-fp-use="' + i + '" data-fp-price="' + escHtml(String(o.price)) + '">' + (applied ? 'Fare applied ✓' : 'Use this fare →') + '</button>';
+      if (o.link) html += '<a class="ff-link" href="' + escHtml(o.link) + '" target="_blank" rel="sponsored noopener noreferrer">View on <span class="notranslate" translate="no">Aviasales</span> →</a><span class="paid-tag" data-paid title="Affiliate link">Affiliate link</span>';
+      html += '</div></li>';
+    }
+    fareListEl.innerHTML = html;
+    fareListEl.hidden = !html;
+  }
+  function runFareLookup(q) {
+    if (!fareFinder) return;
+    var key = q.origin + "|" + q.destination + "|" + q.depart + "|" + q.ret + "|" + (q.oneWay ? "1" : "0");
+    if (key === fareLookup.key && fareLookup.data) return;
+    fareLookup.key = key;
+    fareLookup.data = null;
+    fareLookup.applied = -1;
+    var seq = ++fareLookup.seq;
+    fareFinder.hidden = false;
+    clearFareOffers();
+    setFareStatus("Checking recent Aviasales fares (48h cache)…");
+    var url = FLIGHT_API_URL +
+      "?origin=" + encodeURIComponent(q.origin) +
+      "&destination=" + encodeURIComponent(q.destination) +
+      "&depart=" + encodeURIComponent(q.depart) +
+      "&one_way=" + (q.oneWay ? "1" : "0") +
+      "&currency=USD" +
+      (q.oneWay ? "" : "&return=" + encodeURIComponent(q.ret));
+    fetch(url, { method: "GET", mode: "cors" })
+      .then(function (res) { if (!res.ok) throw new Error("http_" + res.status); return res.json(); })
+      .then(function (data) {
+        if (seq !== fareLookup.seq) return;
+        fareLookup.data = data || { found: false };
+        if (fareLookup.data.found === true && fareLookup.data.offers && fareLookup.data.offers.length) {
+          setFareStatus("");
+          renderFareOffers();
+        } else {
+          clearFareOffers();
+          setFareStatus("No recent Aviasales fare found for this route in the last 48h — enter the fare you find below or check Kiwi.com.");
+        }
+      })
+      .catch(function () {
+        if (seq !== fareLookup.seq) return;
+        fareLookup.data = null;
+        clearFareOffers();
+        setFareStatus("Recent Aviasales fares are temporarily unavailable — enter the fare you find below or check Kiwi.com.");
+      });
+  }
+  function scheduleFareLookup() {
+    if (!fareFinder) return;
+    if (fareLookup.timer) { clearTimeout(fareLookup.timer); fareLookup.timer = null; }
+    var q = flightLookupQuery();
+    if (!q) { fareLookup.seq++; hideFareFinder(); return; }
+    fareLookup.timer = setTimeout(function () {
+      fareLookup.timer = null;
+      var q2 = flightLookupQuery();
+      if (!q2) { fareLookup.seq++; hideFareFinder(); return; }
+      runFareLookup(q2);
+    }, 400);
+  }
+  if (fareFinder) {
+    fareFinder.addEventListener("click", function (ev) {
+      var btn = closestEl(ev.target, "ff-use");
+      if (!btn) return;
+      var price = parseFloat(btn.getAttribute("data-fp-price"));
+      if (!isFinite(price) || price <= 0) return;
+      state.flightUsd = Math.round(price * 100) / 100;
+      fareLookup.applied = parseInt(btn.getAttribute("data-fp-use"), 10);
+      updatePlans();
+      renderFareOffers();
+    });
   }
   function buildFragment() {
     return "#v=1" +
@@ -1905,6 +2092,7 @@
   // ------------------------------------------------------------------ //
   function updateTrip() {
     updatePlans();
+    scheduleFareLookup();
   }
   if (searchForm) {
     searchForm.addEventListener("submit", function (ev) {
@@ -1994,6 +2182,7 @@
 
   document.addEventListener("tripfx:change", function () {
     updatePlans();
+    renderFareOffers();
     if (currentPreset) setPresetInfo(currentPreset);
     calculate();
   });
