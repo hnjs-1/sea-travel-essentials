@@ -242,6 +242,7 @@
   .ff-use{appearance:none;-webkit-appearance:none;font:inherit;font-size:.76rem;font-weight:800;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:7px 12px;min-height:36px;cursor:pointer;}
   .ff-use:hover,.ff-use:focus-visible{background:var(--accent-hover);}
   .ff-use.is-applied{background:var(--brand-dark);border-color:var(--brand-dark);}
+  .ff-offer.is-applied{border-style:solid;border-color:var(--brand-dark);background:#fff;}
   .ff-link{font-size:.74rem;font-weight:800;color:var(--brand-dark);text-decoration:underline;padding:6px 2px;min-height:32px;display:inline-flex;align-items:center;}
   .ff-link .notranslate,.ff-src .notranslate{margin:0 2px;}
   .ff-act .paid-tag{margin-left:0;}
@@ -570,7 +571,7 @@
       <span class="eyebrow-line">Trip planner</span>
       <h1>Your trip estimate</h1>
       <p class="lead" id="tripSummary">Tokyo · 5 nights · 2 Adults (12+) · From Hanoi (HAN) · Round-trip</p>
-      <p class="ess-note" role="note">Planning estimate, not a booking — meals and local transport are not included. Flight fares are not estimated: see recent fares found on Aviasales (48h cache) for your route and dates, or check prices on the flight link, then add the fare you find to the total.</p>
+      <p class="ess-note" role="note">Planning estimate, not a booking — meals and local transport are not included. Flight fares are not estimated: when a recent Aviasales fare (48h cache) is found for your route and dates, the lowest one is added to the total automatically — or enter the fare you find yourself in the Flights item.</p>
       <div class="planner-cta">
         <a class="btn" id="topKiwi" href="#" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer" hidden>Check flights on Kiwi.com →</a>
         <span class="bundles-line" id="topKiwiNote" role="note" hidden>Add your departure city and dates to check fares</span>
@@ -739,7 +740,7 @@
         <ul class="ff-list" id="fareList" hidden></ul>
       </section>
       <div class="plan-grid" id="planGrid"></div>
-      <p class="bundles-note">Every plan is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flight fares are not estimated: see recent fares found on Aviasales (48h cache) for your route and dates, apply one with “Use this fare →”, or enter the fare you find yourself in the Flights item to add it to the total. Affiliate links are tagged. City passes are offered only for Singapore, Paris, London &amp; New York. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
+      <p class="bundles-note">Every plan is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flight fares are not estimated: when recent Aviasales fares (48h cache) are found for your route and dates, the lowest one is added to all three totals automatically — pick another fare with “Use this fare →”, or enter the fare you find yourself in the Flights item (final price may change). Affiliate links are tagged. City passes are offered only for Singapore, Paris, London &amp; New York. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
     </div>
   </section>
 
@@ -1361,7 +1362,7 @@
       html += '<div class="b-total">';
       html += '<span class="b-total-label" data-total-label>Estimated total, flights not included</span>';
       html += '<span class="b-total-value notranslate" translate="no" data-total>—</span>';
-      html += '<span class="b-total-note">Typical estimate · not a current quote</span>';
+      html += '<span class="b-total-note" data-total-note>Typical estimate · not a current quote</span>';
       html += '<span class="b-total-sub" data-total-sub></span>';
       html += '</div>';
       html += '<button type="button" class="plan-pick" data-pick-plan="' + b.id + '" aria-pressed="' + (state.plan === b.id ? 'true' : 'false') + '">' + (state.plan === b.id ? 'Selected plan' : 'Use this plan') + '</button>';
@@ -1396,11 +1397,11 @@
         html += '<span class="bi-cost' + (it.key === 'flights' ? ' is-live' : '') + ' notranslate" translate="no" data-cost>—</span>';
         html += '</div>';
         if (it.key === 'flights') {
-          html += '<span class="bi-note bi-fare-hint" data-fare-hint>Flight fare: select route &amp; dates — enter the fare you find below to include it in the total.</span>';
+          html += '<span class="bi-note bi-fare-hint" data-fare-hint>Flight fare: select route &amp; dates — the lowest recent Aviasales fare (48h cache) is added automatically when found, or enter your own fare below.</span>';
           html += '<div class="bi-fare" data-fare>';
           html += '<label class="bi-fare-label" for="fare-' + b.id + '">Your flight fare per person <span class="bi-fare-cur notranslate" translate="no" data-fare-cur>(USD)</span></label>';
           html += '<div class="bi-fare-row"><input type="number" class="bi-fare-input notranslate" translate="no" id="fare-' + b.id + '" data-fare-input inputmode="decimal" min="0" max="1000000" step="1" placeholder="0" autocomplete="off"><button type="button" class="bi-fare-clear" data-fare-clear disabled>Clear</button></div>';
-          html += '<span class="bi-fare-note">Enter the fare you find, or apply a recent Aviasales fare above — it is added to all three totals instantly.</span>';
+          html += '<span class="bi-fare-note">The lowest recent Aviasales fare (48h cache) is added to all three totals automatically when found — type your own fare to replace it.</span>';
           html += '</div>';
         }
         if (it.note) html += '<span class="bi-note" data-item-note>' + escHtml(it.note) + '</span>';
@@ -1433,13 +1434,24 @@
       if (!isFinite(v) || v < 0) v = 0;
       if (v > 1000000) v = 1000000;
       state.flightUsd = Math.round((v / fareRate()) * 100) / 100;
+      // v9.4.1: the user's own entry — auto-apply must never overwrite it for this route
+      fareEdit.key = currentLookupKey();
+      fareEdit.edited = true;
+      var appliedChanged = syncAppliedToFare();
       updatePlans();
+      if (appliedChanged) renderFareOffers();
     });
     planGrid.addEventListener("click", function (ev) {
       var fareClear = closestEl(ev.target, "bi-fare-clear");
       if (fareClear) {
         state.flightUsd = 0;
+        // v9.4.1: Clear is the user's choice — do not auto re-apply a cached fare for this route
+        fareEdit.key = currentLookupKey();
+        fareEdit.edited = true;
+        fareLookup.applied = -1;
+        blurFareInputs();
         updatePlans();
+        renderFareOffers();
         return;
       }
       var pickBtn = closestEl(ev.target, "plan-pick");
@@ -1551,6 +1563,9 @@
   var fareStatusEl = document.getElementById("fareStatus");
   var fareListEl = document.getElementById("fareList");
   var fareLookup = { key: "", timer: null, seq: 0, data: null, applied: -1 };
+  // v9.4.1: the user's own fare (typed, cleared or picked) for one route key — auto-apply never overwrites it
+  // for that same route/dates/trip type. A route or date change resets the flag (scheduleFareLookup).
+  var fareEdit = { key: "", edited: false };
 
   function flightLookupQuery() {
     var slug = destSelect ? destSelect.value : "tokyo";
@@ -1565,6 +1580,10 @@
     if (!oneWay && (!/^\d{4}-\d{2}-\d{2}$/.test(ret) || ret <= depart)) return null;
     return { origin: origin, destination: dest, depart: depart, ret: oneWay ? "" : ret, oneWay: oneWay };
   }
+  function flightLookupKey(q) {
+    return q ? (q.origin + "|" + q.destination + "|" + q.depart + "|" + q.ret + "|" + (q.oneWay ? "1" : "0")) : "";
+  }
+  function currentLookupKey() { return flightLookupKey(flightLookupQuery()); }
   function fmtFareDate(ymd) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ymd || ""));
     if (!m) return "";
@@ -1598,6 +1617,54 @@
     if (fareFinder) fareFinder.hidden = true;
     setFareStatus("");
     clearFareOffers();
+    updatePlans();
+  }
+  function offerMatchesFare(i) {
+    var data = fareLookup.data;
+    if (!data || data.found !== true || !(data.offers && data.offers.length)) return false;
+    if (i < 0 || i >= data.offers.length || i >= 3) return false;
+    var p = Number(data.offers[i] && data.offers[i].price);
+    return isFinite(p) && p > 0 && state.flightUsd > 0 && Math.abs(p - state.flightUsd) < 0.01;
+  }
+  function blurFareInputs() {
+    var ae = document.activeElement;
+    if (ae && ae.hasAttribute && ae.hasAttribute("data-fare-input")) { try { ae.blur(); } catch (e) {} }
+  }
+  // Keep the highlighted fare card tied to the fare that is actually in the totals.
+  function syncAppliedToFare() {
+    var data = fareLookup.data;
+    var newApplied = -1;
+    if (data && data.found === true && data.offers && data.offers.length && state.flightUsd > 0) {
+      for (var i = 0; i < data.offers.length && i < 3; i++) {
+        var p = Number(data.offers[i] && data.offers[i].price);
+        if (isFinite(p) && p > 0 && Math.abs(p - state.flightUsd) < 0.01) { newApplied = i; break; }
+      }
+    }
+    var changed = newApplied !== fareLookup.applied;
+    fareLookup.applied = newApplied;
+    return changed;
+  }
+  // v9.4.1: when a recent fare is found, the cheapest offer goes into the flight-fare input and all 3
+  // tier totals automatically — unless the user typed, cleared or picked a fare for this route.
+  function autoApplyCheapestFare() {
+    var data = fareLookup.data;
+    if (!data || data.found !== true || !(data.offers && data.offers.length)) { renderFareOffers(); return; }
+    if (fareEdit.edited && fareEdit.key === fareLookup.key) {
+      syncAppliedToFare();
+      renderFareOffers();
+      return;
+    }
+    var bestIdx = -1, bestPrice = 0;
+    for (var i = 0; i < data.offers.length && i < 3; i++) {
+      var p = Number(data.offers[i] && data.offers[i].price);
+      if (isFinite(p) && p > 0 && (bestIdx === -1 || p < bestPrice)) { bestIdx = i; bestPrice = p; }
+    }
+    if (bestIdx === -1) { renderFareOffers(); return; }
+    state.flightUsd = Math.round(bestPrice * 100) / 100;
+    fareLookup.applied = bestIdx;
+    blurFareInputs();
+    updatePlans();
+    renderFareOffers();
   }
   function renderFareOffers() {
     if (!fareFinder || !fareListEl) return;
@@ -1615,14 +1682,14 @@
       var dep = fmtFareDate(o.departureAt || (data.query && data.query.depart));
       var ret = oneWay ? "" : fmtFareDate(o.returnAt || (data.query && data.query["return"]));
       var when = dep + (ret ? " → " + ret : "");
-      html += '<li class="ff-offer">';
+      var applied = fareLookup.applied === i && Math.abs(Number(o.price) - state.flightUsd) < 0.01;
+      html += '<li class="ff-offer' + (applied ? ' is-applied' : '') + '">';
       html += '<div class="ff-top"><span class="ff-price notranslate" translate="no" data-usd="' + escHtml(String(o.price)) + '">' + usd(o.price) + '</span>';
       html += '<span class="ff-who notranslate" translate="no">' + escHtml(who) + '</span>';
       html += '<span class="ff-when">' + escHtml(stops + (when ? " · " + when : "")) + '</span></div>';
       html += '<p class="ff-src">Recent fare found on Aviasales (48h cache) · checked <span class="notranslate" translate="no">' + escHtml(checked || "—") + '</span> · final price may change</p>';
       html += '<div class="ff-act">';
-      var applied = fareLookup.applied === i;
-      html += '<button type="button" class="ff-use' + (applied ? ' is-applied' : '') + '" data-fp-use="' + i + '" data-fp-price="' + escHtml(String(o.price)) + '">' + (applied ? 'Fare applied ✓' : 'Use this fare →') + '</button>';
+      html += '<button type="button" class="ff-use' + (applied ? ' is-applied notranslate' : '') + '"' + (applied ? ' translate="no"' : '') + ' data-fp-use="' + i + '" data-fp-price="' + escHtml(String(o.price)) + '">' + (applied ? 'Applied ✓' : 'Use this fare →') + '</button>';
       if (o.link) html += '<a class="ff-link" href="' + escHtml(o.link) + '" target="_blank" rel="sponsored noopener noreferrer">View on <span class="notranslate" translate="no">Aviasales</span> →</a><span class="paid-tag" data-paid title="Affiliate link">Affiliate link</span>';
       html += '</div></li>';
     }
@@ -1631,7 +1698,7 @@
   }
   function runFareLookup(q) {
     if (!fareFinder) return;
-    var key = q.origin + "|" + q.destination + "|" + q.depart + "|" + q.ret + "|" + (q.oneWay ? "1" : "0");
+    var key = flightLookupKey(q);
     if (key === fareLookup.key && fareLookup.data) return;
     fareLookup.key = key;
     fareLookup.data = null;
@@ -1651,10 +1718,11 @@
       .then(function (res) { if (!res.ok) throw new Error("http_" + res.status); return res.json(); })
       .then(function (data) {
         if (seq !== fareLookup.seq) return;
+        if (key !== currentLookupKey()) return;
         fareLookup.data = data || { found: false };
         if (fareLookup.data.found === true && fareLookup.data.offers && fareLookup.data.offers.length) {
           setFareStatus("");
-          renderFareOffers();
+          autoApplyCheapestFare();
         } else {
           clearFareOffers();
           setFareStatus("No recent Aviasales fare found for this route in the last 48h — enter the fare you find below or check Kiwi.com.");
@@ -1662,6 +1730,7 @@
       })
       .catch(function () {
         if (seq !== fareLookup.seq) return;
+        if (key !== currentLookupKey()) return;
         fareLookup.data = null;
         clearFareOffers();
         setFareStatus("Recent Aviasales fares are temporarily unavailable — enter the fare you find below or check Kiwi.com.");
@@ -1672,6 +1741,20 @@
     if (fareLookup.timer) { clearTimeout(fareLookup.timer); fareLookup.timer = null; }
     var q = flightLookupQuery();
     if (!q) { fareLookup.seq++; hideFareFinder(); return; }
+    var routeKey = flightLookupKey(q);
+    if (fareEdit.key !== routeKey) {
+      // Route, dates or trip type changed. Drop a fare that was only auto-applied for the old route
+      // (so a cache-miss route falls back to manual entry instead of showing the old route's price);
+      // a fare the user typed/picked stays until the new route's cheapest arrives.
+      var hadAutoFare = !fareEdit.edited && state.flightUsd > 0;
+      fareEdit.key = routeKey;
+      fareEdit.edited = false;
+      if (hadAutoFare) {
+        state.flightUsd = 0;
+        fareLookup.applied = -1;
+        updatePlans();
+      }
+    }
     fareLookup.timer = setTimeout(function () {
       fareLookup.timer = null;
       var q2 = flightLookupQuery();
@@ -1687,6 +1770,9 @@
       if (!isFinite(price) || price <= 0) return;
       state.flightUsd = Math.round(price * 100) / 100;
       fareLookup.applied = parseInt(btn.getAttribute("data-fp-use"), 10);
+      fareEdit.key = currentLookupKey();
+      fareEdit.edited = true;
+      blurFareInputs();
       updatePlans();
       renderFareOffers();
     });
@@ -1702,7 +1788,7 @@
       "&infants=" + travelerState.infants +
       "&trip=" + encodeURIComponent(getTripType()) +
       "&plan=" + encodeURIComponent(state.plan) +
-      (state.flightUsd > 0 ? "&fare=" + encodeURIComponent(String(state.flightUsd)) : "") +
+      (state.flightUsd > 0 ? "&fare=" + encodeURIComponent(String(state.flightUsd)) + ((fareEdit.edited && fareEdit.key === currentLookupKey()) ? "&faresrc=manual" : "") : "") +
       "&currency=" + encodeURIComponent(currentCurrency());
   }
   function syncUrl() {
@@ -1756,6 +1842,9 @@
     if (p.plan === "budget" || p.plan === "mid" || p.plan === "luxury") state.plan = p.plan;
     var fv = p.fare !== undefined ? parseFloat(p.fare) : 0;
     state.flightUsd = (isFinite(fv) && fv > 0 && fv <= 1000000) ? Math.round(fv * 100) / 100 : 0;
+    // v9.4.1: a fare the user typed, cleared or picked travels with faresrc=manual → never auto-overwrite it
+    fareEdit.key = currentLookupKey();
+    fareEdit.edited = !!(state.flightUsd > 0 && p.faresrc === "manual");
     return p.currency || null;
   }
   function loadState() {
@@ -1935,8 +2024,11 @@
       var totalEl = card.querySelector("[data-total]");
       if (totalEl) { setTextStable(totalEl, usd(total)); totalEl.setAttribute("data-usd", String(total)); }
       var flightIncluded = !!st.enabled.flights && state.flightUsd > 0;
+      var cachedFareIncluded = flightIncluded && offerMatchesFare(fareLookup.applied);
       var totalLabelEl = card.querySelector("[data-total-label]");
-      setTextStable(totalLabelEl, flightIncluded ? "Estimated total incl. your flight fare" : "Estimated total, flights not included");
+      setTextStable(totalLabelEl, !flightIncluded ? "Estimated total, flights not included" : (cachedFareIncluded ? "Estimated total incl. recent Aviasales fare (48h cache)" : "Estimated total incl. your flight fare"));
+      var totalNoteEl = card.querySelector("[data-total-note]");
+      if (totalNoteEl) setTextStable(totalNoteEl, cachedFareIncluded ? "48h-cache reference fare · final price may change" : "Typical estimate · not a current quote");
       var subEl = card.querySelector("[data-total-sub]");
       setTextStable(subEl, guestLabel + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + included + " of " + (isGocityCity ? 7 : 6) + " items included" + (st.enabled.flights && !(state.flightUsd > 0) ? " · flight fare not added" : ""));
       var guide = card.querySelector("[data-guide]");
@@ -2212,6 +2304,7 @@
     renderTravelers();
     applyPlanSelection();
     updateTrip();
+    renderFareOffers();
     syncCalcFromTrip();
     if (cur) {
       wantCurrency = cur;
