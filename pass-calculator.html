@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go City Pass Calculator: London &amp; Paris 3-Day Break-Even | TripAllOne</title>
+<meta name="description" content="Free break-even calculator: tick the sights you plan to visit and compare 3-day Go City All-Inclusive prices with official single-ticket prices in London and Paris — including an honest verdict when the pass costs more.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tripallone.com/pass-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TripAllOne">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Go City Pass Calculator: London &amp; Paris 3-Day Break-Even | TripAllOne">
+<meta property="og:description" content="Tick the sights you plan to visit and see whether a 3-day Go City pass saves money — or whether single tickets (or a Paris Museum Pass) are the better deal.">
+<meta property="og:url" content="https://tripallone.com/pass-calculator.html">
+<meta property="og:image" content="https://tripallone.com/assets/images/paris.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="563">
+<meta property="og:image:alt" content="Eiffel Tower and the Paris skyline under a warm sunset sky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Go City Pass Calculator: London &amp; Paris 3-Day Break-Even | TripAllOne">
+<meta name="twitter:description" content="Tick the sights you plan to visit and see whether a 3-day Go City pass saves money — or whether single tickets (or a Paris Museum Pass) are the better deal.">
+<meta name="twitter:image" content="https://tripallone.com/assets/images/paris.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://tripallone.com/pass-calculator.html#webpage", "url": "https://tripallone.com/pass-calculator.html", "name": "Go City Pass Calculator: London & Paris 3-Day Break-Even | TripAllOne", "description": "Break-even calculator comparing 3-day Go City All-Inclusive list prices with official single-ticket prices for London and Paris.", "isPartOf": {"@id": "https://tripallone.com/#website"}, "inLanguage": "en", "dateModified": "2027-01-01"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TripAllOne", "item": "https://tripallone.com/"}, {"@type": "ListItem", "position": 2, "name": "Pass calculator", "item": "https://tripallone.com/pass-calculator.html"}]}, {"@type": "FAQPage", "@id": "https://tripallone.com/pass-calculator.html#faq", "mainEntity": [{"@type": "Question", "name": "Is the Go City pass worth it in Paris?", "acceptedAnswer": {"@type": "Answer", "text": "At list prices checked on 2027-01-01, usually no for a 3-day trip: the eight popular Paris sights on this page add up to about €187.80, while the Go City Paris All-Inclusive 3-day pass costs €259. The pass only saves money if you add about €71 more in included experiences. For museum-heavy trips, a Paris Museum Pass (4-day €105) plus a few single tickets often costs less."}}, {"@type": "Question", "name": "Is the Go City pass worth it in London?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many sights you visit. At list prices checked on 2026-12-31, the seven popular London sights on this page total £197.00–£198.80 — almost the same as the £199 All-Inclusive 3-day pass. Visiting six of them makes the pass roughly £18 more expensive; an eighth included sight makes the pass cheaper. Promo prices can change the answer."}}, {"@type": "Question", "name": "Does Go City include the Eiffel Tower summit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Go City includes Reserved Access: Stairs to Second Floor only — the summit lift is not included and costs €36.70 separately."}}, {"@type": "Question", "name": "How often are these prices updated?", "acceptedAnswer": {"@type": "Answer", "text": "The figures are official list prices checked on London 2026-12-31 and Paris 2027-01-01. They are planning estimates, not quotes: promotions, dynamic pricing, dates and season can change what you pay, so always check the current price before booking."}}]}]}</script>
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="stylesheet" href="assets/i18n-fx.css">
+<script src="assets/i18n-fx.js" defer></script>
+<style>
+  :root{
+    --ink:#111827; --muted:#5b6470; --paper:#faf9f6; --card:#ffffff; --line:#e8e1d5;
+    --accent:#9F1239; --accent-hover:#881337; --accent-soft:#FFF1F2;
+    --brand:#9F1239; --brand-dark:#881337; --soft:#F7F5F1;
+    --neutral:#475569; --neutral-bg:#F3F4F6; --neutral-line:#E2E5E9;
+    --radius:22px; --shadow:0 14px 40px rgba(17,24,39,.10); --shadow-sm:0 6px 18px rgba(17,24,39,.07);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  [hidden]{display:none !important;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
+  h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;}
+  .disclosure{background:#111827;color:#ffffff;padding:9px 16px;font-size:.82rem;line-height:1.45;text-align:center;}
+  .disclosure strong{color:#FECDD3;}
+
+  .topnav{display:flex;flex-wrap:wrap;gap:5px 6px;justify-content:flex-end;}
+  .topnav a{color:#fff;text-decoration:none;font-size:.84rem;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);}
+  .topnav a:hover,.topnav a:focus{background:rgba(255,255,255,.22);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center;font-weight:700;font-size:.92rem;padding:12px 20px;border-radius:999px;background:var(--accent);color:#fff;border:1px solid var(--accent);min-height:46px;transition:transform .15s ease,background .15s ease;}
+  .btn:hover,.btn:focus{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px);}
+  .btn.secondary{background:#fff;color:var(--accent-hover);border-color:#EAD0D7;}
+  .btn.secondary:hover,.btn.secondary:focus{background:var(--accent-soft);}
+
+  /* ---------- Header (same 3-menu header as the rest of the site) ---------- */
+  .site-head{background:#9F1239;background:linear-gradient(120deg,#9F1239 0%,#881337 100%);color:#fff;}
+  .site-head .head-inner{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;}
+  .site-head .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.22rem;letter-spacing:-.01em;}
+  .site-head .brand-mark{display:block;width:32px;height:32px;flex:none;border-radius:8px;}
+  .site-head .topbar-side{display:flex;align-items:center;justify-content:flex-end;gap:8px 10px;flex-wrap:wrap;min-width:0;margin-left:auto;}
+  .topnav a[aria-current="page"]{background:#fff;color:#881337;border-color:#fff;}
+
+  /* ---------- Page head ---------- */
+  .page-head{padding:30px 0 4px;}
+  .page-head .eyebrow-line{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px;}
+  .page-head h1{margin:0 0 8px;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.1;letter-spacing:-.02em;}
+  .page-head .lead{margin:0;color:var(--muted);font-size:1rem;max-width:74ch;}
+  .stamp{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.76rem;font-weight:800;color:var(--ink);box-shadow:var(--shadow-sm);}
+  .stamp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;}
+  .head-note{margin:10px 0 0;font-size:.8rem;color:var(--muted);max-width:78ch;}
+
+  /* ---------- City tabs ---------- */
+  .calc-wrap{padding-top:20px;}
+  .city-tabs{display:inline-flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow-sm);max-width:100%;}
+  .city-tab{appearance:none;-webkit-appearance:none;font:inherit;font-weight:800;font-size:.95rem;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:9px 20px;min-height:46px;cursor:pointer;display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;}
+  .city-tab .tab-sub{font-size:.76rem;font-weight:700;opacity:.8;}
+  .city-tab:hover,.city-tab:focus-visible{background:var(--accent-soft);color:var(--brand-dark);}
+  .city-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .city-tab[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(159,18,57,.25);}
+  .city-panel{margin-top:16px;}
+
+  /* ---------- City photo band ---------- */
+  .city-band{position:relative;margin:0;border-radius:20px;overflow:hidden;height:190px;box-shadow:var(--shadow-sm);background:#111827;}
+  .city-band img{width:100%;height:100%;object-fit:cover;object-position:center 60%;}
+  .city-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,24,39,0) 20%,rgba(17,24,39,.78) 100%);}
+  .city-band-txt{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;color:#fff;display:flex;flex-direction:column;gap:2px;}
+  .city-band-kicker{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FECDD3;}
+  .city-band-title{font-family:var(--serif);font-weight:700;font-size:1.42rem;line-height:1.18;}
+  .city-band-sub{font-size:.8rem;color:#E5E7EB;}
+
+  /* ---------- Calculator layout ---------- */
+  .calc-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:18px;}
+  .calc-main{min-width:0;}
+  .calc-side{display:grid;gap:16px;min-width:0;}
+
+  .cond-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px 12px;box-shadow:var(--shadow-sm);margin-bottom:12px;}
+  .cond-label{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .seg{display:flex;background:#F3F1EC;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;}
+  .seg label{flex:1;position:relative;display:block;text-align:center;cursor:pointer;}
+  .seg input{position:absolute;opacity:0;width:1px;height:1px;}
+  .seg span{display:block;padding:8px 10px;border-radius:999px;font-weight:800;font-size:.88rem;color:var(--muted);min-height:42px;line-height:26px;}
+  .seg input:checked + span{background:var(--accent);color:#fff;box-shadow:0 6px 14px rgba(159,18,57,.22);}
+  .seg input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px;}
+  .cond-note{margin:10px 0 0;font-size:.8rem;color:var(--muted);line-height:1.5;}
+
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;align-items:center;}
+  .preset-btn{appearance:none;-webkit-appearance:none;font:inherit;font-size:.8rem;font-weight:800;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap;}
+  .preset-btn:hover,.preset-btn:focus-visible{background:#FCE7EA;}
+  .preset-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* ---------- Attraction checklist ---------- */
+  .attr-list{display:grid;gap:10px;}
+  .attr{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:var(--shadow-sm);cursor:pointer;transition:border-color .15s ease,background .15s ease;}
+  .attr:hover{border-color:#D6C8B2;}
+  .attr.is-on{border-color:#E7B9C5;background:linear-gradient(180deg,#FFFFFF 0%,#FFF8F9 100%);}
+  .attr input[type="checkbox"]{width:22px;height:22px;margin:2px 0 0;accent-color:#9F1239;cursor:pointer;flex:none;}
+  .attr:focus-within{outline:2px solid var(--accent);outline-offset:2px;}
+  .attr-body{display:block;min-width:0;}
+  .attr-name{display:block;font-weight:800;font-size:.95rem;line-height:1.3;color:var(--ink);}
+  .attr-note{display:block;margin-top:3px;font-size:.78rem;color:var(--muted);line-height:1.5;}
+  .attr-note-warn{color:#7C2D12;font-weight:600;}
+  .attr-tags{display:flex;flex-wrap:wrap;gap:0;}
+  .tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:999px;background:#F3F4F6;color:#475569;border:1px solid #E2E5E9;margin:6px 6px 0 0;white-space:nowrap;}
+  .tag-pass{background:var(--accent-soft);color:var(--brand-dark);border-color:#F5CFD8;}
+  .tag-warn{background:#FEF3C7;color:#92400E;border-color:#FDE68A;}
+  .attr-price{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;padding-top:1px;}
+  .attr-price b{font-size:1rem;font-weight:800;color:var(--ink);white-space:nowrap;}
+  .attr-price small{font-size:.68rem;font-weight:700;color:var(--muted);white-space:nowrap;}
+
+  /* ---------- Verdict card ---------- */
+  .verdict-card{background:#fff;border:2px solid var(--accent);border-radius:22px;box-shadow:0 16px 40px rgba(159,18,57,.13);padding:16px 16px 16px;}
+  .verdict-card[data-state="skip"]{border-color:#64748B;box-shadow:0 14px 34px rgba(71,85,105,.14);background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);}
+  .verdict-card[data-state="near"]{border-color:#B45309;box-shadow:0 14px 34px rgba(180,83,9,.13);background:linear-gradient(180deg,#FFFFFF 0%,#FFFBEB 100%);}
+  .verdict-card[data-state="empty"]{border-color:#94A3B8;box-shadow:var(--shadow-sm);}
+  .verdict-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;}
+  .verdict-eyebrow{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .verdict-badge{display:inline-flex;align-items:center;border-radius:999px;padding:6px 14px;color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.01em;background:var(--accent);white-space:nowrap;}
+  .verdict-card[data-state="skip"] .verdict-badge{background:#475569;}
+  .verdict-card[data-state="near"] .verdict-badge{background:#B45309;}
+  .verdict-card[data-state="empty"] .verdict-badge{background:#64748B;}
+
+  .verdict-stats{margin:12px 0 0;padding:0;}
+  .vrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);}
+  .vrow dt{font-size:.82rem;color:var(--muted);font-weight:600;margin:0;}
+  .vrow dd{margin:0;font-size:1.05rem;font-weight:800;color:var(--ink);text-align:right;}
+  .vrow-diff dd{font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.4;}
+  .vrow-diff dd b{font-weight:800;white-space:nowrap;}
+  .diff-save,.diff-even{display:none;}
+  .verdict-card[data-dir="save"] .diff-save{display:inline;}
+  .verdict-card[data-dir="save"] .diff-more{display:none;}
+  .verdict-card[data-dir="even"] .diff-even{display:inline;}
+  .verdict-card[data-dir="even"] .diff-more{display:none;}
+
+  .verdict-states{margin:10px 0 0;}
+  .vstate{display:none;margin:0;font-size:.88rem;line-height:1.55;color:var(--ink);}
+  .verdict-card[data-state="empty"] .vstate[data-vstate="empty"]{display:block;}
+  .verdict-card[data-state="skip"] .vstate[data-vstate="skip"]{display:block;}
+  .verdict-card[data-state="near"] .vstate[data-vstate="near"]{display:block;}
+  .verdict-card[data-state="saves"] .vstate[data-vstate="saves"]{display:block;}
+  .vstate strong{font-weight:800;}
+  .vstate .notranslate{font-weight:800;white-space:nowrap;}
+  .verdict-fine{margin:8px 0 0;font-size:.76rem;color:var(--muted);line-height:1.5;}
+  .verdict-count{margin:10px 0 0;font-size:.74rem;font-weight:700;color:var(--muted);}
+
+  .verdict-cta{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);}
+  .cta-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 8px;}
+  .cta-line .btn{flex:1 1 210px;font-size:.88rem;padding:11px 16px;}
+  .paid-tag{display:inline-flex;align-items:center;font-size:.56rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-dark);background:var(--accent-soft);border:1px solid #F5CFD8;border-radius:999px;padding:1px 7px;white-space:nowrap;}
+  .cta-note{margin:8px 0 0;font-size:.74rem;color:var(--muted);line-height:1.5;}
+
+  /* ---------- Museum Pass alternative card ---------- */
+  .alt-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);padding:16px 16px 14px;}
+  .alt-eyebrow{display:block;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+  .alt-title{margin:4px 0 6px;font-size:1.24rem;line-height:1.2;}
+  .alt-lead{margin:0 0 10px;font-size:.83rem;color:var(--muted);line-height:1.55;}
+  .alt-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+  .alt-list li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.82rem;line-height:1.4;}
+  .alt-k{color:var(--ink);font-weight:600;}
+  .alt-sub{display:block;font-weight:500;font-size:.72rem;color:var(--muted);}
+  .alt-v{font-weight:800;white-space:nowrap;}
+  .alt-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:8px;font-size:.86rem;font-weight:800;color:var(--ink);}
+  .alt-total strong{font-size:1.15rem;}
+  .alt-compare{margin-top:6px;}
+  .alt-save{margin:0;font-size:.85rem;font-weight:700;color:var(--brand-dark);line-height:1.5;}
+  .alt-save strong{font-weight:800;white-space:nowrap;}
+  .alt-warn{margin:0;font-size:.8rem;font-weight:700;color:#92400E;line-height:1.5;}
+  .alt-note{margin:10px 0 0;font-size:.74rem;color:var(--muted);line-height:1.5;}
+  .alt-link{margin:8px 0 0;}
+  .alt-link a{font-size:.82rem;font-weight:800;color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px;}
+
+  /* ---------- Explorer reference box ---------- */
+  .ref-box{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:15px 16px 13px;}
+  .ref-box h3{margin:0 0 6px;font-size:1.02rem;line-height:1.25;}
+  .ref-text,.ref-dyn,.ref-note{margin:0 0 6px;font-size:.8rem;line-height:1.55;color:var(--ink);}
+  .ref-note{font-size:.74rem;color:var(--muted);margin-bottom:0;}
+  .ref-dyn b,.ref-text b{font-weight:800;}
+  .ref-dyn .notranslate{font-weight:800;white-space:nowrap;}
+  [data-explorer] .exp-more{display:none;}
+  [data-explorer][data-expdir="more"] .exp-more{display:inline;}
+  [data-explorer][data-expdir="more"] .exp-save{display:none;}
+
+  /* ---------- Method / sources / FAQ ---------- */
+  .section-pad{padding:42px 0 4px;}
+  .section-head{margin:0 0 16px;max-width:72ch;}
+  .section-head h2{margin:0 0 6px;font-size:clamp(1.45rem,2.8vw,1.95rem);line-height:1.15;}
+  .section-head p{margin:0;color:var(--muted);font-size:.92rem;}
+  .method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .method-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow-sm);}
+  .method-card h3{margin:0 0 8px;font-size:1.04rem;}
+  .method-card ul{margin:0;padding-left:18px;}
+  .method-card li{font-size:.82rem;line-height:1.6;margin:0 0 5px;color:var(--ink);}
+  .method-card p{margin:0 0 8px;font-size:.82rem;color:var(--ink);line-height:1.6;}
+  .src-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .src-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow-sm);}
+  .src-card h3{margin:0 0 8px;font-size:1.04rem;}
+  .src-card ul{margin:0;padding-left:18px;}
+  .src-card li{font-size:.8rem;line-height:1.55;margin:0 0 6px;color:var(--ink);}
+  .src-card a{color:var(--brand-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-word;}
+  .src-note{margin:10px 0 0;font-size:.76rem;color:var(--muted);}
+  .faq-list{display:grid;gap:10px;max-width:880px;}
+  details.faq-item{margin:0;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:0 18px;background:var(--card);}
+  details.faq-item summary{font-size:.95rem;padding:14px 0;cursor:pointer;font-weight:700;}
+  details.faq-item .terms-body{padding:0 0 14px;}
+  details.faq-item .terms-body p{margin:0;font-size:.88rem;color:var(--ink);line-height:1.6;}
+
+  /* ---------- Sticky result bar ---------- */
+  .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(17,24,39,.96);color:#fff;box-shadow:0 -8px 24px rgba(17,24,39,.25);padding:8px 0 calc(8px + env(safe-area-inset-bottom));}
+  .sticky-inner{display:flex;align-items:center;gap:10px;justify-content:space-between;}
+  .sb-stat{display:flex;flex-direction:column;line-height:1.15;min-width:0;}
+  .sb-k{font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:#9CA3AF;font-weight:800;white-space:nowrap;}
+  .sb-stat strong{font-size:.95rem;font-weight:800;color:#fff;white-space:nowrap;}
+  .sb-badge{margin-left:auto;flex:none;display:inline-flex;align-items:center;border-radius:999px;padding:7px 11px;font-weight:800;font-size:.74rem;white-space:nowrap;background:#fff;color:#881337;}
+  .sticky-bar[data-state="skip"] .sb-badge{background:#E2E8F0;color:#334155;}
+  .sticky-bar[data-state="near"] .sb-badge{background:#FDE68A;color:#78350F;}
+  .sticky-bar[data-state="empty"] .sb-badge{background:#CBD5E1;color:#334155;}
+
+  /* ---------- Footer ---------- */
+  footer{background:#111827;color:#D1D5DB;padding:38px 0 46px;font-size:.82rem;margin-top:46px;}
+  footer h2{color:#fff;font-size:1.08rem;margin:0 0 8px;font-family:var(--serif);}
+  footer p{margin:0 0 10px;}
+  footer .fine{color:#9CA3AF;font-size:.76rem;}
+  footer strong{color:#FECDD3;}
+  .foot-brand{font-family:var(--serif);font-size:1.28rem;color:#fff;font-weight:700;margin:0 0 14px;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.84rem;font-weight:700;}
+  .foot-links a{color:#fff;text-decoration:underline;text-underline-offset:2px;}
+  #disclaimer{padding-bottom:104px;}
+
+  @media (max-width:960px){
+    .calc-grid{grid-template-columns:1fr;}
+    .method-grid,.src-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:720px){
+    .site-head .topbar-side{display:contents;}
+    .site-head .head-inner > .brand{order:1;}
+    .site-head .head-inner > .topbar-side > .hdr-tools{order:2;margin-left:auto;}
+    .site-head .head-inner > .topbar-side > .topnav{order:3;flex:1 1 100%;justify-content:flex-start;}
+  }
+  @media (max-width:560px){
+    .city-band{height:158px;}
+    .city-band-title{font-size:1.2rem;}
+    .page-head{padding-top:22px;}
+    .city-tabs{display:flex;width:100%;}
+    .city-tab{flex:1;justify-content:center;padding:8px 10px;font-size:.9rem;}
+    .verdict-badge{font-size:.88rem;}
+    .attr{padding:12px;}
+    .attr-price b{font-size:.95rem;}
+    .sticky-inner{gap:6px;}
+    .sb-stat strong{font-size:.88rem;}
+    .sb-badge{font-size:.68rem;padding:6px 9px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="disclosure" role="note" aria-label="Affiliate disclosure">
+  <strong>Affiliate disclosure:</strong> Some links on this page are paid affiliate links — we may earn a commission at no extra cost to you. General information, not financial, legal, tax or insurance advice.
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo/logo-mark.png" alt="TripAllOne" width="32" height="32"> TripAllOne</a>
+    <div class="topbar-side">
+      <nav class="topnav" aria-label="Main"><a href="plan.html">Trip planner</a><a href="pass-calculator.html" aria-current="page">Pass Calculator</a><a href="destinations/">Destinations</a><a href="essentials.html">Travel essentials</a></nav>
+      <div class="hdr-tools" data-trip-tools></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow-line">TripAllOne · Go City break-even calculator</span>
+      <h1>Go City pass vs single tickets</h1>
+      <p class="lead">Tick the sights you plan to visit. Compare the 3-day <span class="notranslate" translate="no">Go City</span> All-Inclusive list price with buying each ticket on its own — and see when the pass is the wrong buy.</p>
+      <p class="stamp"><span class="notranslate" translate="no">London verified 2026-12-31 · Paris verified 2027-01-01</span></p>
+      <p class="head-note">Official list prices for 1 adult, without membership, donation or promo discounts. Amounts stay in the currency each official site charges (<span class="notranslate" translate="no">€</span> Paris · <span class="notranslate" translate="no">£</span> London), so the header currency switch does not convert them. Estimates for planning — check the current price before booking.</p>
+
+      <div class="city-tabs" role="tablist" aria-label="Choose a city">
+        <button type="button" class="city-tab" role="tab" id="tab-paris" aria-controls="panel-paris" aria-selected="true" data-city="paris">Paris <span class="tab-sub">3 days</span></button>
+        <button type="button" class="city-tab" role="tab" id="tab-london" aria-controls="panel-london" aria-selected="false" tabindex="-1" data-city="london">London <span class="tab-sub">3 days</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PARIS ======================= -->
+  <section class="calc-wrap" aria-label="Pass calculator">
+    <div class="wrap">
+
+      <section class="city-panel" id="panel-paris" role="tabpanel" aria-labelledby="tab-paris" data-city="paris" data-cur="EUR" data-pass="259">
+        <figure class="city-band">
+          <img src="assets/images/paris.jpg" alt="Eiffel Tower and the Paris skyline under a warm sunset sky" width="900" height="563">
+          <figcaption class="city-band-txt">
+            <span class="city-band-kicker">Paris · 3 days</span>
+            <span class="city-band-title"><span class="notranslate" translate="no">Go City</span> All-Inclusive 3-day pass <span class="notranslate" translate="no">€259</span></span>
+            <span class="city-band-sub">vs 8 official single-ticket prices · checked <span class="notranslate" translate="no">2027-01-01</span></span>
+          </figcaption>
+        </figure>
+
+        <div class="calc-grid">
+          <div class="calc-main">
+            <div class="cond-box">
+              <span class="cond-label" id="frEeaLabel">Ticket rate: EEA residence or nationality?</span>
+              <div class="seg" role="radiogroup" aria-labelledby="frEeaLabel">
+                <label><input type="radio" name="fr-eea" value="non" checked><span>Non-EEA</span></label>
+                <label><input type="radio" name="fr-eea" value="eea"><span>EEA</span></label>
+              </div>
+              <p class="cond-note">Louvre, Versailles and Sainte-Chapelle charge a lower EEA rate (checked 2027-01-01). For every other sight an EEA rate is not confirmed [unverified], so one standard price is used.</p>
+            </div>
+
+            <div class="presets" aria-label="Quick picks">
+              <button type="button" class="preset-btn" data-preset="all">Top 8 sights</button>
+              <button type="button" class="preset-btn" data-preset="museums">Museums only</button>
+              <button type="button" class="preset-btn" data-preset="clear">Clear</button>
+            </div>
+
+            <div class="attr-list" id="parisList">
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="fr-louvre" data-id="louvre" data-price="32" data-eea="22" data-museum="1" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Louvre Museum</span>
+                  <span class="attr-note">Dual EEA / non-EEA price since 14 Jan 2026 · official Louvre rate.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In Go City via <span class="notranslate" translate="no">Paris Museum Pass</span></span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b data-price>€32</b><small data-altprice>EEA €22</small></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="fr-versailles" data-id="versailles" data-price="27" data-eea="22" data-museum="1" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Palace of Versailles — Passport</span>
+                  <span class="attr-note">Low season (Nov–Mar) rate; Apr–Oct is €37. Official Palace rate from 19 Dec 2026.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In Go City via <span class="notranslate" translate="no">Paris Museum Pass</span></span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b data-price>€27</b><small data-altprice>EEA €22</small></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="fr-sainte-chapelle" data-id="sainte-chapelle" data-price="23" data-eea="16" data-museum="1" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Sainte-Chapelle</span>
+                  <span class="attr-note">Non-EEA rate from 1 Jan 2027.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In Go City via <span class="notranslate" translate="no">Paris Museum Pass</span></span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b data-price>€23</b><small data-altprice>EEA €16</small></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="fr-orsay" data-id="orsay" data-price="16" data-museum="1" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Musée d'Orsay</span>
+                  <span class="attr-note">Online rate; at the museum €14. One standard price — no EEA rate confirmed.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In Go City via <span class="notranslate" translate="no">Paris Museum Pass</span></span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b data-price>€16</b></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="fr-arc" data-id="arc" data-price="18" data-museum="1" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Arc de Triomphe</span>
+                  <span class="attr-note">1 Oct–31 Mar rate; 1 Apr–30 Sep is €22.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In Go City: confirmed</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b data-price>€18</b></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="fr-eiffel" data-id="eiffel" data-price="14.8" data-museum="0" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Eiffel Tower — stairs to 2nd floor</span>
+                  <span class="attr-note attr-note-warn">Stairs to 2nd floor only · summit elevator not included (summit lift ticket €36.70 sold separately).</span>
+                  <span class="attr-note">Official price €14.80 to 10 Jan 2027; €15.20 from 11 Jan 2027.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In Go City: stairs to 2nd floor only</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b data-price>€14.80</b></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="fr-cruise" data-id="cruise" data-price="18" data-museum="0" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Seine river cruise — Bateaux Parisiens</span>
+                  <span class="attr-note">Online rate; at the dock €20.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In Go City: confirmed</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b data-price>€18</b></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="fr-bigbus" data-id="bigbus" data-price="39" data-museum="0" data-approx="1" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Big Bus Paris — 1-day hop-on hop-off</span>
+                  <span class="attr-note">From about €39 [unverified] — the official price moves with season and promotions.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In Go City: confirmed</span><span class="tag tag-warn">approx. price · unverified</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b data-price>≈ €39</b></span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="calc-side">
+            <section class="verdict-card" data-verdict data-state="skip" data-dir="more" aria-label="Paris verdict">
+              <div class="verdict-head">
+                <span class="verdict-eyebrow">Honest verdict · Paris 3-day</span>
+                <span class="verdict-badge notranslate" translate="no" data-badge>Skip Go City</span>
+              </div>
+              <dl class="verdict-stats">
+                <div class="vrow"><dt>Single tickets (checked)</dt><dd class="notranslate" translate="no" data-out="singles">€187.80</dd></div>
+                <div class="vrow"><dt><span class="notranslate" translate="no">Go City</span> All-Inclusive · 3 days</dt><dd class="notranslate" translate="no" data-out="pass">€259.00</dd></div>
+                <div class="vrow vrow-diff"><dt>Difference</dt><dd>
+                  <span class="diff-more"><span class="notranslate" translate="no">Go City</span> is <b class="notranslate" translate="no" data-out="diff">€71.20</b> more expensive</span>
+                  <span class="diff-save"><span class="notranslate" translate="no">Go City</span> is <b class="notranslate" translate="no" data-out="diff">€71.20</b> cheaper</span>
+                  <span class="diff-even">Same price</span>
+                </dd></div>
+              </dl>
+              <div class="verdict-states">
+                <p class="vstate" data-vstate="empty">Tick at least one sight to see whether the pass pays off for your list.</p>
+                <p class="vstate" data-vstate="skip"><strong>Don't buy the pass for this list.</strong> Your checked tickets cost less than the pass. To break even, you need <span class="notranslate" translate="no" data-out="gap">€71.20</span> of extra <span class="notranslate" translate="no">Go City</span> attractions.</p>
+                <p class="vstate" data-vstate="near"><strong>Too close to call — almost break-even.</strong> Your checked attraction tickets and the pass are almost the same price; the gap is only <span class="notranslate" translate="no" data-out="gap">€2.00</span>. One more included sight, or a promo price, would tip the balance to the pass.</p>
+                <p class="vstate" data-vstate="saves"><strong>The pass wins for these sights.</strong> The <span class="notranslate" translate="no">Go City</span> 3-day pass is about <span class="notranslate" translate="no" data-out="gap">€20.00</span> cheaper than your tickets at these list prices.</p>
+              </div>
+              <p class="verdict-count">Attractions selected: <span class="notranslate" translate="no" data-out="count">8</span> / 8</p>
+              <div class="verdict-cta">
+                <div class="cta-line">
+                  <a class="btn secondary cta-gocity" data-cta="gocity" href="https://gocity.tpx.lt/H7WqlrEd?u=https%3A%2F%2Fgocity.com%2Fen%2Fparis" target="_blank" rel="sponsored noopener noreferrer">Check current price on <span class="notranslate" translate="no">Go City</span> →</a>
+                  <span class="paid-tag">Affiliate link</span>
+                </div>
+                <div class="cta-line">
+                  <a class="btn cta-tiqets" data-cta="tiqets" href="https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fthings-to-do-in-paris-c66746%2F" target="_blank" rel="sponsored noopener noreferrer">Compare single tickets on <span class="notranslate" translate="no">Tiqets</span> →</a>
+                  <span class="paid-tag">Affiliate link</span>
+                </div>
+                <p class="cta-note">List prices only — promotions and dynamic prices change what you pay at checkout. Check the current price before booking.</p>
+              </div>
+            </section>
+
+            <section class="alt-card" data-alt aria-label="Paris Museum Pass alternative">
+              <span class="alt-eyebrow">The honest alternative</span>
+              <h3 class="alt-title"><span class="notranslate" translate="no">Paris Museum Pass</span> + a few singles</h3>
+              <p class="alt-lead"><span class="notranslate" translate="no">Go City</span>'s All-Inclusive mainly bundles a <span class="notranslate" translate="no">Paris Museum Pass</span>. Buying the 4-day pass directly and adding only what it does not cover usually costs far less.</p>
+              <ul class="alt-list">
+                <li><span class="alt-k"><span class="notranslate" translate="no">Paris Museum Pass</span> — 4 days<span class="alt-sub">Louvre, Versailles, Sainte-Chapelle, Musée d'Orsay, Arc de Triomphe</span></span><span class="alt-v notranslate" translate="no">€105</span></li>
+                <li class="alt-extra" data-extra="eiffel"><span class="alt-k">Eiffel Tower — stairs to 2nd floor</span><span class="alt-v notranslate" translate="no">€14.80</span></li>
+                <li class="alt-extra" data-extra="cruise"><span class="alt-k">Seine river cruise — Bateaux Parisiens</span><span class="alt-v notranslate" translate="no">€18</span></li>
+                <li class="alt-extra" data-extra="bigbus"><span class="alt-k">Big Bus Paris — 1 day<span class="alt-sub">approx. price, unverified</span></span><span class="alt-v notranslate" translate="no">≈ €39</span></li>
+              </ul>
+              <div class="alt-total"><span>Museum Pass route total</span><strong class="notranslate" translate="no" data-out="altTotal">€176.80</strong></div>
+              <div class="alt-compare">
+                <p class="alt-save">The <span class="notranslate" translate="no">Go City</span> 3-day pass costs <span class="notranslate" translate="no">€259</span> — that is <strong class="notranslate" translate="no" data-out="altSave">€82.20</strong> more expensive.</p>
+                <p class="alt-warn" hidden>No Museum Pass sight is ticked, so the pass would cost €105 without covering anything on your list.</p>
+              </div>
+              <p class="alt-note"><span class="notranslate" translate="no">Paris Museum Pass</span> is not an affiliate partner — the link goes to the official site. The pass allows one entry per site and runs for 4 days (96 hours) from first use.</p>
+              <p class="alt-link"><a href="https://www.parismuseumpass.fr/" target="_blank" rel="noopener">Check Paris Museum Pass official prices →</a></p>
+            </section>
+
+            <section class="ref-box" aria-label="Explorer comparison">
+              <h3>Also compare: <span class="notranslate" translate="no">Go City</span> Explorer</h3>
+              <p class="ref-text">Explorer 5-choice costs <span class="notranslate" translate="no">€114</span> — a break-even average of <span class="notranslate" translate="no">€22.80</span> per sight. Most Paris single tickets here are <span class="notranslate" translate="no">€14.80–€32</span>, so Explorer usually loses unless you pick expensive sights.</p>
+              <p class="ref-dyn" data-when="ge5">Your 5 most expensive checked sights add up to <span class="notranslate" translate="no" data-out="top5">€139.00</span>.</p>
+              <p class="ref-dyn" data-when="lt5" hidden>Tick at least 5 sights to compare with Explorer 5-choice (<span class="notranslate" translate="no">€114</span>).</p>
+              <p class="ref-note">Explorer prices: 3-choice <span class="notranslate" translate="no">€84</span> · 4-choice <span class="notranslate" translate="no">€99</span> · 5-choice <span class="notranslate" translate="no">€114</span> · 6-choice <span class="notranslate" translate="no">€129</span> · 7-choice <span class="notranslate" translate="no">€144</span>. Which sights Explorer covers is [unverified] for most of this list.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ======================= LONDON ======================= -->
+      <section class="city-panel" id="panel-london" role="tabpanel" aria-labelledby="tab-london" data-city="london" data-cur="GBP" data-pass="199" hidden>
+        <figure class="city-band">
+          <img src="assets/images/london.jpg" alt="Big Ben and the Palace of Westminster glowing at sunset above Westminster Bridge" width="900" height="563" loading="lazy">
+          <figcaption class="city-band-txt">
+            <span class="city-band-kicker">London · 3 days</span>
+            <span class="city-band-title"><span class="notranslate" translate="no">Go City</span> All-Inclusive 3-day pass <span class="notranslate" translate="no">£199</span></span>
+            <span class="city-band-sub">vs 7 official single-ticket prices · checked <span class="notranslate" translate="no">2026-12-31</span></span>
+          </figcaption>
+        </figure>
+
+        <div class="calc-grid">
+          <div class="calc-main">
+            <div class="cond-box">
+              <p class="cond-note" style="margin:0;"><strong>About these prices:</strong> official list prices, 1 adult, without optional donation. On 2026-12-31 <span class="notranslate" translate="no">Go City</span> showed an “up to 10% off” multi-day promotion, so checkout may be cheaper [unverified]. HMS Belfast's place in the pass is [unverified].</p>
+            </div>
+
+            <div class="presets" aria-label="Quick picks">
+              <button type="button" class="preset-btn" data-preset="all">Top 7 sights</button>
+              <button type="button" class="preset-btn" data-preset="clear">Clear</button>
+            </div>
+
+            <div class="attr-list" id="londonList">
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="ldn-tower" data-id="tower" data-price="38" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Tower of London</span>
+                  <span class="attr-note">Historic Royal Palaces official rate; £41.80 including an optional donation.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In <span class="notranslate" translate="no">Go City</span>: confirmed</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b>£38.00</b></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="ldn-abbey" data-id="abbey" data-price="32" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Westminster Abbey</span>
+                  <span class="attr-note">Official price page.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In <span class="notranslate" translate="no">Go City</span>: confirmed</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b>£32</b></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="ldn-stpauls" data-id="stpauls" data-price="27" checked>
+                <span class="attr-body">
+                  <span class="attr-name">St Paul's Cathedral</span>
+                  <span class="attr-note">Monday–Saturday sightseeing ticket. A secondary source lists £28 from 4 Jan 2027 [unverified].</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In <span class="notranslate" translate="no">Go City</span>: confirmed</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b>£27</b></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="ldn-eye" data-id="eye" data-price="29" checked>
+                <span class="attr-body">
+                  <span class="attr-name">London Eye</span>
+                  <span class="attr-note">Online from £29 (gate £39); date and time prices vary.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In <span class="notranslate" translate="no">Go City</span>: confirmed</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b>from £29</b></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="ldn-shard" data-id="shard" data-price="28" checked>
+                <span class="attr-body">
+                  <span class="attr-name">The View from The Shard</span>
+                  <span class="attr-note">Standard (13+), from £28; date and time prices vary.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In <span class="notranslate" translate="no">Go City</span>: confirmed</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b>from £28</b></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="ldn-belfast" data-id="belfast" data-price="26.8" checked>
+                <span class="attr-body">
+                  <span class="attr-name">HMS Belfast</span>
+                  <span class="attr-note">IWM official standard rate (2 Sep 2026–31 Mar 2027); £29.50 including a donation.</span>
+                  <span class="attr-tags"><span class="tag tag-warn">Go City inclusion [unverified]</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b>£26.80</b></span>
+              </label>
+
+              <label class="attr is-on">
+                <input class="attr-check" type="checkbox" id="ldn-bridge" data-id="bridge" data-price="16.2" checked>
+                <span class="attr-body">
+                  <span class="attr-name">Tower Bridge</span>
+                  <span class="attr-note">Advance online price (10% off); standard gate price £18.</span>
+                  <span class="attr-tags"><span class="tag tag-pass">In <span class="notranslate" translate="no">Go City</span>: confirmed</span></span>
+                </span>
+                <span class="attr-price notranslate" translate="no"><b>£16.20</b></span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="calc-side">
+            <section class="verdict-card" data-verdict data-state="near" data-dir="more" aria-label="London verdict">
+              <div class="verdict-head">
+                <span class="verdict-eyebrow">Honest verdict · London 3-day</span>
+                <span class="verdict-badge notranslate" translate="no" data-badge>Almost break-even</span>
+              </div>
+              <dl class="verdict-stats">
+                <div class="vrow"><dt>Single tickets (checked)</dt><dd class="notranslate" translate="no" data-out="singles">£197.00</dd></div>
+                <div class="vrow"><dt><span class="notranslate" translate="no">Go City</span> All-Inclusive · 3 days</dt><dd class="notranslate" translate="no" data-out="pass">£199.00</dd></div>
+                <div class="vrow vrow-diff"><dt>Difference</dt><dd>
+                  <span class="diff-more"><span class="notranslate" translate="no">Go City</span> is <b class="notranslate" translate="no" data-out="diff">£2.00</b> more expensive</span>
+                  <span class="diff-save"><span class="notranslate" translate="no">Go City</span> is <b class="notranslate" translate="no" data-out="diff">£2.00</b> cheaper</span>
+                  <span class="diff-even">Same price</span>
+                </dd></div>
+              </dl>
+              <div class="verdict-states">
+                <p class="vstate" data-vstate="empty">Tick at least one sight to see whether the pass pays off for your list.</p>
+                <p class="vstate" data-vstate="skip"><strong>Don't buy the pass for this list.</strong> Your checked tickets cost less than the pass. To break even, you need <span class="notranslate" translate="no" data-out="gap">£18.20</span> of extra <span class="notranslate" translate="no">Go City</span> attractions.</p>
+                <p class="vstate" data-vstate="near"><strong>Too close to call — almost break-even.</strong> Your checked attraction tickets and the pass are almost the same price; the gap is only <span class="notranslate" translate="no" data-out="gap">£2.00</span>. One more included sight, or a promo price, would tip the balance to the pass.</p>
+                <p class="vstate" data-vstate="saves"><strong>The pass wins for these sights.</strong> The <span class="notranslate" translate="no">Go City</span> 3-day pass is about <span class="notranslate" translate="no" data-out="gap">£20.00</span> cheaper than your tickets at these list prices.</p>
+              </div>
+              <p class="verdict-fine">With Tower Bridge at its standard <span class="notranslate" translate="no">£18</span> gate price instead of <span class="notranslate" translate="no">£16.20</span> online, the gap narrows to <span class="notranslate" translate="no">£0.20</span>.</p>
+              <p class="verdict-count">Attractions selected: <span class="notranslate" translate="no" data-out="count">7</span> / 7</p>
+              <div class="verdict-cta">
+                <div class="cta-line">
+                  <a class="btn cta-gocity" data-cta="gocity" href="https://gocity.tpx.lt/H7WqlrEd?u=https%3A%2F%2Fgocity.com%2Fen%2Flondon" target="_blank" rel="sponsored noopener noreferrer">Check current price on <span class="notranslate" translate="no">Go City</span> →</a>
+                  <span class="paid-tag">Affiliate link</span>
+                </div>
+                <div class="cta-line">
+                  <a class="btn secondary cta-tiqets" data-cta="tiqets" href="https://tiqets.tpx.lt/Yuhv0Ihx?u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Flondon-attractions-c67458%2F" target="_blank" rel="sponsored noopener noreferrer">Compare single tickets on <span class="notranslate" translate="no">Tiqets</span> →</a>
+                  <span class="paid-tag">Affiliate link</span>
+                </div>
+                <p class="cta-note">List prices only — promotions and dynamic prices change what you pay at checkout. Check the current price before booking.</p>
+              </div>
+            </section>
+
+            <section class="ref-box" data-explorer data-expdir="save" aria-label="Explorer comparison">
+              <h3>Also compare: <span class="notranslate" translate="no">Go City</span> Explorer</h3>
+              <p class="ref-text">Explorer lets you pick 2–7 attractions: 2-choice <span class="notranslate" translate="no">£65</span> · 3-choice <span class="notranslate" translate="no">£89</span> · 4-choice <span class="notranslate" translate="no">£115</span> · 5-choice <span class="notranslate" translate="no">£135</span> · 6-choice <span class="notranslate" translate="no">£155</span> · 7-choice <span class="notranslate" translate="no">£165</span> (list prices). A 3-choice sale price has also been seen [unverified].</p>
+              <p class="ref-dyn" data-when="ge2">Your checked tickets (<span class="notranslate" translate="no" data-out="singles">£197.00</span>) vs Explorer <span class="notranslate" translate="no" data-out="expChoice">7</span>-choice (<span class="notranslate" translate="no" data-out="expPrice">£165</span>): <span class="exp-save">Explorer would cost <b class="notranslate" translate="no" data-out="expDiff">£32.00</b> less</span><span class="exp-more">Explorer would cost <b class="notranslate" translate="no" data-out="expDiff">£0.00</b> more</span> — only if every checked sight is covered by Explorer [unverified].</p>
+              <p class="ref-dyn" data-when="lt2" hidden>Tick at least two sights to compare with Explorer.</p>
+              <p class="ref-note">Explorer prices are list prices; <span class="notranslate" translate="no">Go City</span> shows Explorer on a separate pass page. Check the current price and the attraction list before buying.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ======================= METHOD ======================= -->
+  <section class="section-pad" id="method" aria-labelledby="methodTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="methodTitle">How this calculator works</h2>
+        <p>Every number is an official list price for one adult. Nothing here is a quote — promotions, dates and seasons change the price at checkout.</p>
+      </div>
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>What is compared</h3>
+          <ul>
+            <li><strong>Single tickets:</strong> adult official list prices, without membership, donation or promotional codes. London uses the lowest online advance price where a sight sells timed tickets.</li>
+            <li><strong>Pass:</strong> <span class="notranslate" translate="no">Go City</span> All-Inclusive 3-day list price — Paris <span class="notranslate" translate="no">€259</span>, London <span class="notranslate" translate="no">£199</span>.</li>
+            <li><strong>Difference:</strong> single tickets total minus pass price. Within 2% of the pass price the verdict reads “Almost break-even” instead of a win or a loss.</li>
+            <li><strong>Explorer:</strong> a reference line only. Explorer prices are list prices and it covers a smaller list of attractions.</li>
+          </ul>
+        </article>
+        <article class="method-card">
+          <h3>Paris: EEA rate and the Eiffel Tower</h3>
+          <ul>
+            <li><strong>EEA / non-EEA toggle:</strong> only Louvre (<span class="notranslate" translate="no">€32</span> / <span class="notranslate" translate="no">€22</span>), Versailles Passport (<span class="notranslate" translate="no">€27</span> / <span class="notranslate" translate="no">€22</span>, Nov–Mar) and Sainte-Chapelle (<span class="notranslate" translate="no">€23</span> / <span class="notranslate" translate="no">€16</span>) change, because those are the dual rates confirmed on 2027-01-01. Other sights use the single standard price.</li>
+            <li><strong>Eiffel Tower:</strong> <span class="notranslate" translate="no">Go City</span> includes “Reserved Access: Stairs to Second Floor” — stairs to 2nd floor only, summit elevator not included. The summit lift costs <span class="notranslate" translate="no">€36.70</span> separately.</li>
+            <li><strong>Seasons:</strong> Versailles low-season <span class="notranslate" translate="no">€27</span> (Apr–Oct <span class="notranslate" translate="no">€37</span>), Arc de Triomphe <span class="notranslate" translate="no">€18</span> (Apr–Sep <span class="notranslate" translate="no">€22</span>), Eiffel stairs <span class="notranslate" translate="no">€14.80</span> to 10 Jan 2027 (<span class="notranslate" translate="no">€15.20</span> from 11 Jan 2027).</li>
+            <li><strong>Museum Pass:</strong> 4-day <span class="notranslate" translate="no">€105</span> is the official <span class="notranslate" translate="no">Paris Museum Pass</span> price. It is not an affiliate partner, covers one entry per site, and the calculator adds the Eiffel stairs, Seine cruise and (when ticked) Big Bus on top.</li>
+          </ul>
+        </article>
+        <article class="method-card">
+          <h3>London list prices</h3>
+          <ul>
+            <li>Tower of London <span class="notranslate" translate="no">£38.00</span> · Westminster Abbey <span class="notranslate" translate="no">£32</span> · St Paul's Cathedral <span class="notranslate" translate="no">£27</span> · London Eye from <span class="notranslate" translate="no">£29</span> · The View from The Shard from <span class="notranslate" translate="no">£28</span> · HMS Belfast <span class="notranslate" translate="no">£26.80</span> · Tower Bridge <span class="notranslate" translate="no">£16.20</span> advance online (standard <span class="notranslate" translate="no">£18</span>).</li>
+            <li>“From” prices (London Eye, The Shard) vary by date and time; the lowest online price is used.</li>
+            <li>The calculator shows the exact gap against the <span class="notranslate" translate="no">£199</span> pass rather than rounding it to a “break-even at 7 sights” claim: at these prices 7 sights sit within <span class="notranslate" translate="no">£2.00</span> of the pass.</li>
+          </ul>
+        </article>
+        <article class="method-card">
+          <h3>Still [unverified] — re-check before relying on it</h3>
+          <ul>
+            <li>Big Bus Paris 1-day — about <span class="notranslate" translate="no">€39</span>; the official price varies with season and promotions.</li>
+            <li>HMS Belfast's inclusion in <span class="notranslate" translate="no">Go City</span> London.</li>
+            <li>St Paul's Cathedral — a secondary source lists <span class="notranslate" translate="no">£28</span> from 4 Jan 2027.</li>
+            <li><span class="notranslate" translate="no">Go City</span> promotions (up to 10% off London multi-day passes; a 3-choice Explorer sale price).</li>
+            <li>Exact <span class="notranslate" translate="no">Paris Museum Pass</span> duration inside the Paris All-Inclusive 3-day pass (a secondary source says 4 days).</li>
+            <li>Explorer attraction coverage for both cities.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SOURCES ======================= -->
+  <section class="section-pad" id="sources" aria-labelledby="sourcesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sourcesTitle">Sources — official price pages</h2>
+        <p>Prices were checked against these official pages. They are links to the attractions and pass operators; only the two booking buttons above are affiliate links.</p>
+      </div>
+      <div class="src-grid">
+        <article class="src-card">
+          <h3>Paris — checked 2027-01-01</h3>
+          <ul>
+            <li><a href="https://gocity.com/en/paris/passes/all-inclusive" target="_blank" rel="noopener">Go City Paris — All-Inclusive pass prices</a></li>
+            <li><a href="https://gocity.com/en/paris" target="_blank" rel="noopener">Go City Paris — all passes (Explorer)</a></li>
+            <li><a href="https://www.louvre.fr/en" target="_blank" rel="noopener">Louvre Museum — official site</a></li>
+            <li><a href="https://en.chateauversailles.fr/pricing" target="_blank" rel="noopener">Palace of Versailles — pricing</a></li>
+            <li><a href="https://www.sainte-chapelle.fr/en/visit/practical-information" target="_blank" rel="noopener">Sainte-Chapelle — prices (official)</a></li>
+            <li><a href="https://www.musee-orsay.fr/en/visit" target="_blank" rel="noopener">Musée d'Orsay — visit and prices</a></li>
+            <li><a href="https://www.paris-arc-de-triomphe.fr/visiter/informations-pratiques" target="_blank" rel="noopener">Arc de Triomphe — practical information (official)</a></li>
+            <li><a href="https://toureiffel.paris/en" target="_blank" rel="noopener">Eiffel Tower — official site</a></li>
+            <li><a href="https://www.bateauxparisiens.com/en/" target="_blank" rel="noopener">Bateaux Parisiens — Seine cruise</a></li>
+            <li><a href="https://www.bigbustours.com/en/paris/paris-tour-tickets-and-passes" target="_blank" rel="noopener">Big Bus Paris — tickets and passes</a></li>
+            <li><a href="https://www.parismuseumpass.fr/" target="_blank" rel="noopener">Paris Museum Pass — official site (not an affiliate link)</a></li>
+          </ul>
+        </article>
+        <article class="src-card">
+          <h3>London — checked 2026-12-31</h3>
+          <ul>
+            <li><a href="https://gocity.com/en/london" target="_blank" rel="noopener">Go City London — passes and current prices</a></li>
+            <li><a href="https://gocity.com/en/london/passes/all-inclusive" target="_blank" rel="noopener">Go City London — All-Inclusive attractions</a></li>
+            <li><a href="https://cms.hrp.org.uk/tower-of-london/visit/" target="_blank" rel="noopener">Tower of London — Historic Royal Palaces</a></li>
+            <li><a href="https://www.westminster-abbey.org/visit-us/opening-times-and-prices" target="_blank" rel="noopener">Westminster Abbey — opening times and prices</a></li>
+            <li><a href="https://www.stpauls.co.uk/book-tickets" target="_blank" rel="noopener">St Paul's Cathedral — tickets</a></li>
+            <li><a href="https://www.londoneye.com/tickets-and-prices-2/" target="_blank" rel="noopener">London Eye — tickets and prices</a></li>
+            <li><a href="https://www.theviewfromtheshard.com/ticket-types/" target="_blank" rel="noopener">The View from The Shard — ticket types</a></li>
+            <li><a href="https://www.iwm.org.uk/visits/hms-belfast/booking" target="_blank" rel="noopener">HMS Belfast — Imperial War Museums</a></li>
+            <li><a href="https://www.towerbridge.org.uk/whats-on/entry-to-tower-bridge" target="_blank" rel="noopener">Tower Bridge — entry</a></li>
+          </ul>
+        </article>
+      </div>
+      <p class="src-note">Some official sites block automated link checks; if a link does not open, search the official site name. Prices on this page are from the check dates above and may already have changed.</p>
+    </div>
+  </section>
+
+  <!-- ======================= FAQ ======================= -->
+  <section class="section-pad" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faqTitle">Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Is the Go City pass worth it in Paris?</summary>
+          <div class="terms-body"><p>At list prices checked on 2027-01-01, usually no for a 3-day trip: the eight popular Paris sights on this page add up to about €187.80, while the Go City Paris All-Inclusive 3-day pass costs €259. The pass only saves money if you add about €71 more in included experiences. For museum-heavy trips, a Paris Museum Pass (4-day €105) plus a few single tickets often costs less.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is the Go City pass worth it in London?</summary>
+          <div class="terms-body"><p>It depends on how many sights you visit. At list prices checked on 2026-12-31, the seven popular London sights on this page total £197.00–£198.80 — almost the same as the £199 All-Inclusive 3-day pass. Visiting six of them makes the pass roughly £18 more expensive; an eighth included sight makes the pass cheaper. Promo prices can change the answer.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does Go City include the Eiffel Tower summit?</summary>
+          <div class="terms-body"><p>No. Go City includes Reserved Access: Stairs to Second Floor only — the summit lift is not included and costs €36.70 separately.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How often are these prices updated?</summary>
+          <div class="terms-body"><p>The figures are official list prices checked on London 2026-12-31 and Paris 2027-01-01. They are planning estimates, not quotes: promotions, dynamic pricing, dates and season can change what you pay, so always check the current price before booking.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-line" aria-label="About TripAllOne" style="padding:36px 0 8px;">
+    <div class="wrap">
+      <p style="margin:0;text-align:center;color:var(--muted);font-size:.9rem;">Unbiased comparisons · Honest trade-offs — <a href="about.html" style="color:var(--brand-dark);font-weight:700;text-decoration:none;">Why TripAllOne →</a></p>
+    </div>
+  </section>
+</main>
+
+<div class="sticky-bar" id="stickyBar" data-state="skip" aria-hidden="true">
+  <div class="wrap sticky-inner">
+    <div class="sb-stat"><span class="sb-k">Single tickets</span><strong class="notranslate" translate="no" id="sbSingles">€187.80</strong></div>
+    <div class="sb-stat"><span class="sb-k"><span class="notranslate" translate="no">Go City</span> 3-day</span><strong class="notranslate" translate="no" id="sbPass">€259</strong></div>
+    <span class="sb-badge notranslate" translate="no" id="sbBadge">Skip Go City</span>
+  </div>
+</div>
+
+<footer id="disclaimer">
+  <div class="wrap">
+    <p class="foot-brand">TripAllOne</p>
+    <h2>Disclaimer</h2>
+    <p><strong>Not financial, legal, tax, or insurance advice.</strong> This page is provided for general information only and does not take into account your personal circumstances. Pass and ticket prices, inclusions, eligibility for reduced rates, opening days and booking terms are set by third parties under their own terms and can change at any time. We do not guarantee any product, price, coverage, savings or availability.</p>
+    <p><strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you sign up or make a purchase through them, we may earn a commission at no extra cost to you. All paid links are marked on the page. This never changes the price you pay.</p>
+    <p class="fine">Calculator results are estimates based on official list prices checked on London 2026-12-31 and Paris 2027-01-01 — not quotes. Check the current price, inclusions and terms on the provider's official website before buying. Written for English-speaking international travellers. Last updated: January 2027.</p>
+    <p class="foot-links"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></p>
+    <p class="fine">© 2026 TripAllOne</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  function money(v, cur) {
+    try {
+      return new Intl.NumberFormat("en-GB", { style: "currency", currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+    } catch (e) {
+      return (cur === "EUR" ? "€" : "£") + Number(v).toFixed(2);
+    }
+  }
+  function shortPrice(v, cur) {
+    var s = money(v, cur);
+    if (Math.abs(v - Math.round(v)) < 0.005) s = s.replace(/\.00$/, "");
+    return s;
+  }
+  function round2(v) { return Math.round(v * 100) / 100; }
+
+  var panels = [].slice.call(document.querySelectorAll(".city-panel"));
+  var tabs = [].slice.call(document.querySelectorAll(".city-tab"));
+  var sticky = document.getElementById("stickyBar");
+  var sbSingles = document.getElementById("sbSingles");
+  var sbPass = document.getElementById("sbPass");
+  var sbBadge = document.getElementById("sbBadge");
+  var refreshers = {};
+  var activeCity = "paris";
+
+  function setBar(cur, singles, pass, badge, state) {
+    sbSingles.textContent = money(singles, cur);
+    sbPass.textContent = shortPrice(pass, cur);
+    sbBadge.textContent = badge;
+    sticky.setAttribute("data-state", state);
+  }
+
+  panels.forEach(function (panel) {
+    var city = panel.getAttribute("data-city");
+    var cur = panel.getAttribute("data-cur");
+    var passPrice = parseFloat(panel.getAttribute("data-pass"));
+    var checks = [].slice.call(panel.querySelectorAll(".attr-check"));
+    var card = panel.querySelector("[data-verdict]");
+    var badge = card.querySelector("[data-badge]");
+    var goCta = card.querySelector('[data-cta="gocity"]');
+    var tqCta = card.querySelector('[data-cta="tiqets"]');
+
+    function chosenEea() {
+      var r = panel.querySelector('input[name="fr-eea"]:checked');
+      return !!(r && r.value === "eea");
+    }
+    function itemValue(el, eea) {
+      var p = parseFloat(el.getAttribute("data-price"));
+      var e = el.getAttribute("data-eea");
+      if (eea && e !== null && e !== undefined && e !== "") return parseFloat(e);
+      return p;
+    }
+    function setOut(name, txt) {
+      var els = panel.querySelectorAll('[data-out="' + name + '"]');
+      for (var i = 0; i < els.length; i++) els[i].textContent = txt;
+    }
+    function showWhen(attr, cond) {
+      var els = panel.querySelectorAll('[data-when="' + attr + '"]');
+      for (var i = 0; i < els.length; i++) els[i].hidden = !cond;
+    }
+
+    function update() {
+      var eea = chosenEea();
+      var count = 0, singles = 0, museumCount = 0;
+
+      checks.forEach(function (c) {
+        var row = c.parentNode;
+        while (row && !(row.classList && row.classList.contains("attr"))) row = row.parentNode;
+        var pr = itemValue(c, eea);
+        if (row) {
+          if (c.checked) row.classList.add("is-on"); else row.classList.remove("is-on");
+          var b = row.querySelector("b[data-price]");
+          if (b) b.textContent = (c.getAttribute("data-approx") === "1" ? "≈ " : "") + shortPrice(pr, cur);
+          var alt = row.querySelector("small[data-altprice]");
+          if (alt) {
+            var eVal = c.getAttribute("data-eea");
+            if (eVal !== null && eVal !== "" && parseFloat(eVal) !== parseFloat(c.getAttribute("data-price"))) {
+              alt.hidden = false;
+              alt.textContent = eea ? ("non-EEA " + shortPrice(parseFloat(c.getAttribute("data-price")), cur)) : ("EEA " + shortPrice(parseFloat(eVal), cur));
+            } else {
+              alt.hidden = true;
+            }
+          }
+        }
+        if (c.checked) {
+          count++;
+          singles += pr;
+          if (c.getAttribute("data-museum") === "1") museumCount++;
+        }
+      });
+
+      singles = round2(singles);
+      var diff = round2(singles - passPrice);
+      var tol = round2(passPrice * 0.02);
+      var state = "empty";
+      if (count > 0) {
+        if (diff > tol) state = "saves";
+        else if (diff < -tol) state = "skip";
+        else state = "near";
+      }
+      var dir = diff > 0 ? "save" : (diff < 0 ? "more" : "even");
+      if (state === "empty") dir = "more";
+
+      var badgeText = state === "skip" ? "Skip Go City" : (state === "near" ? "Almost break-even" : (state === "saves" ? "Go City is worth it" : "Pick your sights"));
+      card.setAttribute("data-state", state);
+      card.setAttribute("data-dir", dir);
+      if (badge) badge.textContent = badgeText;
+      setOut("singles", money(singles, cur));
+      setOut("pass", money(passPrice, cur));
+      setOut("diff", money(Math.abs(diff), cur));
+      setOut("gap", money(Math.abs(diff), cur));
+      setOut("count", String(count));
+
+      // Recommended booking button
+      if (goCta && tqCta) {
+        goCta.classList.add("secondary");
+        tqCta.classList.add("secondary");
+        if (state === "saves" || state === "near") goCta.classList.remove("secondary");
+        else if (state === "skip") tqCta.classList.remove("secondary");
+      }
+
+      // Paris extras: Museum Pass alternative + Explorer reference
+      if (panel.hasAttribute("data-alt") || panel.querySelector("[data-alt]")) {
+        var alt = panel.querySelector("[data-alt]");
+        if (alt) {
+          var extrasSum = 0;
+          var extras = ["eiffel", "cruise", "bigbus"];
+          extras.forEach(function (id) {
+            var li = alt.querySelector('.alt-extra[data-extra="' + id + '"]');
+            var input = panel.querySelector("#fr-" + id);
+            var on = !!(input && input.checked);
+            if (li) li.hidden = !on;
+            if (on && input) extrasSum += itemValue(input, eea);
+          });
+          var altTotal = round2((museumCount > 0 ? 105 : 0) + extrasSum);
+          var altSave = round2(passPrice - altTotal);
+          setOut("altTotal", money(altTotal, cur));
+          setOut("altSave", money(Math.max(0, altSave), cur));
+          var totalEl = alt.querySelector(".alt-total");
+          var saveEl = alt.querySelector(".alt-save");
+          var warnEl = alt.querySelector(".alt-warn");
+          if (totalEl) totalEl.hidden = museumCount === 0;
+          if (saveEl) saveEl.hidden = museumCount === 0;
+          if (warnEl) warnEl.hidden = museumCount !== 0;
+        }
+        var top5 = checks.filter(function (c) { return c.checked; }).map(function (c) { return itemValue(c, eea); }).sort(function (a, b) { return b - a; }).slice(0, 5);
+        var top5sum = round2(top5.reduce(function (a, b) { return a + b; }, 0));
+        setOut("top5", money(top5sum, cur));
+        showWhen("ge5", count >= 5);
+        showWhen("lt5", count < 5);
+      }
+
+      // London Explorer reference
+      var expBox = panel.querySelector("[data-explorer]");
+      if (expBox) {
+        var expMap = { 2: 65, 3: 89, 4: 115, 5: 135, 6: 155, 7: 165 };
+        var ge2 = count >= 2;
+        showWhen("ge2", ge2);
+        showWhen("lt2", !ge2);
+        if (ge2) {
+          var n = Math.min(count, 7);
+          var ex = expMap[n];
+          setOut("expChoice", String(n));
+          setOut("expPrice", shortPrice(ex, cur));
+          setOut("expDiff", money(Math.abs(round2(singles - ex)), cur));
+          expBox.setAttribute("data-expdir", ex < singles ? "save" : "more");
+        }
+      }
+
+      if (city === activeCity) setBar(cur, singles, passPrice, badgeText, state);
+    }
+
+    // events
+    checks.forEach(function (c) { c.addEventListener("change", update); });
+    var radios = panel.querySelectorAll('input[name="fr-eea"]');
+    for (var r = 0; r < radios.length; r++) radios[r].addEventListener("change", update);
+    var presets = panel.querySelectorAll(".preset-btn");
+    for (var p = 0; p < presets.length; p++) {
+      presets[p].addEventListener("click", function () {
+        var kind = this.getAttribute("data-preset");
+        checks.forEach(function (c) {
+          if (kind === "all") c.checked = true;
+          else if (kind === "museums") c.checked = (c.getAttribute("data-museum") === "1");
+          else c.checked = false;
+        });
+        update();
+      });
+    }
+
+    refreshers[city] = update;
+    update();
+  });
+
+  function selectCity(city, pushHash) {
+    if (!refreshers[city]) city = "paris";
+    activeCity = city;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-city") === city;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    panels.forEach(function (pn) { pn.hidden = pn.getAttribute("data-city") !== city; });
+    if (pushHash && window.history && history.replaceState) {
+      try { history.replaceState(null, "", "#" + city); } catch (e) {}
+    }
+    if (refreshers[city]) refreshers[city]();
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectCity(t.getAttribute("data-city"), true); });
+    t.addEventListener("keydown", function (e) {
+      var key = e.key;
+      if (key !== "ArrowRight" && key !== "ArrowLeft") return;
+      e.preventDefault();
+      var ni = (i + (key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[ni].focus();
+      selectCity(tabs[ni].getAttribute("data-city"), true);
+    });
+  });
+
+  var initial = (location.hash || "").replace("#", "").toLowerCase();
+  selectCity(refreshers[initial] ? initial : "paris", false);
+})();
+</script>
+</body>
+</html>

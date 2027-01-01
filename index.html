@@ -485,6 +485,13 @@
     .site-head .head-inner > .topbar-side > .topnav{order:3;flex:1 1 100%;justify-content:flex-start;}
     .steps{grid-template-columns:1fr;}
   }
+  /* Go City pass calculator entry */
+  .passcalc-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:20px;box-shadow:var(--shadow-sm);padding:20px 22px;}
+  .passcalc-copy{flex:1 1 420px;min-width:0;}
+  .passcalc-kicker{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 4px;}
+  .passcalc-copy h2{margin:0 0 6px;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.18;}
+  .passcalc-copy p{margin:0;color:var(--muted);font-size:.9rem;max-width:70ch;}
+  .passcalc-go{margin:0;flex:none;}
 </style>
 <!-- Travelpayouts Drive -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2"> (function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://tp-em.com/NjI2MzM2.js?t=626336'; document.head.appendChild(script); })(); </script>
@@ -551,7 +558,7 @@
     <div class="topbar">
       <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo/logo-mark.png" alt="TripAllOne" width="32" height="32"> TripAllOne</a>
       <div class="topbar-side">
-        <nav class="topnav" aria-label="Main"><a href="plan.html">Trip planner</a><a href="destinations/">Destinations</a><a href="essentials.html">Travel essentials</a></nav>
+        <nav class="topnav" aria-label="Main"><a href="plan.html">Trip planner</a><a href="pass-calculator.html">Pass Calculator</a><a href="destinations/">Destinations</a><a href="essentials.html">Travel essentials</a></nav>
         <div class="hdr-tools" data-trip-tools></div>
       </div>
     </div>
@@ -719,6 +726,20 @@
       </div>
       <p class="preview-cap">Example: Tokyo · 5 nights · 2 adults · Flights not included · Typical estimate, not a live quote</p>
       <p class="preview-link"><a class="btn" href="plan.html">Open the Trip planner →</a></p>
+    </div>
+  </section>
+
+  <!-- Go City pass calculator entry -->
+  <section class="section-pad" id="pass-calc-entry" aria-labelledby="passcalc-title">
+    <div class="wrap">
+      <div class="passcalc-entry">
+        <div class="passcalc-copy">
+          <span class="passcalc-kicker">New · Go City break-even calculator</span>
+          <h2 id="passcalc-title">Is the Go City pass worth it for your trip?</h2>
+          <p>Tick the London or Paris sights you plan to visit and compare the 3-day pass with official single-ticket prices — including an honest “Skip Go City” verdict and a Paris Museum Pass alternative.</p>
+        </div>
+        <p class="passcalc-go"><a class="btn" href="pass-calculator.html">Open the Pass Calculator →</a></p>
+      </div>
     </div>
   </section>
 
