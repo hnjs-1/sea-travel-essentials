@@ -185,6 +185,10 @@
   .bi-pick em{font-style:normal;font-weight:600;color:var(--muted);}
   .bi-pick .cur{display:inline-block;margin-left:4px;font-weight:700;color:var(--accent-hover);}
   .bi-pick[hidden]{display:none;}
+  .bi-pick-note{display:block;margin:4px 0 0;font-size:.68rem;line-height:1.4;color:var(--brand-dark);font-weight:600;}
+  .bi-pick-note[hidden]{display:none;}
+  .bi-pick-note a{color:var(--accent-hover);font-weight:800;text-decoration:underline;}
+  .bi-note a{color:var(--accent-hover);font-weight:800;text-decoration:underline;}
   .bi-note{display:block;margin:4px 0 0;font-size:.68rem;line-height:1.35;color:var(--muted);}
   .bi-note[hidden]{display:none;}
   .bi-open[hidden]{display:none;}
@@ -571,7 +575,7 @@
       <span class="eyebrow-line">Trip planner</span>
       <h1>Your trip estimate</h1>
       <p class="lead" id="tripSummary">Tokyo · 5 nights · 2 Adults (12+) · From Hanoi (HAN) · Round-trip</p>
-      <p class="ess-note" role="note">Planning estimate, not a booking — meals and local transport are not included. Flight fares are not estimated: when a recent Aviasales fare (48h cache) is found for your route and dates, the lowest one is added to the total automatically — or enter the fare you find yourself in the Flights item.</p>
+      <p class="ess-note" role="note">Planning estimate, not a booking — daily spend for meals and local transport is included by default in every plan (untick “Daily spend” to leave it out). Flight fares are not estimated: when a recent Aviasales fare (48h cache) is found for your route and dates, the lowest one is added to the total automatically — or enter the fare you find yourself in the Flights item.</p>
       <div class="planner-cta">
         <a class="btn" id="topKiwi" href="#" data-partner="kiwi" target="_blank" rel="sponsored noopener noreferrer" hidden>Check flights on Kiwi.com →</a>
         <span class="bundles-line" id="topKiwiNote" role="note" hidden>Add your departure city and dates to check fares</span>
@@ -740,7 +744,7 @@
         <ul class="ff-list" id="fareList" hidden></ul>
       </section>
       <div class="plan-grid" id="planGrid"></div>
-      <p class="bundles-note">Every plan is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flight fares are not estimated: when recent Aviasales fares (48h cache) are found for your route and dates, the lowest one is added to all three totals automatically — pick another fare with “Use this fare →”, or enter the fare you find yourself in the Flights item (final price may change). Affiliate links are tagged. City passes are offered only for Singapore, Paris, London &amp; New York. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
+      <p class="bundles-note">Every plan is a planning estimate, not a booking — check current prices on each partner before you buy. Tick or untick any item or switch its option and the total recalculates instantly. Flight fares are not estimated: when recent Aviasales fares (48h cache) are found for your route and dates, the lowest one is added to all three totals automatically — pick another fare with “Use this fare →”, or enter the fare you find yourself in the Flights item (final price may change). Affiliate links are tagged. City passes are offered only for Singapore, Paris, London &amp; New York and are not added by default. Daily spend (meals &amp; local transport) is included by default — untick it to see a total without meals. Per-person estimates count adults and children; lap infants under 2 are not charged.</p>
     </div>
   </section>
 
@@ -858,9 +862,9 @@
     <h2>Disclaimer</h2>
     <p><strong>Not financial, legal, tax, or insurance advice.</strong> This page is provided for general information only and does not take into account your personal circumstances. Insurance, money transfer, eSIM, transfer, ticket and booking products are offered by third parties under their own terms, conditions, eligibility rules and privacy policies. We do not guarantee any product, price, coverage, savings, rate or availability.</p>
     <p><strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you sign up or make a purchase through them, we may earn a commission at no extra cost to you. All paid links are marked on the page. This never changes the price you pay.</p>
-    <p class="fine">Always verify current terms, fees, exchange rates and policy wording on the provider's official website before acting. Hotel ranges, daily spend and calculator results shown here are typical estimate values, not current quotes — check current price before booking. Written for English-speaking international travelers. Last updated: December 2026.</p>
+    <p class="fine">Always verify current terms, fees, exchange rates and policy wording on the provider's official website before acting. Hotel ranges, daily spend and calculator results shown here are typical estimate values, not current quotes — check current price before booking. Written for English-speaking international travelers. Last updated: January 2027.</p>
     <p class="foot-links"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></p>
-    <p class="fine">© 2026 TripAllOne</p>
+    <p class="fine">© 2027 TripAllOne</p>
   </div>
 </footer>
 
@@ -977,7 +981,18 @@
   var KLOOK_MAX_NIGHTS = 28;
   var KIWI_EMPTY_NOTE = "Add your departure city and dates to check fares";
 
-  // Seven trip items (+ Go City only where a pass is sold). Every CTA is a real affiliate link.
+  // Go City All-Inclusive list prices verified against pass-calculator.html (same data):
+  //   Paris 3-day €259 (checked Jan 1, 2027) · London 3-day £199 (checked Dec 31, 2026).
+  // Only the 3-day All-Inclusive pass is verified for Paris and London. Any other city or
+  // duration stays unpriced — it is shown as "Check live price" and never added to the total.
+  var GOCITY_VERIFIED = {
+    "paris":  { "3day": { amount: 259, cur: "EUR", label: "€259", checked: "Jan 1, 2027" } },
+    "london": { "3day": { amount: 199, cur: "GBP", label: "£199", checked: "Dec 31, 2026" } }
+  };
+  var GOCITY_ITEM_NOTE = 'City pass not added by default — most itineraries save more with single tickets or a museum pass. <a href="pass-calculator.html">Check your own list in the Pass Calculator →</a>';
+  var GOCITY_UNPRICED_NOTE = 'This Go City pass price isn\'t verified yet, so it isn\'t added to the total — check the current price on Go City.';
+
+  // Eight trip items (Go City is offered only where a pass is sold, and is off by default everywhere). Every CTA is a real affiliate link.
   var PLAN_ITEMS = [
     { key: "flights", icon: "✈️", label: "Flights", partner: "Kiwi.com", options: [],
       links: [{ label: "Check flights on Kiwi.com →", url: "", partner: "kiwi", aria: "Check flights on Kiwi.com" }] },
@@ -1000,9 +1015,13 @@
         { label: "Check Klook tours →", url: KLOOK_AFF_BASE + encodeURIComponent(KLOOK_TOURS_FALLBACK), partner: "klook", aria: "Check Klook tours" },
         { label: "Check Tiqets tickets →", url: TIQETS_BASE, partner: "tiqets", aria: "Check Tiqets attraction tickets" }
       ] },
+    { key: "daily", icon: "🍜", label: "Daily spend · meals & local transport", partner: "",
+      options: [], note: "Typical estimate",
+      links: [] },
     { key: "gocity", icon: "🏙️", label: "City passes", partner: "Go City · Singapore, Paris, London & New York only",
       gocityOnly: true,
       options: [{ value: "2day", label: "2-day pass" }, { value: "3day", label: "3-day pass" }],
+      noteHtml: GOCITY_ITEM_NOTE,
       links: [{ label: "Check Go City passes →", url: GOCITY_BASE, partner: "gocity", aria: "Check Go City passes" }] }
   ];
 
@@ -1010,18 +1029,18 @@
     { id: "budget", name: "Budget", tag: "Keep costs low",
       blurb: "Low-cost stay, essential insurance and light extras — keep costs low.",
       hotelKey: "hotelMin", breakfast: 5,
-      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "transit", tours: "standard", gocity: "2day" },
-      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: false } },
+      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "transit", tours: "standard", gocity: "3day" },
+      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, daily: true, gocity: false } },
     { id: "mid", name: "Mid-range", tag: "Balance price and comfort",
       blurb: "Comfortable stay, insurance, private airport transfer and a top tour — the balanced pick for most trips.",
       hotelKey: "hotel", breakfast: 10,
-      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "private", tours: "plus", gocity: "2day" },
-      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: false } },
+      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "private", tours: "plus", gocity: "3day" },
+      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, daily: true, gocity: false } },
     { id: "luxury", name: "Luxury", tag: "Upgrade your stay",
-      blurb: "Upscale hotel or resort, insurance, private transfer, tours and a city pass where one is sold.",
+      blurb: "Upscale hotel or resort, insurance, private transfer and tours — add a city pass only if your own list saves with one.",
       hotelKey: "hotelMax", breakfast: 18,
-      defaults: { stays: "breakfast", esim: "esim", insurance: "complete", pickup: "private", tours: "plus", gocity: "2day" },
-      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, gocity: true } }
+      defaults: { stays: "breakfast", esim: "esim", insurance: "complete", pickup: "private", tours: "plus", gocity: "3day" },
+      enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, daily: true, gocity: false } }
   ];
 
   var planState = {};
@@ -1226,9 +1245,22 @@
     return { hotelMin: g.hotelMin, hotel: g.hotel, hotelMax: g.hotelMax, daily: g.daily, assumed: true };
   }
 
+  // Go City: the verified list price is kept in its own currency and converted to USD for the totals.
+  function gocityPrice(slug, option) {
+    var v = GOCITY_VERIFIED[slug];
+    return v && v[option] ? v[option] : null;
+  }
+  function localToUsd(amount, cur) {
+    if (cur === "USD") return amount;
+    var r = 0;
+    if (window.TripFX && window.TripFX.getRates) { try { r = window.TripFX.getRates()[cur]; } catch (e) {} }
+    if (!(r > 0)) r = 1;
+    return amount / r;
+  }
+
   // Each item's typical estimate — derived from the city base preset × nights × travelers × option.
   // Per-person items are charged for adults + children only; lap infants (under 2) are free in this estimate.
-  function itemCost(plan, itemKey, option, base, nights, t) {
+  function itemCost(plan, itemKey, option, base, nights, t, slug) {
     var days = nights + 1;
     var pax = chargeablePax(t);
     if (itemKey === "flights") return state.flightUsd > 0 ? state.flightUsd * pax : 0;
@@ -1241,7 +1273,11 @@
     if (itemKey === "insurance") return (option === "complete" ? 3 : 1.75) * days * pax;
     if (itemKey === "pickup") return option === "private" ? 38 : 4 * pax;
     if (itemKey === "tours") return (option === "plus" ? 70 : 25) * pax;
-    if (itemKey === "gocity") return (option === "3day" ? 139 : 99) * pax;
+    if (itemKey === "daily") return base.daily * days * pax;
+    if (itemKey === "gocity") {
+      var gp = gocityPrice(slug, option);
+      return gp ? localToUsd(gp.amount, gp.cur) * pax : 0;
+    }
     return 0;
   }
 
@@ -1312,7 +1348,7 @@
   function gocityLink(slug) {
     var m = CITY_DEEP[slug];
     if (!m || !m.gocity) return GOCITY_BASE;
-    return GOCITY_BASE + "?u=" + encodeURIComponent("https://gocity.com/en/" + m.gocity);
+    return GOCITY_BASE + "?u=" + encodeURIComponent("https://gocity.com/en/" + m.gocity + "/passes/all-inclusive");
   }
   function pickFor(planId, slug, key) {
     var b = CURATED_PICKS[slug] && CURATED_PICKS[slug][planId];
@@ -1373,7 +1409,7 @@
         var opt = st0.options[it.key];
         html += '<li class="b-item' + (on ? '' : ' is-off') + '" data-item="' + it.key + '"' + (it.gocityOnly ? ' data-gocity-only hidden' : '') + '>';
         html += '<div class="bi-top">';
-        html += '<label class="bi-check"><input type="checkbox" data-role="include"' + (on ? ' checked' : '') + '><span class="bi-name"><span class="bi-ico" aria-hidden="true">' + it.icon + '</span>' + escHtml(it.label) + ' <em>· ' + escHtml(it.partner) + '</em></span></label>';
+        html += '<label class="bi-check"><input type="checkbox" data-role="include"' + (on ? ' checked' : '') + '><span class="bi-name"><span class="bi-ico" aria-hidden="true">' + it.icon + '</span>' + escHtml(it.label) + (it.partner ? ' <em>· ' + escHtml(it.partner) + '</em>' : '') + '</span></label>';
         for (var l = 0; l < it.links.length; l++) {
           var lk = it.links[l];
           html += '<span class="bi-link"' + (it.key === 'flights' ? ' hidden' : '') + '>';
@@ -1396,6 +1432,7 @@
         }
         html += '<span class="bi-cost' + (it.key === 'flights' ? ' is-live' : '') + ' notranslate" translate="no" data-cost>—</span>';
         html += '</div>';
+        if (it.key === 'stays') html += '<span class="bi-pick-note" data-pick-note hidden></span>';
         if (it.key === 'flights') {
           html += '<span class="bi-note bi-fare-hint" data-fare-hint>Flight fare: select route &amp; dates — the lowest recent Aviasales fare (48h cache) is added automatically when found, or enter your own fare below.</span>';
           html += '<div class="bi-fare" data-fare>';
@@ -1404,7 +1441,8 @@
           html += '<span class="bi-fare-note">The lowest recent Aviasales fare (48h cache) is added to all three totals automatically when found — type your own fare to replace it.</span>';
           html += '</div>';
         }
-        if (it.note) html += '<span class="bi-note" data-item-note>' + escHtml(it.note) + '</span>';
+        if (it.noteHtml) html += '<span class="bi-note" data-item-note>' + it.noteHtml + '</span>';
+        else if (it.note) html += '<span class="bi-note" data-item-note>' + escHtml(it.note) + '</span>';
         html += '</li>';
       }
       html += '</ul>';
@@ -1979,14 +2017,17 @@
         }
         var noTotal = !!it.noTotal;
         var fareMissing = key === "flights" && on && !(state.flightUsd > 0);
-        var cost = on && !noTotal ? itemCost(b, key, st.options[key], base, nights, pax) : 0;
+        var gocityMissing = key === "gocity" && on && !gocityPrice(slug, st.options[key]);
+        var unpriced = fareMissing || gocityMissing;
+        var cost = on && !noTotal ? itemCost(b, key, st.options[key], base, nights, pax, slug) : 0;
         var costEl = li.querySelector("[data-cost]");
         if (costEl) {
           if (!on) { costEl.textContent = "Not included"; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
+          else if (gocityMissing) { costEl.textContent = "Check live price"; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
           else if (fareMissing) { costEl.textContent = ""; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
           else { costEl.textContent = usd(cost); costEl.classList.remove("is-live"); costEl.setAttribute("data-usd", String(cost)); }
         }
-        if (on && !fareMissing) { total += cost; included += 1; }
+        if (on && !unpriced) { total += cost; included += 1; }
         var itemLks = itemLinks(key, b.id, slug, ctx);
         var openBtns = li.querySelectorAll(".bi-open");
         for (var a = 0; a < openBtns.length; a++) {
@@ -2020,17 +2061,48 @@
             pickEl.textContent = "";
           }
         }
+        // P0-2: a named curated stay is an example — the amount shown is the city baseline, not that hotel's rate.
+        var pickNoteEl = li.querySelector("[data-pick-note]");
+        if (pickNoteEl) {
+          if (key === "stays" && pick) {
+            var tierWord = b.id === "luxury" ? "luxury" : (b.id === "mid" ? "mid-range" : "budget");
+            var stayHref = (itemLks[0] && itemLks[0].url) || "";
+            pickNoteEl.hidden = false;
+            setHtmlStable(pickNoteEl, "Typical " + tierWord + " rate in " + escHtml(summaryCity) + ": from " + amtSpan(base[b.hotelKey], "round") + "/night baseline — the named " + (b.id === "luxury" ? "resort" : "hotel") + " is an example and " + (b.id === "luxury" ? "usually costs more" : "may cost more") + ". " + (stayHref ? '<a href="' + escHtml(stayHref) + '" target="_blank" rel="sponsored noopener noreferrer">Check its live price →</a>' : ""));
+          } else {
+            pickNoteEl.hidden = true;
+            pickNoteEl.textContent = "";
+          }
+        }
+        var itemNoteEl = li.querySelector("[data-item-note]");
+        if (key === "daily" && itemNoteEl) {
+          setHtmlStable(itemNoteEl, "Typical estimate " + amtSpan(base.daily, "round") + "/person/day × " + days + " days = " + amtSpan(base.daily * days * chargeablePax(pax), "round"));
+        }
+        if (key === "gocity" && itemNoteEl) {
+          var gpNow = gocityPrice(slug, st.options[key]);
+          var gNoteHtml = GOCITY_ITEM_NOTE;
+          if (on && gpNow) gNoteHtml += " Estimate uses the Go City " + escHtml(city ? city.name : "") + " All-Inclusive " + (st.options[key] === "3day" ? "3-day" : "2-day") + " list price (" + escHtml(gpNow.label) + ", checked " + escHtml(gpNow.checked) + ") per person.";
+          else if (on) gNoteHtml += " " + GOCITY_UNPRICED_NOTE;
+          setHtmlStable(itemNoteEl, gNoteHtml);
+        }
       }
       var totalEl = card.querySelector("[data-total]");
       if (totalEl) { setTextStable(totalEl, usd(total)); totalEl.setAttribute("data-usd", String(total)); }
       var flightIncluded = !!st.enabled.flights && state.flightUsd > 0;
+      var dailyIncluded = !!st.enabled.daily;
       var cachedFareIncluded = flightIncluded && offerMatchesFare(fareLookup.applied);
       var totalLabelEl = card.querySelector("[data-total-label]");
-      setTextStable(totalLabelEl, !flightIncluded ? "Estimated total, flights not included" : (cachedFareIncluded ? "Estimated total incl. recent Aviasales fare (48h cache)" : "Estimated total incl. your flight fare"));
+      var totalLabel;
+      if (dailyIncluded) {
+        totalLabel = !flightIncluded ? "Estimated total incl. daily spend, flights not included" : (cachedFareIncluded ? "Estimated total incl. daily spend & recent Aviasales fare (48h cache)" : "Estimated total incl. daily spend & your flight fare");
+      } else {
+        totalLabel = !flightIncluded ? "Estimated total, flights not included" : (cachedFareIncluded ? "Estimated total incl. recent Aviasales fare (48h cache)" : "Estimated total incl. your flight fare");
+      }
+      setTextStable(totalLabelEl, totalLabel);
       var totalNoteEl = card.querySelector("[data-total-note]");
       if (totalNoteEl) setTextStable(totalNoteEl, cachedFareIncluded ? "48h-cache reference fare · final price may change" : "Typical estimate · not a current quote");
       var subEl = card.querySelector("[data-total-sub]");
-      setTextStable(subEl, guestLabel + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + included + " of " + (isGocityCity ? 7 : 6) + " items included" + (st.enabled.flights && !(state.flightUsd > 0) ? " · flight fare not added" : ""));
+      setTextStable(subEl, guestLabel + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + included + " of " + (isGocityCity ? 8 : 7) + " items included" + (st.enabled.flights && !(state.flightUsd > 0) ? " · flight fare not added" : "") + (st.enabled.gocity && isGocityCity && !gocityPrice(slug, st.options.gocity) ? " · Go City price not added" : ""));
       var guide = card.querySelector("[data-guide]");
       if (guide) {
         if (city) {
@@ -2042,7 +2114,11 @@
         }
       }
       var excl = card.querySelector("[data-excl]");
-      setHtmlStable(excl, (flightIncluded ? "Excl. meals &amp; local transport" : "Excl. flights, meals &amp; local transport") + " — typical estimate " + amtSpan(base.daily, "round") + "/person/day (" + days + " days).");
+      if (dailyIncluded) {
+        setHtmlStable(excl, (flightIncluded ? "" : "Excl. flights. ") + "Daily spend included above — typical estimate " + amtSpan(base.daily, "round") + "/person/day × " + days + " days, meals &amp; local transport.");
+      } else {
+        setHtmlStable(excl, (flightIncluded ? "Excl. meals &amp; local transport" : "Excl. flights, meals &amp; local transport") + " — typical estimate " + amtSpan(base.daily, "round") + "/person/day (" + days + " days).");
+      }
     }
     var curCode = currentCurrency();
     var fareInps = planGrid.querySelectorAll("[data-fare-input]");
