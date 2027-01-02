@@ -961,7 +961,7 @@
       pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
     },
     luxury: {
-      stays: { name: "InterContinental Danang Sun Peninsula Resort by IHG", note: "private bay beach · 4.8/5 · 818 reviews", url: "https://www.klook.com/hotels/detail/116077-intercontinental-danang-sun-peninsula-resort-by-ihg/" },
+      stays: { name: "InterContinental Danang Sun Peninsula Resort by IHG", note: "private bay beach · 4.8/5 · 818 reviews", typicalNote: "named resort typically $450+/night (checked Jan 2, 2027)", url: "https://www.klook.com/hotels/detail/116077-intercontinental-danang-sun-peninsula-resort-by-ihg/" },
       tours: { name: "Da Nang: Ba Na Hills & Hoi An Private Full-Day Tour", note: "Klook · private tour", url: "https://www.klook.com/activity/14311-private-hoi-an-day-tour-from-da-nang/" },
       esim: { name: "Vietnam eSIM — Airalo", note: "country plan · check phone compatibility" },
       pickup: { name: "Da Nang airport pickup — Welcome Pickups", note: "private pre-booked transfer" }
@@ -981,14 +981,50 @@
   var KLOOK_MAX_NIGHTS = 28;
   var KIWI_EMPTY_NOTE = "Add your departure city and dates to check fares";
 
-  // Go City All-Inclusive list prices verified against pass-calculator.html (same data):
-  //   Paris 3-day €259 (checked Jan 1, 2027) · London 3-day £199 (checked Dec 31, 2026).
-  // Only the 3-day All-Inclusive pass is verified for Paris and London. Any other city or
-  // duration stays unpriced — it is shown as "Check live price" and never added to the total.
+  // Go City All-Inclusive list prices (1 adult), from Muse's Day 1 official-price audit (TH-0018, Jan 2, 2027):
+  //   Paris 2-day €199 (official) · 3-day €259 (official)
+  //   London 2-day £155 (official) · 3-day £199 (official; a 3-day+ promo may lower checkout)
+  //   New York 3-day $269 (2nd-source check) · Singapore 2-day SGD 299 (official) · 3-day SGD 429 (official)
+  // basis: "official" = read on Go City's own page; "2nd-source check" = official price seen via several
+  // second sources. Singapore's purse value (daily spending limit) is intentionally NOT shown anywhere —
+  // Go City's own terms and FAQ disagree on it. Any other city or duration stays unpriced —
+  // it is shown as "Check live price" and never added to the total. SGD is converted to USD with TripFX.
   var GOCITY_VERIFIED = {
-    "paris":  { "3day": { amount: 259, cur: "EUR", label: "€259", checked: "Jan 1, 2027" } },
-    "london": { "3day": { amount: 199, cur: "GBP", label: "£199", checked: "Dec 31, 2026" } }
+    "paris": {
+      "2day": { amount: 199, cur: "EUR", label: "€199", basis: "official", checked: "Jan 2, 2027" },
+      "3day": { amount: 259, cur: "EUR", label: "€259", basis: "official", checked: "Jan 1, 2027" }
+    },
+    "london": {
+      "2day": { amount: 155, cur: "GBP", label: "£155", basis: "official", checked: "Jan 2, 2027" },
+      "3day": { amount: 199, cur: "GBP", label: "£199", basis: "official", checked: "Dec 31, 2026" }
+    },
+    "new-york": {
+      "3day": { amount: 269, cur: "USD", label: "$269", basis: "2nd-source check", checked: "Jan 2, 2027" }
+    },
+    "singapore": {
+      "2day": { amount: 299, cur: "SGD", label: "SGD 299", basis: "official", checked: "Jan 2, 2027" },
+      "3day": { amount: 429, cur: "SGD", label: "SGD 429", basis: "official", checked: "Jan 2, 2027" }
+    }
   };
+  // Airalo eSIM data-plan prices by trip length (USD per person, 2nd-source check, Jan 2, 2027 — Muse TH-0018):
+  //   Vietnam (Xin Chao): 5GB 7-day $10 · 10GB 15-day $17 · 10GB 30-day $18
+  //   France: 5GB 7-day $9 · 10GB 15-day $14 · 10GB 30-day $16
+  // Cities without a verified country table keep the typical $13 estimate and show the trip-length footnote.
+  var ESIM_TIERS = {
+    "vietnam": { name: "Vietnam", tiers: [
+      { maxNights: 7,  usd: 10, plan: "5GB · 7-day" },
+      { maxNights: 15, usd: 17, plan: "10GB · 15-day" },
+      { maxNights: 30, usd: 18, plan: "10GB · 30-day" }
+    ] },
+    "france": { name: "France", tiers: [
+      { maxNights: 7,  usd: 9,  plan: "5GB · 7-day" },
+      { maxNights: 15, usd: 14, plan: "10GB · 15-day" },
+      { maxNights: 30, usd: 16, plan: "10GB · 30-day" }
+    ] }
+  };
+  var ESIM_COUNTRY = { "da-nang": "vietnam", "paris": "france" };
+  var ESIM_FALLBACK_USD = 13;
+  var SAFETYWING_ESSENTIAL_4WK = 62.72;
   var GOCITY_ITEM_NOTE = 'City pass not added by default — most itineraries save more with single tickets or a museum pass. <a href="pass-calculator.html">Check your own list in the Pass Calculator →</a>';
   var GOCITY_UNPRICED_NOTE = 'This Go City pass price isn\'t verified yet, so it isn\'t added to the total — check the current price on Go City.';
 
@@ -1001,10 +1037,11 @@
       links: [{ label: "Check Klook Hotels →", url: "https://affiliate.klook.com/redirect?aid=150630&aff_adid=1715597&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2F", partner: "klookhotels", aria: "Check Klook Hotels" }] },
     { key: "esim", icon: "📶", label: "eSIMs", partner: "Airalo",
       options: [{ value: "esim", label: "eSIM" }, { value: "localsim", label: "Local SIM" }],
+      noteHtml: "",
       links: [{ label: "Check Airalo eSIMs →", url: AIRALO_BASE, partner: "airalo", aria: "Check Airalo eSIMs" }] },
     { key: "insurance", icon: "🛡️", label: "Travel insurance", partner: "SafetyWing",
       options: [{ value: "essential", label: "Essential" }, { value: "complete", label: "Complete" }],
-      note: "Complete needs a 12-month plan and isn't sold to US or Canada residents.",
+      noteHtml: "",
       links: [{ label: "Check SafetyWing →", url: SAFETYWING_URL, partner: "safetywing", aria: "Check SafetyWing insurance" }] },
     { key: "pickup", icon: "🚘", label: "Airport transfers", partner: "Welcome Pickups",
       options: [{ value: "transit", label: "Transit" }, { value: "private", label: "Private pickup" }],
@@ -1039,7 +1076,7 @@
     { id: "luxury", name: "Luxury", tag: "Upgrade your stay",
       blurb: "Upscale hotel or resort, insurance, private transfer and tours — add a city pass only if your own list saves with one.",
       hotelKey: "hotelMax", breakfast: 18,
-      defaults: { stays: "breakfast", esim: "esim", insurance: "complete", pickup: "private", tours: "plus", gocity: "3day" },
+      defaults: { stays: "breakfast", esim: "esim", insurance: "essential", pickup: "private", tours: "plus", gocity: "3day" },
       enabled: { flights: true, stays: true, esim: true, insurance: true, pickup: true, tours: true, daily: true, gocity: false } }
   ];
 
@@ -1257,6 +1294,20 @@
     if (!(r > 0)) r = 1;
     return amount / r;
   }
+  // eSIM: pick the Airalo tier for the trip length (nights) for countries with a verified price table.
+  function esimTier(slug, nights) {
+    var c = ESIM_COUNTRY[slug];
+    var t = c && ESIM_TIERS[c];
+    if (!t) return null;
+    var n = Math.max(1, Math.round(Number(nights) || 1));
+    var tiers = t.tiers;
+    for (var i = 0; i < tiers.length; i++) {
+      if (n <= tiers[i].maxNights) return { usd: tiers[i].usd, plan: tiers[i].plan, blocks: 1, name: t.name };
+    }
+    var last = tiers[tiers.length - 1];
+    var blocks = Math.ceil(n / last.maxNights);
+    return { usd: last.usd * blocks, plan: last.plan, blocks: blocks, name: t.name };
+  }
 
   // Each item's typical estimate — derived from the city base preset × nights × travelers × option.
   // Per-person items are charged for adults + children only; lap infants (under 2) are free in this estimate.
@@ -1269,8 +1320,17 @@
       if (option === "breakfast") stay += plan.breakfast * pax * nights;
       return stay;
     }
-    if (itemKey === "esim") return (option === "localsim" ? 6 : 13) * pax;
-    if (itemKey === "insurance") return (option === "complete" ? 3 : 1.75) * days * pax;
+    if (itemKey === "esim") {
+      if (option === "localsim") return 6 * pax;
+      var et = esimTier(slug, nights);
+      return (et ? et.usd : ESIM_FALLBACK_USD) * pax;
+    }
+    // SafetyWing: Complete is a 12-month plan only (never pro-rated into a short-trip total).
+    // Essential is billed in 4-week periods (from $62.72 per person, ages 18–39).
+    if (itemKey === "insurance") {
+      if (option === "complete") return 0;
+      return SAFETYWING_ESSENTIAL_4WK * Math.max(1, Math.ceil(days / 28)) * pax;
+    }
     if (itemKey === "pickup") return option === "private" ? 38 : 4 * pax;
     if (itemKey === "tours") return (option === "plus" ? 70 : 25) * pax;
     if (itemKey === "daily") return base.daily * days * pax;
@@ -1441,8 +1501,8 @@
           html += '<span class="bi-fare-note">The lowest recent Aviasales fare (48h cache) is added to all three totals automatically when found — type your own fare to replace it.</span>';
           html += '</div>';
         }
-        if (it.noteHtml) html += '<span class="bi-note" data-item-note>' + it.noteHtml + '</span>';
-        else if (it.note) html += '<span class="bi-note" data-item-note>' + escHtml(it.note) + '</span>';
+        if (it.noteHtml !== undefined) html += '<span class="bi-note" data-item-note>' + it.noteHtml + '</span>';
+        else if (it.note !== undefined) html += '<span class="bi-note" data-item-note>' + escHtml(it.note) + '</span>';
         html += '</li>';
       }
       html += '</ul>';
@@ -2018,12 +2078,14 @@
         var noTotal = !!it.noTotal;
         var fareMissing = key === "flights" && on && !(state.flightUsd > 0);
         var gocityMissing = key === "gocity" && on && !gocityPrice(slug, st.options[key]);
-        var unpriced = fareMissing || gocityMissing;
+        var completePlanOnly = key === "insurance" && on && st.options[key] === "complete";
+        var unpriced = fareMissing || gocityMissing || completePlanOnly;
         var cost = on && !noTotal ? itemCost(b, key, st.options[key], base, nights, pax, slug) : 0;
         var costEl = li.querySelector("[data-cost]");
         if (costEl) {
           if (!on) { costEl.textContent = "Not included"; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
           else if (gocityMissing) { costEl.textContent = "Check live price"; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
+          else if (completePlanOnly) { costEl.textContent = "12-month plan"; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
           else if (fareMissing) { costEl.textContent = ""; costEl.classList.remove("is-live"); costEl.removeAttribute("data-usd"); }
           else { costEl.textContent = usd(cost); costEl.classList.remove("is-live"); costEl.setAttribute("data-usd", String(cost)); }
         }
@@ -2068,7 +2130,7 @@
             var tierWord = b.id === "luxury" ? "luxury" : (b.id === "mid" ? "mid-range" : "budget");
             var stayHref = (itemLks[0] && itemLks[0].url) || "";
             pickNoteEl.hidden = false;
-            setHtmlStable(pickNoteEl, "Typical " + tierWord + " rate in " + escHtml(summaryCity) + ": from " + amtSpan(base[b.hotelKey], "round") + "/night baseline — the named " + (b.id === "luxury" ? "resort" : "hotel") + " is an example and " + (b.id === "luxury" ? "usually costs more" : "may cost more") + ". " + (stayHref ? '<a href="' + escHtml(stayHref) + '" target="_blank" rel="sponsored noopener noreferrer">Check its live price →</a>' : ""));
+            setHtmlStable(pickNoteEl, "Typical " + tierWord + " rate in " + escHtml(summaryCity) + ": from " + amtSpan(base[b.hotelKey], "round") + "/night baseline — the named " + (b.id === "luxury" ? "resort" : "hotel") + " is an example and " + (b.id === "luxury" ? "usually costs more" : "may cost more") + (pick.typicalNote ? " — " + escHtml(pick.typicalNote) : "") + ". " + (stayHref ? '<a href="' + escHtml(stayHref) + '" target="_blank" rel="sponsored noopener noreferrer">Check its live price →</a>' : ""));
           } else {
             pickNoteEl.hidden = true;
             pickNoteEl.textContent = "";
@@ -2078,10 +2140,34 @@
         if (key === "daily" && itemNoteEl) {
           setHtmlStable(itemNoteEl, "Typical estimate " + amtSpan(base.daily, "round") + "/person/day × " + days + " days = " + amtSpan(base.daily * days * chargeablePax(pax), "round"));
         }
+        if (key === "esim" && itemNoteEl) {
+          var eNote = "";
+          if (st.options[key] === "localsim") {
+            eNote = "Local SIM estimate " + amtSpan(6, "round") + "/person — typical local carrier price. Check local plans on arrival.";
+          } else {
+            var etNow = esimTier(slug, nights);
+            if (etNow) {
+              eNote = "Airalo " + escHtml(etNow.name) + " eSIM — " + escHtml(etNow.plan) + " plan: " + amtSpan(etNow.usd, "round") + "/person for this " + nights + "-night trip" + (etNow.blocks > 1 ? " (" + etNow.blocks + " × 30-day plans)" : "") + ". Prices checked Jan 2, 2027 (2nd-source check).";
+            } else {
+              eNote = "Typical eSIM estimate " + amtSpan(ESIM_FALLBACK_USD, "round") + "/person. Price varies by trip length — check live plan.";
+            }
+          }
+          setHtmlStable(itemNoteEl, eNote);
+        }
+        if (key === "insurance" && itemNoteEl) {
+          var iNote = "";
+          if (st.options[key] === "complete") {
+            iNote = "SafetyWing Complete is a 12-month plan ($177.50/mo, ages 18–39) — a 12-month commitment, so it isn't added to this estimate. For trips under 3 months, compare Essential (4-week plan from $62.72, ages 18–39). Not sold to US or Canada residents.";
+          } else {
+            var iBlocks = Math.max(1, Math.ceil(days / 28));
+            iNote = "SafetyWing Essential is a 4-week plan from $62.72 per person (ages 18–39)" + (iBlocks > 1 ? " — this " + days + "-day trip needs " + iBlocks + " × 4-week periods" : " — estimate is one 4-week period") + ". Prices and eligibility: check safetywing.com.";
+          }
+          setHtmlStable(itemNoteEl, iNote);
+        }
         if (key === "gocity" && itemNoteEl) {
           var gpNow = gocityPrice(slug, st.options[key]);
           var gNoteHtml = GOCITY_ITEM_NOTE;
-          if (on && gpNow) gNoteHtml += " Estimate uses the Go City " + escHtml(city ? city.name : "") + " All-Inclusive " + (st.options[key] === "3day" ? "3-day" : "2-day") + " list price (" + escHtml(gpNow.label) + ", checked " + escHtml(gpNow.checked) + ") per person.";
+          if (on && gpNow) gNoteHtml += " Estimate uses the Go City " + escHtml(city ? city.name : "") + " All-Inclusive " + (st.options[key] === "3day" ? "3-day" : "2-day") + " list price (" + escHtml(gpNow.label) + ", " + escHtml(gpNow.basis || "official") + ", checked " + escHtml(gpNow.checked) + ")" + (gpNow.cur !== "USD" ? ", converted to USD at the current exchange rate" : "") + " per person.";
           else if (on) gNoteHtml += " " + GOCITY_UNPRICED_NOTE;
           setHtmlStable(itemNoteEl, gNoteHtml);
         }
@@ -2102,7 +2188,7 @@
       var totalNoteEl = card.querySelector("[data-total-note]");
       if (totalNoteEl) setTextStable(totalNoteEl, cachedFareIncluded ? "48h-cache reference fare · final price may change" : "Typical estimate · not a current quote");
       var subEl = card.querySelector("[data-total-sub]");
-      setTextStable(subEl, guestLabel + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + included + " of " + (isGocityCity ? 8 : 7) + " items included" + (st.enabled.flights && !(state.flightUsd > 0) ? " · flight fare not added" : "") + (st.enabled.gocity && isGocityCity && !gocityPrice(slug, st.options.gocity) ? " · Go City price not added" : ""));
+      setTextStable(subEl, guestLabel + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + included + " of " + (isGocityCity ? 8 : 7) + " items included" + (st.enabled.flights && !(state.flightUsd > 0) ? " · flight fare not added" : "") + (st.enabled.gocity && isGocityCity && !gocityPrice(slug, st.options.gocity) ? " · Go City price not added" : "") + (st.enabled.insurance && st.options.insurance === "complete" ? " · Complete is a 12-month plan, not added" : ""));
       var guide = card.querySelector("[data-guide]");
       if (guide) {
         if (city) {
