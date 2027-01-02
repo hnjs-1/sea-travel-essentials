@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Go City Pass Calculator: London &amp; Paris 3-Day Break-Even | TripAllOne">
 <meta name="twitter:description" content="Tick the sights you plan to visit and see whether a 3-day Go City pass saves money — or whether single tickets (or a Paris Museum Pass) are the better deal.">
 <meta name="twitter:image" content="https://tripallone.com/assets/images/paris.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://tripallone.com/pass-calculator.html#webpage", "url": "https://tripallone.com/pass-calculator.html", "name": "Go City Pass Calculator: London & Paris 3-Day Break-Even | TripAllOne", "description": "Break-even calculator comparing 3-day Go City All-Inclusive list prices with official single-ticket prices for London and Paris.", "isPartOf": {"@id": "https://tripallone.com/#website"}, "inLanguage": "en", "dateModified": "2027-01-01"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TripAllOne", "item": "https://tripallone.com/"}, {"@type": "ListItem", "position": 2, "name": "Pass calculator", "item": "https://tripallone.com/pass-calculator.html"}]}, {"@type": "FAQPage", "@id": "https://tripallone.com/pass-calculator.html#faq", "mainEntity": [{"@type": "Question", "name": "Is the Go City pass worth it in Paris?", "acceptedAnswer": {"@type": "Answer", "text": "At list prices checked on 2027-01-01, usually no for a 3-day trip: the eight popular Paris sights on this page add up to about €187.80, while the Go City Paris All-Inclusive 3-day pass costs €259. The pass only saves money if you add about €71 more in included experiences. For museum-heavy trips, a Paris Museum Pass (4-day €105) plus a few single tickets often costs less."}}, {"@type": "Question", "name": "Is the Go City pass worth it in London?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many sights you visit. At list prices checked on 2026-12-31, the seven popular London sights on this page total £197.00–£198.80 — almost the same as the £199 All-Inclusive 3-day pass. Visiting six of them makes the pass roughly £18 more expensive; an eighth included sight makes the pass cheaper. Promo prices can change the answer."}}, {"@type": "Question", "name": "Does Go City include the Eiffel Tower summit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Go City includes Reserved Access: Stairs to Second Floor only — the summit lift is not included and costs €36.70 separately."}}, {"@type": "Question", "name": "How often are these prices updated?", "acceptedAnswer": {"@type": "Answer", "text": "The figures are official list prices checked on London 2026-12-31 and Paris 2027-01-01. They are planning estimates, not quotes: promotions, dynamic pricing, dates and season can change what you pay, so always check the current price before booking."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://tripallone.com/pass-calculator.html#webpage", "url": "https://tripallone.com/pass-calculator.html", "name": "Go City Pass Calculator: London & Paris 3-Day Break-Even | TripAllOne", "description": "Break-even calculator comparing 3-day Go City All-Inclusive list prices with official single-ticket prices for London and Paris.", "isPartOf": {"@id": "https://tripallone.com/#website"}, "inLanguage": "en", "dateModified": "2027-01-02"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TripAllOne", "item": "https://tripallone.com/"}, {"@type": "ListItem", "position": 2, "name": "Pass calculator", "item": "https://tripallone.com/pass-calculator.html"}]}, {"@type": "FAQPage", "@id": "https://tripallone.com/pass-calculator.html#faq", "mainEntity": [{"@type": "Question", "name": "Is the Go City pass worth it in Paris?", "acceptedAnswer": {"@type": "Answer", "text": "At list prices with Paris prices checked Jan 1, 2027, usually no for a 3-day trip: the eight popular Paris sights on this page add up to about €187.80 (Big Bus approx.), while the Go City Paris All-Inclusive 3-day pass costs €259. The pass only saves money if you add about €71 more in included experiences. For museum-heavy trips, the 4-day Paris Museum Pass (€105) plus a few single tickets often costs less."}}, {"@type": "Question", "name": "Is the Go City pass worth it in London?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how many sights you visit. At list prices checked on 2026-12-31, the seven popular London sights on this page total £197.00 at the Tower Bridge £16.20 advance online price (£198.80 at the £18 gate price) — almost the same as the £199 All-Inclusive 3-day pass. Visiting six of them makes the pass roughly £18 more expensive; an eighth included sight makes the pass cheaper. Promo prices can change the answer."}}, {"@type": "Question", "name": "Does Go City include the Eiffel Tower summit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Go City includes Reserved Access: Stairs to Second Floor only — the summit lift is not included and costs €36.70 separately."}}, {"@type": "Question", "name": "How often are these prices updated?", "acceptedAnswer": {"@type": "Answer", "text": "The figures are official list prices — Paris prices checked Jan 1, 2027 and London prices checked Dec 31, 2026 (Big Bus Paris approx.). They are planning estimates, not quotes: promotions, dynamic pricing, dates and season can change what you pay, so always check the current price before booking."}}]}]}</script>
 <link rel="icon" type="image/png" href="assets/logo/favicon.png">
 <link rel="stylesheet" href="assets/i18n-fx.css">
 <script src="assets/i18n-fx.js" defer></script>
@@ -145,6 +145,7 @@
   .vrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);}
   .vrow dt{font-size:.82rem;color:var(--muted);font-weight:600;margin:0;}
   .vrow dd{margin:0;font-size:1.05rem;font-weight:800;color:var(--ink);text-align:right;}
+  .vrow .dt-note{display:block;font-size:.68rem;font-weight:600;color:var(--muted);margin-top:1px;}
   .vrow-diff dd{font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.4;}
   .vrow-diff dd b{font-weight:800;white-space:nowrap;}
   .diff-save,.diff-even{display:none;}
@@ -200,6 +201,9 @@
   [data-explorer] .exp-more{display:none;}
   [data-explorer][data-expdir="more"] .exp-more{display:inline;}
   [data-explorer][data-expdir="more"] .exp-save{display:none;}
+  [data-explorer] .exp-even{display:none;}
+  [data-explorer][data-expdir="even"] .exp-even{display:inline;}
+  [data-explorer][data-expdir="even"] .exp-save{display:none;}
 
   /* ---------- Method / sources / FAQ ---------- */
   .section-pad{padding:42px 0 4px;}
@@ -314,7 +318,7 @@
           <figcaption class="city-band-txt">
             <span class="city-band-kicker">Paris · 3 days</span>
             <span class="city-band-title"><span class="notranslate" translate="no">Go City</span> All-Inclusive 3-day pass <span class="notranslate" translate="no">€259</span></span>
-            <span class="city-band-sub">vs 8 official single-ticket prices · checked <span class="notranslate" translate="no">2027-01-01</span></span>
+            <span class="city-band-sub">vs 8 single-ticket prices (Big Bus approx.) · Prices checked <span class="notranslate" translate="no">Jan 1, 2027</span></span>
           </figcaption>
         </figure>
 
@@ -323,10 +327,10 @@
             <div class="cond-box">
               <span class="cond-label" id="frEeaLabel">Ticket rate: EEA residence or nationality?</span>
               <div class="seg" role="radiogroup" aria-labelledby="frEeaLabel">
-                <label><input type="radio" name="fr-eea" value="non" checked><span>Non-EEA</span></label>
+                <label><input type="radio" name="fr-eea" value="non" checked><span>Non-EEA (non-EU)</span></label>
                 <label><input type="radio" name="fr-eea" value="eea"><span>EEA</span></label>
               </div>
-              <p class="cond-note">Louvre, Versailles and Sainte-Chapelle charge a lower EEA rate (checked 2027-01-01). For every other sight an EEA rate is not confirmed [unverified], so one standard price is used.</p>
+              <p class="cond-note">Louvre, Versailles and Sainte-Chapelle charge a lower EEA rate (checked 2027-01-01); the €32 Louvre price shown is the non-EU (non-EEA) rate — switch to EEA for €22. For every other sight an EEA rate is not confirmed [unverified], so one standard price is used.</p>
             </div>
 
             <div class="presets" aria-label="Quick picks">
@@ -340,7 +344,7 @@
                 <input class="attr-check" type="checkbox" id="fr-louvre" data-id="louvre" data-price="32" data-eea="22" data-museum="1" checked>
                 <span class="attr-body">
                   <span class="attr-name">Louvre Museum</span>
-                  <span class="attr-note">Dual EEA / non-EEA price since 14 Jan 2026 · official Louvre rate.</span>
+                  <span class="attr-note">Non-EU (non-EEA) price €32 · EEA price €22 — dual rate since 14 Jan 2026, official Louvre rate.</span>
                   <span class="attr-tags"><span class="tag tag-pass">In Go City via <span class="notranslate" translate="no">Paris Museum Pass</span></span></span>
                 </span>
                 <span class="attr-price notranslate" translate="no"><b data-price>€32</b><small data-altprice>EEA €22</small></span>
@@ -391,7 +395,7 @@
                 <span class="attr-body">
                   <span class="attr-name">Eiffel Tower — stairs to 2nd floor</span>
                   <span class="attr-note attr-note-warn">Stairs to 2nd floor only · summit elevator not included (summit lift ticket €36.70 sold separately).</span>
-                  <span class="attr-note">Official price €14.80 to 10 Jan 2027; €15.20 from 11 Jan 2027.</span>
+                  <span class="attr-note">Official price €14.80 (valid through Jan 10, 2027; €15.20 from Jan 11, 2027).</span>
                   <span class="attr-tags"><span class="tag tag-pass">In Go City: stairs to 2nd floor only</span></span>
                 </span>
                 <span class="attr-price notranslate" translate="no"><b data-price>€14.80</b></span>
@@ -426,7 +430,7 @@
                 <span class="verdict-badge notranslate" translate="no" data-badge>Skip Go City</span>
               </div>
               <dl class="verdict-stats">
-                <div class="vrow"><dt>Single tickets (checked)</dt><dd class="notranslate" translate="no" data-out="singles">€187.80</dd></div>
+                <div class="vrow"><dt>Single tickets (checked)<small class="dt-note">Big Bus approx.</small></dt><dd class="notranslate" translate="no" data-out="singles">€187.80</dd></div>
                 <div class="vrow"><dt><span class="notranslate" translate="no">Go City</span> All-Inclusive · 3 days</dt><dd class="notranslate" translate="no" data-out="pass">€259.00</dd></div>
                 <div class="vrow vrow-diff"><dt>Difference</dt><dd>
                   <span class="diff-more"><span class="notranslate" translate="no">Go City</span> is <b class="notranslate" translate="no" data-out="diff">€71.20</b> more expensive</span>
@@ -456,11 +460,11 @@
 
             <section class="alt-card" data-alt aria-label="Paris Museum Pass alternative">
               <span class="alt-eyebrow">The honest alternative</span>
-              <h3 class="alt-title"><span class="notranslate" translate="no">Paris Museum Pass</span> + a few singles</h3>
+              <h3 class="alt-title"><span class="notranslate" translate="no">Paris Museum Pass</span> — 4-day pass + a few singles</h3>
               <p class="alt-lead"><span class="notranslate" translate="no">Go City</span>'s All-Inclusive mainly bundles a <span class="notranslate" translate="no">Paris Museum Pass</span>. Buying the 4-day pass directly and adding only what it does not cover usually costs far less.</p>
               <ul class="alt-list">
-                <li><span class="alt-k"><span class="notranslate" translate="no">Paris Museum Pass</span> — 4 days<span class="alt-sub">Louvre, Versailles, Sainte-Chapelle, Musée d'Orsay, Arc de Triomphe</span></span><span class="alt-v notranslate" translate="no">€105</span></li>
-                <li class="alt-extra" data-extra="eiffel"><span class="alt-k">Eiffel Tower — stairs to 2nd floor</span><span class="alt-v notranslate" translate="no">€14.80</span></li>
+                <li><span class="alt-k"><span class="notranslate" translate="no">Paris Museum Pass</span> — 4-day pass (96 hours)<span class="alt-sub">Louvre, Versailles, Sainte-Chapelle, Musée d'Orsay, Arc de Triomphe</span></span><span class="alt-v notranslate" translate="no">€105</span></li>
+                <li class="alt-extra" data-extra="eiffel"><span class="alt-k">Eiffel Tower — stairs to 2nd floor<span class="alt-sub">€14.80 through Jan 10, 2027; €15.20 from Jan 11</span></span><span class="alt-v notranslate" translate="no">€14.80</span></li>
                 <li class="alt-extra" data-extra="cruise"><span class="alt-k">Seine river cruise — Bateaux Parisiens</span><span class="alt-v notranslate" translate="no">€18</span></li>
                 <li class="alt-extra" data-extra="bigbus"><span class="alt-k">Big Bus Paris — 1 day<span class="alt-sub">approx. price, unverified</span></span><span class="alt-v notranslate" translate="no">≈ €39</span></li>
               </ul>
@@ -473,8 +477,8 @@
               <p class="alt-link"><a href="https://www.parismuseumpass.fr/" target="_blank" rel="noopener">Check Paris Museum Pass official prices →</a></p>
             </section>
 
-            <section class="ref-box" aria-label="Explorer comparison">
-              <h3>Also compare: <span class="notranslate" translate="no">Go City</span> Explorer</h3>
+            <section class="ref-box" aria-label="Explorer comparison — Paris">
+              <h3>Also compare: <span class="notranslate" translate="no">Go City</span> Explorer (Paris)</h3>
               <p class="ref-text">Explorer 5-choice costs <span class="notranslate" translate="no">€114</span> — a break-even average of <span class="notranslate" translate="no">€22.80</span> per sight. Most Paris single tickets here are <span class="notranslate" translate="no">€14.80–€32</span>, so Explorer usually loses unless you pick expensive sights.</p>
               <p class="ref-dyn" data-when="ge5">Your 5 most expensive checked sights add up to <span class="notranslate" translate="no" data-out="top5">€139.00</span>.</p>
               <p class="ref-dyn" data-when="lt5" hidden>Tick at least 5 sights to compare with Explorer 5-choice (<span class="notranslate" translate="no">€114</span>).</p>
@@ -568,7 +572,7 @@
               </label>
 
               <label class="attr is-on">
-                <input class="attr-check" type="checkbox" id="ldn-bridge" data-id="bridge" data-price="16.2" checked>
+                <input class="attr-check" type="checkbox" id="ldn-bridge" data-id="bridge" data-price="16.2" data-standard="18" checked>
                 <span class="attr-body">
                   <span class="attr-name">Tower Bridge</span>
                   <span class="attr-note">Advance online price (10% off); standard gate price £18.</span>
@@ -600,7 +604,7 @@
                 <p class="vstate" data-vstate="near"><strong>Too close to call — almost break-even.</strong> Your checked attraction tickets and the pass are almost the same price; the gap is only <span class="notranslate" translate="no" data-out="gap">£2.00</span>. One more included sight, or a promo price, would tip the balance to the pass.</p>
                 <p class="vstate" data-vstate="saves"><strong>The pass wins for these sights.</strong> The <span class="notranslate" translate="no">Go City</span> 3-day pass is about <span class="notranslate" translate="no" data-out="gap">£20.00</span> cheaper than your tickets at these list prices.</p>
               </div>
-              <p class="verdict-fine">With Tower Bridge at its standard <span class="notranslate" translate="no">£18</span> gate price instead of <span class="notranslate" translate="no">£16.20</span> online, the gap narrows to <span class="notranslate" translate="no">£0.20</span>.</p>
+              <p class="verdict-fine" data-fine hidden>With Tower Bridge at its standard <span class="notranslate" translate="no">£18</span> gate price instead of the <span class="notranslate" translate="no">£16.20</span> advance online price, your checked tickets total <span class="notranslate" translate="no" data-out="fineSingles">£198.80</span> — <span class="notranslate" translate="no" data-out="fineGap">£0.20</span> below the <span class="notranslate" translate="no">£199</span> pass.</p>
               <p class="verdict-count">Attractions selected: <span class="notranslate" translate="no" data-out="count">7</span> / 7</p>
               <div class="verdict-cta">
                 <div class="cta-line">
@@ -615,10 +619,10 @@
               </div>
             </section>
 
-            <section class="ref-box" data-explorer data-expdir="save" aria-label="Explorer comparison">
-              <h3>Also compare: <span class="notranslate" translate="no">Go City</span> Explorer</h3>
+            <section class="ref-box" data-explorer data-expdir="save" aria-label="Explorer comparison — London">
+              <h3>Also compare: <span class="notranslate" translate="no">Go City</span> Explorer (London)</h3>
               <p class="ref-text">Explorer lets you pick 2–7 attractions: 2-choice <span class="notranslate" translate="no">£65</span> · 3-choice <span class="notranslate" translate="no">£89</span> · 4-choice <span class="notranslate" translate="no">£115</span> · 5-choice <span class="notranslate" translate="no">£135</span> · 6-choice <span class="notranslate" translate="no">£155</span> · 7-choice <span class="notranslate" translate="no">£165</span> (list prices). A 3-choice sale price has also been seen [unverified].</p>
-              <p class="ref-dyn" data-when="ge2">Your checked tickets (<span class="notranslate" translate="no" data-out="singles">£197.00</span>) vs Explorer <span class="notranslate" translate="no" data-out="expChoice">7</span>-choice (<span class="notranslate" translate="no" data-out="expPrice">£165</span>): <span class="exp-save">Explorer would cost <b class="notranslate" translate="no" data-out="expDiff">£32.00</b> less</span><span class="exp-more">Explorer would cost <b class="notranslate" translate="no" data-out="expDiff">£0.00</b> more</span> — only if every checked sight is covered by Explorer [unverified].</p>
+              <p class="ref-dyn" data-when="ge2">Your checked tickets (<span class="notranslate" translate="no" data-out="singles">£197.00</span>) vs Explorer <span class="notranslate" translate="no" data-out="expChoice">7</span>-choice (<span class="notranslate" translate="no" data-out="expPrice">£165</span>): <span class="exp-save">Explorer would cost <b class="notranslate" translate="no" data-out="expDiff">£32.00</b> less</span><span class="exp-more">Explorer would cost <b class="notranslate" translate="no" data-out="expDiff">£32.00</b> more</span><span class="exp-even">Explorer would cost the same</span> — only if every checked sight is covered by Explorer [unverified].</p>
               <p class="ref-dyn" data-when="lt2" hidden>Tick at least two sights to compare with Explorer.</p>
               <p class="ref-note">Explorer prices are list prices; <span class="notranslate" translate="no">Go City</span> shows Explorer on a separate pass page. Check the current price and the attraction list before buying.</p>
             </section>
@@ -648,10 +652,10 @@
         <article class="method-card">
           <h3>Paris: EEA rate and the Eiffel Tower</h3>
           <ul>
-            <li><strong>EEA / non-EEA toggle:</strong> only Louvre (<span class="notranslate" translate="no">€32</span> / <span class="notranslate" translate="no">€22</span>), Versailles Passport (<span class="notranslate" translate="no">€27</span> / <span class="notranslate" translate="no">€22</span>, Nov–Mar) and Sainte-Chapelle (<span class="notranslate" translate="no">€23</span> / <span class="notranslate" translate="no">€16</span>) change, because those are the dual rates confirmed on 2027-01-01. Other sights use the single standard price.</li>
+            <li><strong>EEA / non-EEA toggle:</strong> only Louvre (<span class="notranslate" translate="no">€32</span> non-EU / <span class="notranslate" translate="no">€22</span> EEA), Versailles Passport (<span class="notranslate" translate="no">€27</span> non-EU / <span class="notranslate" translate="no">€22</span> EEA, Nov–Mar) and Sainte-Chapelle (<span class="notranslate" translate="no">€23</span> non-EU / <span class="notranslate" translate="no">€16</span> EEA) change, because those are the dual rates confirmed on 2027-01-01. Other sights use the single standard price.</li>
             <li><strong>Eiffel Tower:</strong> <span class="notranslate" translate="no">Go City</span> includes “Reserved Access: Stairs to Second Floor” — stairs to 2nd floor only, summit elevator not included. The summit lift costs <span class="notranslate" translate="no">€36.70</span> separately.</li>
-            <li><strong>Seasons:</strong> Versailles low-season <span class="notranslate" translate="no">€27</span> (Apr–Oct <span class="notranslate" translate="no">€37</span>), Arc de Triomphe <span class="notranslate" translate="no">€18</span> (Apr–Sep <span class="notranslate" translate="no">€22</span>), Eiffel stairs <span class="notranslate" translate="no">€14.80</span> to 10 Jan 2027 (<span class="notranslate" translate="no">€15.20</span> from 11 Jan 2027).</li>
-            <li><strong>Museum Pass:</strong> 4-day <span class="notranslate" translate="no">€105</span> is the official <span class="notranslate" translate="no">Paris Museum Pass</span> price. It is not an affiliate partner, covers one entry per site, and the calculator adds the Eiffel stairs, Seine cruise and (when ticked) Big Bus on top.</li>
+            <li><strong>Seasons:</strong> Versailles low-season <span class="notranslate" translate="no">€27</span> (Apr–Oct <span class="notranslate" translate="no">€37</span>), Arc de Triomphe <span class="notranslate" translate="no">€18</span> (Apr–Sep <span class="notranslate" translate="no">€22</span>), Eiffel stairs <span class="notranslate" translate="no">€14.80</span> (valid through Jan 10, 2027; <span class="notranslate" translate="no">€15.20</span> from Jan 11, 2027).</li>
+            <li><strong>Museum Pass:</strong> the 4-day pass at <span class="notranslate" translate="no">€105</span> is the official <span class="notranslate" translate="no">Paris Museum Pass</span> price (4 days / 96 hours from first use) — kept as the default comparison because it comes closest to a 3-day trip; a 2-day (48h) pass also exists [price unverified]. It is not an affiliate partner, covers one entry per site, and the calculator adds the Eiffel stairs, Seine cruise and (when ticked) Big Bus on top.</li>
           </ul>
         </article>
         <article class="method-card">
@@ -729,11 +733,11 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary>Is the Go City pass worth it in Paris?</summary>
-          <div class="terms-body"><p>At list prices checked on 2027-01-01, usually no for a 3-day trip: the eight popular Paris sights on this page add up to about €187.80, while the Go City Paris All-Inclusive 3-day pass costs €259. The pass only saves money if you add about €71 more in included experiences. For museum-heavy trips, a Paris Museum Pass (4-day €105) plus a few single tickets often costs less.</p></div>
+          <div class="terms-body"><p>Prices checked Jan 1, 2027: usually no for a 3-day trip — the eight popular Paris sights on this page add up to about €187.80 (Big Bus approx.), while the Go City Paris All-Inclusive 3-day pass costs €259. The pass only saves money if you add about €71 more in included experiences. For museum-heavy trips, the 4-day Paris Museum Pass (€105) plus a few single tickets often costs less.</p></div>
         </details>
         <details class="faq-item">
           <summary>Is the Go City pass worth it in London?</summary>
-          <div class="terms-body"><p>It depends on how many sights you visit. At list prices checked on 2026-12-31, the seven popular London sights on this page total £197.00–£198.80 — almost the same as the £199 All-Inclusive 3-day pass. Visiting six of them makes the pass roughly £18 more expensive; an eighth included sight makes the pass cheaper. Promo prices can change the answer.</p></div>
+          <div class="terms-body"><p>It depends on how many sights you visit. At list prices checked on 2026-12-31, the seven popular London sights on this page total £197.00 at the Tower Bridge £16.20 advance online price (£198.80 at the £18 gate price) — almost the same as the £199 All-Inclusive 3-day pass. Visiting six of them makes the pass roughly £18 more expensive; an eighth included sight makes the pass cheaper. Promo prices can change the answer.</p></div>
         </details>
         <details class="faq-item">
           <summary>Does Go City include the Eiffel Tower summit?</summary>
@@ -741,7 +745,7 @@
         </details>
         <details class="faq-item">
           <summary>How often are these prices updated?</summary>
-          <div class="terms-body"><p>The figures are official list prices checked on London 2026-12-31 and Paris 2027-01-01. They are planning estimates, not quotes: promotions, dynamic pricing, dates and season can change what you pay, so always check the current price before booking.</p></div>
+          <div class="terms-body"><p>The figures are official list prices — Paris prices checked Jan 1, 2027 and London prices checked Dec 31, 2026 (Big Bus Paris approx.). They are planning estimates, not quotes: promotions, dynamic pricing, dates and season can change what you pay, so always check the current price before booking.</p></div>
         </details>
       </div>
     </div>
@@ -749,7 +753,7 @@
 
   <section class="trust-line" aria-label="About TripAllOne" style="padding:36px 0 8px;">
     <div class="wrap">
-      <p style="margin:0;text-align:center;color:var(--muted);font-size:.9rem;">Unbiased comparisons · Honest trade-offs — <a href="about.html" style="color:var(--brand-dark);font-weight:700;text-decoration:none;">Why TripAllOne →</a></p>
+      <p style="margin:0;text-align:center;color:var(--muted);font-size:.9rem;">Honest comparisons · Honest trade-offs — <a href="about.html" style="color:var(--brand-dark);font-weight:700;text-decoration:none;">Why TripAllOne →</a></p>
     </div>
   </section>
 </main>
@@ -768,9 +772,10 @@
     <h2>Disclaimer</h2>
     <p><strong>Not financial, legal, tax, or insurance advice.</strong> This page is provided for general information only and does not take into account your personal circumstances. Pass and ticket prices, inclusions, eligibility for reduced rates, opening days and booking terms are set by third parties under their own terms and can change at any time. We do not guarantee any product, price, coverage, savings or availability.</p>
     <p><strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you sign up or make a purchase through them, we may earn a commission at no extra cost to you. All paid links are marked on the page. This never changes the price you pay.</p>
-    <p class="fine">Calculator results are estimates based on official list prices checked on London 2026-12-31 and Paris 2027-01-01 — not quotes. Check the current price, inclusions and terms on the provider's official website before buying. Written for English-speaking international travellers. Last updated: January 2027.</p>
+    <p><strong>Not affiliated with or endorsed by <span class="notranslate" translate="no">Go City</span>.</strong> Pass and attraction names are used only to compare prices; we do not operate, sponsor or endorse these products.</p>
+    <p class="fine">Calculator results are estimates based on official list prices — Paris prices checked Jan 1, 2027, London prices checked Dec 31, 2026 (Big Bus Paris approx.) — not quotes. Check the current price, inclusions and terms on the provider's official website before buying. Written for English-speaking international travellers. Last updated: January 2027.</p>
     <p class="foot-links"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a></p>
-    <p class="fine">© 2026 TripAllOne</p>
+    <p class="fine">© 2027 TripAllOne</p>
   </div>
 </footer>
 
@@ -889,6 +894,21 @@
       setOut("gap", money(Math.abs(diff), cur));
       setOut("count", String(count));
 
+      // London: Tower Bridge standard gate-price note (dynamic)
+      var fineEl = card.querySelector("[data-fine]");
+      if (fineEl) {
+        var bridgeInput = panel.querySelector("#ldn-bridge");
+        var bridgeOn = !!(bridgeInput && bridgeInput.checked);
+        fineEl.hidden = !bridgeOn;
+        if (bridgeOn) {
+          var stdPrice = parseFloat(bridgeInput.getAttribute("data-standard"));
+          var bridgeDelta = round2(stdPrice - itemValue(bridgeInput, eea));
+          var fineTotal = round2(singles + bridgeDelta);
+          setOut("fineSingles", money(fineTotal, cur));
+          setOut("fineGap", money(Math.max(0, round2(passPrice - fineTotal)), cur));
+        }
+      }
+
       // Recommended booking button
       if (goCta && tqCta) {
         goCta.classList.add("secondary");
@@ -940,8 +960,9 @@
           var ex = expMap[n];
           setOut("expChoice", String(n));
           setOut("expPrice", shortPrice(ex, cur));
-          setOut("expDiff", money(Math.abs(round2(singles - ex)), cur));
-          expBox.setAttribute("data-expdir", ex < singles ? "save" : "more");
+          var expDelta = round2(singles - ex);
+          setOut("expDiff", money(Math.abs(expDelta), cur));
+          expBox.setAttribute("data-expdir", expDelta > 0 ? "save" : (expDelta < 0 ? "more" : "even"));
         }
       }
 
